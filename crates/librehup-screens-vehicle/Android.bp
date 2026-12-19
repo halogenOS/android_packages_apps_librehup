@@ -1,0 +1,44 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+genrule {
+    name: "librehup_screens_vehicle_words",
+    defaults: ["librehup_words_defaults"],
+    srcs: ["words/*.yaml"],
+    cmd: "set -- $(in) && $(location librehup-words) $$(dirname $$1) $(out)",
+}
+
+rust_library {
+    name: "liblibrehup_screens_vehicle",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_screens_vehicle",
+    crate_root: "src/lib.rs",
+    srcs: [":librehup_screens_vehicle_words"],
+    rustlibs: [
+        "liblavashell_components",
+        "liblavashell_core",
+        "liblavashell_keyboard",
+        "liblavashell_lucide",
+        "liblibrehup_templated_apps",
+        "liblibrehup_hosted_windows",
+        "liblibrehup_language",
+        "liblibrehup_media_core",
+        "liblibrehup_projection_api",
+        "liblibrehup_screens_templated_apps",
+        "liblibrehup_screens_vehicle_home",
+        "liblibrehup_screens_controls",
+        "liblibrehup_screens_launcher",
+        "liblibrehup_screens_taskbar",
+        "liblibrehup_screens_theme",
+        "liblibrehup_settings_core",
+        "liblibrehup_shell_insets",
+        "liblibrehup_shell_model",
+        "liblibrehup_vehicle_apps",
+        "libnum_traits",
+    ],
+}

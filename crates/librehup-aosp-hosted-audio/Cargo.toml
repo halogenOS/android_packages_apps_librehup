@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-hosted-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aosp-host.workspace = true
+librehup-aosp-hosted-apps.workspace = true
+librehup-audio-ring.workspace = true
+librehup-hosted-apps.workspace = true
+librehup-hosted-audio.workspace = true
+jni.workspace = true
+libc.workspace = true
+ndk.workspace = true
+rustix = { workspace = true, features = ["param"] }
+
+[build-dependencies]
+librehup-aosp-constants-build-script.workspace = true
+
+[lints]
+workspace = true

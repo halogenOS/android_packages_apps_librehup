@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-vitals-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+fixed_decimal.workspace = true
+icu_decimal.workspace = true
+icu_locale_core.workspace = true
+icu_provider.workspace = true
+librehup-vehicle-apps.workspace = true
+librehup-vehicle-data.workspace = true
+
+[lints]
+workspace = true

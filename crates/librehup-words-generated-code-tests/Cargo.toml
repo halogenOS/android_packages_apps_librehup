@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-words-generated-code-tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[build-dependencies]
+librehup-words-build-script.workspace = true
+
+[dev-dependencies]
+librehup-language.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosppriv-audio-policy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-hosted-audio.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aosp-host.workspace = true
+librehup-aosp-playback-capture.workspace = true
+jni.workspace = true
+
+[lints]
+workspace = true

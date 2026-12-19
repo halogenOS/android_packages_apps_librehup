@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: The halogenOS Project
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <path
+            android:pathData="M52.54,31.44 Q54,28.59 55.46,31.44 L76.61,72.7 A1.8,1.8 0 0 1 73.39,74.3 L54.69,35 Q54,33.56 53.31,35 L34.61,74.3 A1.8,1.8 0 0 1 31.39,72.7 Z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M52.75,66 A1.25,1.25 0 0 1 55.25,66 L55.25,74.2 A1.25,1.25 0 0 1 52.75,74.2 Z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M53.03,43.28 Q54,41.2 54.97,43.28 L64.95,64.69 Q65.8,66.5 64.05,65.54 L54.96,60.53 Q54,60 53.04,60.53 L43.95,65.54 Q42.2,66.5 43.05,64.69 Z"
+            android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>

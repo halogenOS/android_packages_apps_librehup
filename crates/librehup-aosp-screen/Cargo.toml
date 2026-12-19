@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-screen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+icu_locale_core.workspace = true
+librehup-settings-core.workspace = true
+librehup-vehicle-apps.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aosp-host.workspace = true
+librehup-aosp-icon-theme.workspace = true
+librehup-hosted-windows.workspace = true
+librehup-language.workspace = true
+jni.workspace = true
+lavashell.workspace = true
+lavashell-aosp.workspace = true
+lavashell-core.workspace = true
+lavashell-platform.workspace = true
+lavashell-runtime.workspace = true
+libc.workspace = true
+ndk.workspace = true
+librehup-screens-theme.workspace = true
+
+[target.'cfg(not(target_os = "android"))'.dev-dependencies]
+lavashell-core.workspace = true
+lavashell-platform.workspace = true
+lavashell-runtime.workspace = true
+lavashell-test-fixtures.workspace = true
+lavashell-test-platform.workspace = true
+lavashell-test-platform-stand-ins.workspace = true
+
+[build-dependencies]
+librehup-aosp-constants-build-script.workspace = true
+
+[lints]
+workspace = true

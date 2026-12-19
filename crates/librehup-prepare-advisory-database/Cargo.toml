@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-prepare-advisory-database"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-cause-chain.workspace = true
+twox-hash.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-screens-device"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+lavashell-components.workspace = true
+lavashell-core.workspace = true
+lavashell-lucide.workspace = true
+librehup-aap-identity.workspace = true
+librehup-language.workspace = true
+librehup-projection-api.workspace = true
+librehup-screens-controls.workspace = true
+librehup-screens-theme.workspace = true
+librehup-settings-core.workspace = true
+librehup-usb-transport.workspace = true
+librehup-wireless-transport.workspace = true
+librehup-wireless-wait.workspace = true
+
+[build-dependencies]
+librehup-words-build-script.workspace = true
+
+[dev-dependencies]
+lavashell-test-fixtures.workspace = true
+librehup-screens-test-support.workspace = true
+
+[lints]
+workspace = true

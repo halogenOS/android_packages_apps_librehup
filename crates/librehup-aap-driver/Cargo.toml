@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aap-driver"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-cause-chain.workspace = true
+librehup-aap-control.workspace = true
+librehup-aap-session.workspace = true
+librehup-projection-api.workspace = true
+
+[dev-dependencies]
+librehup-aap-protocol.workspace = true
+librehup-aap-vehicle-services.workspace = true
+librehup-projection-core.workspace = true
+librehup-vehicle-data.workspace = true
+
+[lints]
+workspace = true

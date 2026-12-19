@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-templated-app-host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-templated-apps.workspace = true
+librehup-media-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni.workspace = true
+lavashell-aosp.workspace = true
+lavashell-core.workspace = true
+librehup-aosp-host.workspace = true
+librehup-card-surfaces.workspace = true
+librehup-hosted-windows.workspace = true
+librehup-shell-model.workspace = true
+
+[lints]
+workspace = true

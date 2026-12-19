@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-ndk-image"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+ndk = { workspace = true, features = ["bitmap"] }
+ndk-sys = { workspace = true, features = ["bitmap"] }
+
+[lints]
+workspace = true

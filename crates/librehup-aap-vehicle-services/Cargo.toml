@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aap-vehicle-services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-control.workspace = true
+librehup-aap-input.workspace = true
+librehup-aap-media.workspace = true
+librehup-aap-playback.workspace = true
+librehup-aap-registry.workspace = true
+librehup-aap-sensors.workspace = true
+librehup-aap-wireless.workspace = true
+librehup-vehicle-data.workspace = true
+
+[lints]
+workspace = true

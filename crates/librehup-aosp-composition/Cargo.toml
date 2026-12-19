@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-composition"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-driver.workspace = true
+librehup-aap-identity.workspace = true
+librehup-aap-input.workspace = true
+librehup-aap-media.workspace = true
+librehup-aap-playback.workspace = true
+librehup-aap-session.workspace = true
+librehup-aap-vehicle-services.workspace = true
+librehup-aosp-host.workspace = true
+librehup-aosp-permissions.workspace = true
+librehup-aosp-wireless.workspace = true
+librehup-templated-apps.workspace = true
+librehup-hosted-apps.workspace = true
+lavashell-core.workspace = true
+librehup-language.workspace = true
+librehup-media-core.workspace = true
+librehup-media-sessions.workspace = true
+librehup-notifications.workspace = true
+librehup-projection-api.workspace = true
+rustls.workspace = true
+librehup-screens-vehicle-home.workspace = true
+librehup-screens-taskbar.workspace = true
+serde.workspace = true
+librehup-settings-core.workspace = true
+librehup-shell-model.workspace = true
+toml.workspace = true
+uuid.workspace = true
+librehup-vehicle-apps.workspace = true
+librehup-vehicle-video.workspace = true
+librehup-wireless-transport.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aap-control.workspace = true
+librehup-aap-protocol.workspace = true
+librehup-aosp-device-status.workspace = true
+librehup-aosp-templated-app-host.workspace = true
+librehup-aosp-hosted-apps.workspace = true
+librehup-aosp-hosted-audio.workspace = true
+librehup-aosp-media-sessions.workspace = true
+librehup-aosp-notifications.workspace = true
+librehup-aosp-playback-capture.workspace = true
+librehup-aosp-screen.workspace = true
+librehup-aosp-service.workspace = true
+librehup-aospcustom-direct-outputs.workspace = true
+librehup-aosppriv-audio-policy.workspace = true
+librehup-aosppriv-hosted-activities.workspace = true
+librehup-audio-convert.workspace = true
+librehup-vehicle-audio.workspace = true
+librehup-vehicle-memory.workspace = true
+librehup-card-surfaces.workspace = true
+librehup-cause-chain.workspace = true
+librehup-hosted-audio.workspace = true
+librehup-hosted-windows.workspace = true
+jni.workspace = true
+lavashell-aosp.workspace = true
+lavashell-runtime.workspace = true
+libc.workspace = true
+librehup-ndk-encoder.workspace = true
+librehup-ndk-image.workspace = true
+librehup-ndk-motion.workspace = true
+librehup-permissions.workspace = true
+librehup-projection-core.workspace = true
+rustix = { workspace = true, optional = true }
+librehup-screens-templated-apps.workspace = true
+librehup-screens-settings.workspace = true
+librehup-screens-theme.workspace = true
+librehup-screens-launcher.workspace = true
+librehup-screens-vehicle.workspace = true
+librehup-screens-vitals.workspace = true
+librehup-usb-transport.workspace = true
+librehup-vehicle-data.workspace = true
+librehup-vitals-speed.workspace = true
+librehup-wireless-wait.workspace = true
+
+[dev-dependencies]
+librehup-screens-launcher.workspace = true
+librehup-usb-transport.workspace = true
+librehup-vehicle-memory.workspace = true
+librehup-wireless-wait.workspace = true
+rustix.workspace = true
+
+[build-dependencies]
+build-rs.workspace = true
+librehup-aosp-constants-build-script.workspace = true
+librehup-words-build-script.workspace = true
+
+[features]
+receiver-bench = ["dep:rustix"]
+
+[lints]
+workspace = true

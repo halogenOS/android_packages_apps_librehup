@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform", "projected-app-contract"]
+
+[constants]
+SYSTEM_PRIMARY_DARK = { class = "android.R$color", field = "system_primary_dark", type = "i32" }
+SYSTEM_ON_PRIMARY_DARK = { class = "android.R$color", field = "system_on_primary_dark", type = "i32" }
+SYSTEM_PRIMARY_CONTAINER_DARK = { class = "android.R$color", field = "system_primary_container_dark", type = "i32" }
+SYSTEM_ON_PRIMARY_CONTAINER_DARK = { class = "android.R$color", field = "system_on_primary_container_dark", type = "i32" }
+SYSTEM_SECONDARY_CONTAINER_DARK = { class = "android.R$color", field = "system_secondary_container_dark", type = "i32" }
+SYSTEM_ON_SECONDARY_CONTAINER_DARK = { class = "android.R$color", field = "system_on_secondary_container_dark", type = "i32" }
+SYSTEM_SURFACE_DARK = { class = "android.R$color", field = "system_surface_dark", type = "i32" }
+SYSTEM_ON_SURFACE_DARK = { class = "android.R$color", field = "system_on_surface_dark", type = "i32" }
+SYSTEM_ON_SURFACE_VARIANT_DARK = { class = "android.R$color", field = "system_on_surface_variant_dark", type = "i32" }
+SYSTEM_SURFACE_CONTAINER_LOWEST_DARK = { class = "android.R$color", field = "system_surface_container_lowest_dark", type = "i32" }
+SYSTEM_SURFACE_CONTAINER_LOW_DARK = { class = "android.R$color", field = "system_surface_container_low_dark", type = "i32" }
+SYSTEM_SURFACE_CONTAINER_HIGH_DARK = { class = "android.R$color", field = "system_surface_container_high_dark", type = "i32" }
+SYSTEM_SURFACE_CONTAINER_HIGHEST_DARK = { class = "android.R$color", field = "system_surface_container_highest_dark", type = "i32" }
+SYSTEM_OUTLINE_DARK = { class = "android.R$color", field = "system_outline_dark", type = "i32" }
+SYSTEM_OUTLINE_VARIANT_DARK = { class = "android.R$color", field = "system_outline_variant_dark", type = "i32" }
+ACCENT1_T100 = { class = "android.R$color", field = "system_accent1_0", type = "i32" }
+ACCENT1_T99 = { class = "android.R$color", field = "system_accent1_10", type = "i32" }
+ACCENT1_T95 = { class = "android.R$color", field = "system_accent1_50", type = "i32" }
+ACCENT1_T90 = { class = "android.R$color", field = "system_accent1_100", type = "i32" }
+ACCENT1_T80 = { class = "android.R$color", field = "system_accent1_200", type = "i32" }
+ACCENT1_T70 = { class = "android.R$color", field = "system_accent1_300", type = "i32" }
+ACCENT1_T60 = { class = "android.R$color", field = "system_accent1_400", type = "i32" }
+ACCENT1_T50 = { class = "android.R$color", field = "system_accent1_500", type = "i32" }
+ACCENT1_T40 = { class = "android.R$color", field = "system_accent1_600", type = "i32" }
+ACCENT1_T30 = { class = "android.R$color", field = "system_accent1_700", type = "i32" }
+ACCENT1_T20 = { class = "android.R$color", field = "system_accent1_800", type = "i32" }
+ACCENT1_T10 = { class = "android.R$color", field = "system_accent1_900", type = "i32" }
+ACCENT1_T0 = { class = "android.R$color", field = "system_accent1_1000", type = "i32" }
+ACCENT2_T100 = { class = "android.R$color", field = "system_accent2_0", type = "i32" }
+ACCENT2_T99 = { class = "android.R$color", field = "system_accent2_10", type = "i32" }
+ACCENT2_T95 = { class = "android.R$color", field = "system_accent2_50", type = "i32" }
+ACCENT2_T90 = { class = "android.R$color", field = "system_accent2_100", type = "i32" }
+ACCENT2_T80 = { class = "android.R$color", field = "system_accent2_200", type = "i32" }
+ACCENT2_T70 = { class = "android.R$color", field = "system_accent2_300", type = "i32" }
+ACCENT2_T60 = { class = "android.R$color", field = "system_accent2_400", type = "i32" }
+ACCENT2_T50 = { class = "android.R$color", field = "system_accent2_500", type = "i32" }
+ACCENT2_T40 = { class = "android.R$color", field = "system_accent2_600", type = "i32" }
+ACCENT2_T30 = { class = "android.R$color", field = "system_accent2_700", type = "i32" }
+ACCENT2_T20 = { class = "android.R$color", field = "system_accent2_800", type = "i32" }
+ACCENT2_T10 = { class = "android.R$color", field = "system_accent2_900", type = "i32" }
+ACCENT2_T0 = { class = "android.R$color", field = "system_accent2_1000", type = "i32" }
+NEUTRAL1_T100 = { class = "android.R$color", field = "system_neutral1_0", type = "i32" }
+NEUTRAL1_T99 = { class = "android.R$color", field = "system_neutral1_10", type = "i32" }
+NEUTRAL1_T95 = { class = "android.R$color", field = "system_neutral1_50", type = "i32" }
+NEUTRAL1_T90 = { class = "android.R$color", field = "system_neutral1_100", type = "i32" }
+NEUTRAL1_T80 = { class = "android.R$color", field = "system_neutral1_200", type = "i32" }
+NEUTRAL1_T70 = { class = "android.R$color", field = "system_neutral1_300", type = "i32" }
+NEUTRAL1_T60 = { class = "android.R$color", field = "system_neutral1_400", type = "i32" }
+NEUTRAL1_T50 = { class = "android.R$color", field = "system_neutral1_500", type = "i32" }
+NEUTRAL1_T40 = { class = "android.R$color", field = "system_neutral1_600", type = "i32" }
+NEUTRAL1_T30 = { class = "android.R$color", field = "system_neutral1_700", type = "i32" }
+NEUTRAL1_T20 = { class = "android.R$color", field = "system_neutral1_800", type = "i32" }
+NEUTRAL1_T10 = { class = "android.R$color", field = "system_neutral1_900", type = "i32" }
+NEUTRAL1_T0 = { class = "android.R$color", field = "system_neutral1_1000", type = "i32" }
+NEUTRAL2_T100 = { class = "android.R$color", field = "system_neutral2_0", type = "i32" }
+NEUTRAL2_T99 = { class = "android.R$color", field = "system_neutral2_10", type = "i32" }
+NEUTRAL2_T95 = { class = "android.R$color", field = "system_neutral2_50", type = "i32" }
+NEUTRAL2_T90 = { class = "android.R$color", field = "system_neutral2_100", type = "i32" }
+NEUTRAL2_T80 = { class = "android.R$color", field = "system_neutral2_200", type = "i32" }
+NEUTRAL2_T70 = { class = "android.R$color", field = "system_neutral2_300", type = "i32" }
+NEUTRAL2_T60 = { class = "android.R$color", field = "system_neutral2_400", type = "i32" }
+NEUTRAL2_T50 = { class = "android.R$color", field = "system_neutral2_500", type = "i32" }
+NEUTRAL2_T40 = { class = "android.R$color", field = "system_neutral2_600", type = "i32" }
+NEUTRAL2_T30 = { class = "android.R$color", field = "system_neutral2_700", type = "i32" }
+NEUTRAL2_T20 = { class = "android.R$color", field = "system_neutral2_800", type = "i32" }
+NEUTRAL2_T10 = { class = "android.R$color", field = "system_neutral2_900", type = "i32" }
+NEUTRAL2_T0 = { class = "android.R$color", field = "system_neutral2_1000", type = "i32" }
+
+LAYOUT_DIRECTION_LTR = { class = "android.view.View", field = "LAYOUT_DIRECTION_LTR", type = "i32" }
+LAYOUT_DIRECTION_RTL = { class = "android.view.View", field = "LAYOUT_DIRECTION_RTL", type = "i32" }
+
+HOST_PACKAGE = { class = "org.halogenos.librehup.projected.contract.IProjectedApp", field = "LIBREHUP", type = "str" }

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-card-surfaces"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-hosted-windows.workspace = true
+lavashell-core.workspace = true
+librehup-screens-vehicle-home.workspace = true
+librehup-screens-theme.workspace = true
+librehup-shell-model.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aosp-host.workspace = true
+jni.workspace = true
+lavashell-aosp.workspace = true
+lavashell-renderer.workspace = true
+log.workspace = true
+ndk.workspace = true
+rustix.workspace = true
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+log.workspace = true
+rustix.workspace = true
+
+[dev-dependencies]
+lavashell-components.workspace = true
+lavashell-test-fixtures.workspace = true
+librehup-screens-test-support.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+add_to_home: "Add to home"
+remove_from_home: "Remove from home"
+close: "Close"
+close_app: "Close {app}"
+open_apps: "Open apps"

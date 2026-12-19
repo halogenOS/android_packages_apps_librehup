@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["system-stubs"]
+
+[constants]
+METADATA_KEY_ALBUM = { class = "android.media.MediaMetadata", field = "METADATA_KEY_ALBUM", type = "str" }
+METADATA_KEY_ALBUM_ART = { class = "android.media.MediaMetadata", field = "METADATA_KEY_ALBUM_ART", type = "str" }
+METADATA_KEY_ART = { class = "android.media.MediaMetadata", field = "METADATA_KEY_ART", type = "str" }
+METADATA_KEY_ARTIST = { class = "android.media.MediaMetadata", field = "METADATA_KEY_ARTIST", type = "str" }
+METADATA_KEY_DISPLAY_ICON = { class = "android.media.MediaMetadata", field = "METADATA_KEY_DISPLAY_ICON", type = "str" }
+METADATA_KEY_DISPLAY_TITLE = { class = "android.media.MediaMetadata", field = "METADATA_KEY_DISPLAY_TITLE", type = "str" }
+METADATA_KEY_DURATION = { class = "android.media.MediaMetadata", field = "METADATA_KEY_DURATION", type = "str" }
+METADATA_KEY_TITLE = { class = "android.media.MediaMetadata", field = "METADATA_KEY_TITLE", type = "str" }
+
+ACTION_FAST_FORWARD = { class = "android.media.session.PlaybackState", field = "ACTION_FAST_FORWARD", type = "i64" }
+ACTION_PAUSE = { class = "android.media.session.PlaybackState", field = "ACTION_PAUSE", type = "i64" }
+ACTION_PLAY = { class = "android.media.session.PlaybackState", field = "ACTION_PLAY", type = "i64" }
+ACTION_PLAY_PAUSE = { class = "android.media.session.PlaybackState", field = "ACTION_PLAY_PAUSE", type = "i64" }
+ACTION_REWIND = { class = "android.media.session.PlaybackState", field = "ACTION_REWIND", type = "i64" }
+ACTION_SKIP_TO_NEXT = { class = "android.media.session.PlaybackState", field = "ACTION_SKIP_TO_NEXT", type = "i64" }
+ACTION_SKIP_TO_PREVIOUS = { class = "android.media.session.PlaybackState", field = "ACTION_SKIP_TO_PREVIOUS", type = "i64" }
+
+STATE_BUFFERING = { class = "android.media.session.PlaybackState", field = "STATE_BUFFERING", type = "i32" }
+STATE_CONNECTING = { class = "android.media.session.PlaybackState", field = "STATE_CONNECTING", type = "i32" }
+STATE_ERROR = { class = "android.media.session.PlaybackState", field = "STATE_ERROR", type = "i32" }
+STATE_FAST_FORWARDING = { class = "android.media.session.PlaybackState", field = "STATE_FAST_FORWARDING", type = "i32" }
+STATE_PAUSED = { class = "android.media.session.PlaybackState", field = "STATE_PAUSED", type = "i32" }
+STATE_PLAYING = { class = "android.media.session.PlaybackState", field = "STATE_PLAYING", type = "i32" }
+STATE_REWINDING = { class = "android.media.session.PlaybackState", field = "STATE_REWINDING", type = "i32" }
+STATE_SKIPPING_TO_NEXT = { class = "android.media.session.PlaybackState", field = "STATE_SKIPPING_TO_NEXT", type = "i32" }
+STATE_SKIPPING_TO_PREVIOUS = { class = "android.media.session.PlaybackState", field = "STATE_SKIPPING_TO_PREVIOUS", type = "i32" }
+STATE_SKIPPING_TO_QUEUE_ITEM = { class = "android.media.session.PlaybackState", field = "STATE_SKIPPING_TO_QUEUE_ITEM", type = "i32" }
+STATE_STOPPED = { class = "android.media.session.PlaybackState", field = "STATE_STOPPED", type = "i32" }

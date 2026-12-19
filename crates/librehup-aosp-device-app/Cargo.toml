@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-device-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aap-control.workspace = true
+librehup-aap-driver.workspace = true
+librehup-aap-media.workspace = true
+librehup-aosp-composition.workspace = true
+librehup-aosp-host.workspace = true
+librehup-aosp-screen.workspace = true
+librehup-cause-chain.workspace = true
+librehup-device-app.workspace = true
+jni.workspace = true
+lavashell-aosp.workspace = true
+lavashell-core.workspace = true
+lavashell-runtime.workspace = true
+libc.workspace = true
+librehup-permissions.workspace = true
+librehup-projection-api.workspace = true
+librehup-screens-controls.workspace = true
+librehup-screens-device.workspace = true
+librehup-screens-theme.workspace = true
+librehup-settings-core.workspace = true
+librehup-usb-transport.workspace = true
+librehup-wireless-transport.workspace = true
+ndk.workspace = true
+
+[build-dependencies]
+librehup-aosp-constants-build-script.workspace = true
+
+[lints]
+workspace = true

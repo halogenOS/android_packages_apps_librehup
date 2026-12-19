@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+librehup-aosp-host.workspace = true
+librehup-aosp-permissions.workspace = true
+librehup-aosp-service.workspace = true
+librehup-usb-transport.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aosp-composition.workspace = true
+librehup-aosp-device-app.workspace = true
+librehup-aosp-wireless.workspace = true
+lavashell-aosp.workspace = true
+
+[features]
+receiver-bench = ["librehup-aosp-composition/receiver-bench"]
+
+[lints]
+workspace = true

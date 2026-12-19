@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aap-input"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-media.workspace = true
+librehup-aap-protocol.workspace = true
+librehup-aap-registry.workspace = true
+librehup-media-core.workspace = true
+librehup-projection-api.workspace = true
+prost.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+ndk-sys.workspace = true
+
+# ndk-sys builds for other systems only with its test feature, and only its constants are read.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+ndk-sys = { workspace = true, features = ["test"] }
+
+[lints]
+workspace = true

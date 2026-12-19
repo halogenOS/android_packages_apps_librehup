@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE = { class = "android.content.pm.ServiceInfo", field = "FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE", type = "i32" }
+FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION = { class = "android.content.pm.ServiceInfo", field = "FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION", type = "i32" }

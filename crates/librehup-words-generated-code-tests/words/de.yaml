@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+word_count: "{words} Wörter"
+value_count: "{values} Werte"
+sentence: "{value}, {text} und {part}"

@@ -1,0 +1,315 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+app_name: "librehup"
+step: "Schritt {number} von {count}"
+since: "Seit {time}"
+since_half_of_day: "Seit {time} {half}"
+not_connected: "Nicht verbunden"
+usb_approval_title: "USB-Freigabe erforderlich"
+usb_confirm_title: "Mit diesem Fahrzeug verbinden?"
+choose_vehicle_title: "Fahrzeug auswählen"
+connecting_title: "Verbindung wird hergestellt"
+connected_title: "Verbunden"
+bluetooth_needed_title: "Bluetooth erforderlich"
+permissions_needed_title: "Berechtigungen erforderlich"
+wifi_not_joined_title: "Nicht mit dem WLAN verbunden"
+vehicle_wifi_not_started_title: "WLAN des Fahrzeugs nicht gestartet"
+vehicle_wifi_disabled_title: "WLAN des Fahrzeugs ist aus"
+projection_already_started_title: "Fahrzeug hält vorherige Sitzung noch offen"
+setup_unsupported_title: "Kabellose Einrichtung nicht unterstützt"
+connection_failed_title: "Verbindung fehlgeschlagen"
+vpn_blocks_title: "VPN blockiert librehup"
+vehicle_not_paired_title: "Fahrzeug nicht gekoppelt"
+check_device_title: "Auf dem Smartphone fortfahren"
+waiting_for_usb_vehicle: "Warte auf ein Fahrzeug über USB. Du kannst dich stattdessen kabellos
+  verbinden."
+plug_in_or_connect_wirelessly: "Schließe ein USB-Kabel an oder verbinde dich kabellos."
+usb_approval_explain_body: "Das System fragt gleich, ob librehup über USB auf dein Fahrzeug
+  zugreifen darf. Bestätige das, um dieses Smartphone über das Kabel auf dem Fahrzeugdisplay
+  anzuzeigen. Setze den Haken, um deine Auswahl für dieses Fahrzeug zu speichern."
+usb_approval_refused_body: "Für die USB-Verbindung ist eine Freigabe erforderlich. Tippe auf
+  „Über USB verbinden“, um erneut zu fragen, oder verbinde dich kabellos."
+usb_confirm_body: "Ein neues Fahrzeug wurde über USB verbunden. Beim Verbinden wird dieses Fahrzeug
+  für künftige Fahrten gespeichert. Wenn du nur laden möchtest, wähle „Nicht jetzt“."
+nearby_explain_body: "librehup benötigt „Geräte in der Nähe“, um gekoppelte Bluetooth-Geräte
+  anzuzeigen, dein Fahrzeug per Bluetooth zu verbinden und dem WLAN des Fahrzeugs beizutreten.
+  Das System fragt dich als Nächstes, ob du diese Berechtigung erlauben möchtest."
+nearby_refused_once_body: "Erlaube „Geräte in der Nähe“, um dich kabellos mit deinem Fahrzeug zu
+  verbinden."
+nearby_permanently_denied_body: "Das System fragt nicht erneut nach „Geräte in der Nähe“. Erlaube
+  die Berechtigung in den App-Einstellungen von librehup und kehre danach hierher zurück."
+choose_vehicle_body: "Tippe unten in der Liste auf dein Fahrzeug."
+reaching_vehicle_over_bluetooth: "Bluetooth-Verbindung zum Fahrzeug wird aufgebaut."
+receiving_wifi_details: "WLAN-Daten vom Fahrzeug werden empfangen."
+waiting_for_vehicle_wifi: "Dein Fahrzeug hat die Startanfrage noch nicht angenommen. Bestätige eine
+  eventuelle Anfrage auf dem Fahrzeugdisplay – erscheint keine, lehnt das Fahrzeug den Start derzeit
+  ab."
+joining_vehicle_wifi: "Verbindung zum WLAN des Fahrzeugs wird hergestellt. Bestätige die Anfrage,
+  falls eine erscheint."
+opening_connection: "Verbindung zum Fahrzeug wird aufgebaut."
+vehicle_shows_device: "Das Fahrzeugdisplay zeigt dieses Smartphone an."
+vehicle_shows_own_screen: "Das Fahrzeug zeigt seinen eigenen Bildschirm. Wähle dort librehup aus,
+  um dieses Smartphone anzuzeigen."
+bluetooth_off_body: "Schalte Bluetooth ein, um dich kabellos zu verbinden."
+bluetooth_unavailable_body: "Bluetooth ist auf diesem Smartphone nicht verfügbar. Verbinde dich
+  stattdessen über ein USB-Kabel."
+permission_missing_body: "Erlaube „Geräte in der Nähe“ in den App-Einstellungen, damit librehup
+  sich kabellos verbinden kann."
+wifi_not_joined_body: "Verbinde dich erneut und bestätige die WLAN-Anfrage, falls eine erscheint."
+vehicle_wifi_not_started_body: "Starte die Projektion auf dem Fahrzeugdisplay oder versuche es
+  erneut."
+vehicle_wifi_disabled_body: "Schalte das WLAN in den Fahrzeugeinstellungen ein und versuche es
+  erneut."
+projection_already_started_body: "Dein Fahrzeug hat noch eine aktive Verbindung. Warte einen
+  Moment und versuche es erneut, oder verbinde Bluetooth neu."
+setup_unsupported_body: "Dein Fahrzeug nutzt eine kabellose Einrichtung, die librehup nicht
+  unterstützt. Verbinde dich stattdessen über ein USB-Kabel."
+connection_failed_body: "Verbinde dich erneut."
+vpn_covers_vehicle_body: "Ein aktives VPN hindert librehup daran, dein Fahrzeug zu erreichen.
+  Schließe librehup in deiner VPN-App aus (oft unter Split-Tunneling) und versuche es erneut."
+vpn_required_body: "„Verbindungen ohne VPN blockieren“ hindert librehup daran, dein Fahrzeug zu
+  erreichen. Schalte diese Option in den VPN-Einstellungen aus und versuche es erneut."
+vehicle_not_paired_body: "Kopple dein Fahrzeug zuerst in den Bluetooth-Einstellungen und verbinde
+  dich danach erneut."
+check_device_body: "Schließe die Einrichtung auf diesem Smartphone ab und verbinde dich danach
+  erneut."
+no_vehicle_paired: "Kopple dein Fahrzeug zuerst in den Bluetooth-Einstellungen."
+vehicle: "Fahrzeug"
+vehicle_screen: "Fahrzeugdisplay"
+vehicle_screen_size: "{width} × {height}"
+usb_cable: "USB-Kabel"
+usb_vehicle: "Fahrzeug über USB verbunden"
+usb_vehicle_ready: "Bereit zum Verbinden"
+usb_vehicle_needs_approval: "Freigabe erforderlich"
+automatic_start_blocked: "Automatisches Verbinden nicht verfügbar"
+nearby_row_title: "Geräte in der Nähe erlauben"
+nearby_row_subtitle: "Bluetooth- und WLAN-Zugriff für librehup"
+forwarded: "Empfänger über ADB"
+stage_bluetooth: "Bluetooth"
+stage_wifi_details: "WLAN-Daten"
+stage_vehicle_wifi: "WLAN des Fahrzeugs"
+stage_wifi_connection: "WLAN-Verbindung"
+stage_projection: "Projektion"
+bluetooth_off_blocker: "Bluetooth ist aus"
+bluetooth_unavailable_blocker: "Bluetooth ist nicht verfügbar"
+nearby_devices_blocker: "Geräte in der Nähe nicht erlaubt"
+action_connect_wirelessly: "Kabellos verbinden"
+action_choose_another_vehicle: "Anderes Fahrzeug wählen"
+action_choose_vehicle: "Dieses Fahrzeug wählen"
+action_reload_paired_devices: "Gekoppelte Geräte neu laden"
+action_open_bluetooth_settings: "Bluetooth-Einstellungen öffnen"
+action_open_app_settings: "App-Einstellungen öffnen"
+action_go_back: "Zurück"
+action_stop_connection: "Verbindung beenden"
+action_connect_over_usb: "Über USB verbinden"
+action_connect: "Verbinden"
+action_not_now: "Nicht jetzt"
+action_continue: "Weiter"
+action_skip_for_now: "Später"
+action_open_vpn_settings: "VPN-Einstellungen öffnen"
+vehicle_cert_row_needed_title: "Zertifikat erforderlich"
+vehicle_cert_row_needed_subtitle: "Für die meisten Fahrzeuge nötig – zum Einrichten tippen"
+vehicle_cert_row_declined_title: "Selbstsigniertes Zertifikat aktiv"
+vehicle_cert_row_declined_subtitle: "Die meisten Fahrzeuge lehnen diese Verbindung ab"
+vehicle_cert_row_ready_title: "Zertifikat bereit"
+vehicle_cert_row_ready_subtitle: "Version {version} – zum Verwalten tippen"
+vehicle_cert_row_ready_no_version_subtitle: "Zum Verwalten tippen"
+vehicle_cert_row_ready_local_subtitle: "Aus installierter Projektions-App extrahiert"
+vehicle_cert_row_working_title: "Zertifikat wird aktualisiert"
+vehicle_cert_row_working_subtitle: "Zertifikat wird geladen und geprüft …"
+vehicle_cert_row_failed_title: "Zertifikats-Update fehlgeschlagen"
+vehicle_cert_row_failed_subtitle: "Zum erneuten Versuch tippen"
+vehicle_cert_consent_title: "Zertifikat"
+vehicle_cert_consent_body: "Die meisten Fahrzeuge akzeptieren beim Verbinden nur das offizielle
+  Projektionszertifikat. Mit deiner Zustimmung verbindet sich librehup mit apps.grapheneos.org, lädt
+  die Basis-APK der Projektions-App herunter, prüft deren kryptografische Signatur, extrahiert nur
+  das TLS-Zertifikat samt Schlüssel und löscht die APK sofort wieder. Diese App wird dabei nicht
+  installiert. librehup prüft apps.grapheneos.org außerdem regelmäßig auf Zertifikats-Updates."
+vehicle_cert_needed_title: "Zertifikat erforderlich"
+vehicle_cert_needed_body: "Derzeit ist kein Zertifikat gespeichert, daher nutzt librehup ein
+  selbstsigniertes Zertifikat, das die meisten Fahrzeuge ablehnen. Der Zugriff auf
+  apps.grapheneos.org ist weiterhin erlaubt – lade das Zertifikat erneut oder widerrufe den
+  Serverzugriff."
+vehicle_cert_declined_title: "Selbstsigniertes Zertifikat"
+vehicle_cert_declined_body: "librehup verbindet sich nicht mit apps.grapheneos.org und verwendet
+  stattdessen ein selbstsigniertes Zertifikat, das die meisten Fahrzeuge ablehnen. Du kannst den
+  Download jederzeit erlauben."
+vehicle_cert_ready_title: "Zertifikat bereit"
+vehicle_cert_ready_body: "librehup nutzt das gespeicherte Zertifikat für die Verbindung zum Fahrzeug
+  und prüft apps.grapheneos.org auf Updates. Du kannst den Serverzugriff widerrufen und das
+  Zertifikat behalten oder das Zertifikat jederzeit entfernen."
+vehicle_cert_ready_offline_body: "librehup nutzt das gespeicherte Zertifikat für die Verbindung zum
+  Fahrzeug und kontaktiert apps.grapheneos.org nicht. Du kannst Update-Prüfungen wieder erlauben
+  oder das gespeicherte Zertifikat jederzeit entfernen."
+vehicle_cert_ready_local_body: "librehup hat das Zertifikat direkt aus der bereits installierten
+  Projektions-App auf diesem Smartphone extrahiert, ganz ohne Download. Du kannst automatische
+  Update-Prüfungen über apps.grapheneos.org erlauben oder das gespeicherte Zertifikat jederzeit
+  entfernen."
+vehicle_cert_working_title: "Zertifikat wird geladen"
+vehicle_cert_working_body: "Metadaten von apps.grapheneos.org werden geprüft und das
+  Fahrzeugzertifikat wird extrahiert …"
+vehicle_cert_failed_title: "Einrichtung fehlgeschlagen"
+vehicle_cert_failed_body: "Das zuvor gespeicherte Zertifikat bleibt weiterhin aktiv."
+vehicle_cert_failed_no_saved_body: "Bis die Einrichtung klappt, wird ein selbstsigniertes
+  Zertifikat verwendet. Die meisten Fahrzeuge lehnen das ab."
+vehicle_cert_failure_unreachable: "apps.grapheneos.org konnte nicht erreicht werden."
+vehicle_cert_next_unreachable: "Prüfe die Internetverbindung und stelle sicher, dass kein VPN und
+  keine Firewall apps.grapheneos.org blockiert, und versuche es erneut."
+vehicle_cert_failure_http_status: "apps.grapheneos.org hat mit HTTP {status} geantwortet."
+vehicle_cert_next_http_status: "Der Server ist möglicherweise ausgelastet oder wird gewartet.
+  Versuche es gleich noch einmal."
+vehicle_cert_failure_metadata: "Die Signatur der Release-Daten von apps.grapheneos.org konnte nicht
+  geprüft werden."
+vehicle_cert_next_metadata: "Versuche es später erneut oder wechsle das Netzwerk, falls die
+  Verbindung gestört wird."
+vehicle_cert_failure_download: "Das geladene Projektionspaket stimmt nicht mit der erwarteten
+  Prüfsumme überein."
+vehicle_cert_next_download: "Versuche es erneut oder wechsle das Netzwerk, wenn der Fehler bleibt."
+vehicle_cert_failure_signer: "Das geladene Projektionspaket hatte nicht die erwartete Signatur und
+  wurde verworfen."
+vehicle_cert_next_signer: "Versuche es später erneut oder melde das Problem, wenn es bestehen
+  bleibt."
+vehicle_cert_failure_extraction: "Das Zertifikat konnte aus dieser Version der Projektions-App
+  nicht gelesen werden."
+vehicle_cert_next_extraction: "Aktualisiere librehup und versuche es erneut."
+vehicle_cert_failure_storage: "Der Zertifikatsspeicher auf diesem Smartphone konnte nicht
+  aktualisiert werden."
+vehicle_cert_next_storage: "Prüfe, ob genügend Speicher frei ist, und versuche es erneut."
+vehicle_cert_failure_internal: "Ein unerwarteter Fehler hat die Zertifikatseinrichtung abgebrochen."
+vehicle_cert_next_internal: "Versuche es erneut oder starte das Smartphone neu, wenn der Fehler
+  bleibt."
+vehicle_cert_rejected_note: "Dein Fahrzeug hat das Verbindungszertifikat abgelehnt. Lade oder
+  aktualisiere das Fahrzeugzertifikat, um dich zu verbinden."
+action_allow_and_download: "Erlauben und laden"
+action_allow_updates: "Update-Prüfungen erlauben"
+action_download_certificate: "Zertifikat laden"
+action_decline: "Ablehnen"
+action_check_updates: "Nach Updates suchen"
+action_revoke_permission: "Serverzugriff widerrufen"
+action_remove_certificate: "Zertifikat entfernen"
+action_try_again: "Erneut versuchen"
+what_is_librehup: "Was ist librehup?"
+about_librehup: "librehup ist freie und quelloffene Software zur Projektion auf das
+  Infotainment-System deines Fahrzeugs. Sie bringt eine Oberfläche für unterwegs auf das
+  Fahrzeugdisplay, damit du deine Apps und Medien nutzen kannst. Bleib aufmerksam im Straßenverkehr
+  und beachte die geltenden Gesetze – die Bedienung eines Displays während der Fahrt kann je nach
+  Land eingeschränkt sein. Soweit gesetzlich zulässig, haften die Autoren von librehup nicht für
+  Schäden an deinem Fahrzeug, deinem Eigentum oder an Personen im Fahrzeug."
+action_close: "Schließen"
+diagnostics_title: "Diagnose"
+diagnostics_body: "Exportiere aktuelle Protokolle von librehup als ZIP-Archiv für Fehlerberichte."
+action_share_logs: "Gespeicherte Protokolle teilen"
+action_connect_safe_mode: "Im abgesicherten Modus verbinden"
+action_exit_safe_mode: "Abgesicherten Modus beenden"
+safe_mode_active: "Der abgesicherte Modus bleibt aktiv, bis er deaktiviert wird."
+safe_mode_session_active: "Der abgesicherte Modus ist für diese Sitzung aktiv."
+settings_title: "Einstellungen"
+settings_phone_only_badge: "Nur auf diesem Telefon"
+settings_section_connection: "Verbindung"
+settings_require_unlock_title: "Smartphone-Entsperrung erforderlich"
+settings_require_unlock_on_subtitle: "Fahrzeugbildschirm bleibt gesperrt, bis du dein Telefon
+  entsperrst"
+settings_require_unlock_off_subtitle: "Fahrzeugbildschirm öffnet sofort, auch wenn dein Telefon
+  gesperrt ist"
+settings_relock_title: "Smartphone beim Ablegen sperren"
+settings_relock_subtitle: "Telefon nach 5 s Stillstand auf Ladegerät oder Halterung erneut sperren"
+settings_relock_disabled_subtitle: "Verfügbar, wenn Smartphone-Entsperrung erforderlich ist"
+settings_security_load_failed: "Gespeicherte Sicherheitseinstellungen konnten nicht geladen werden.
+  Änderungen sind deaktiviert, bis die Einstellungsdatei wieder lesbar ist."
+settings_security_save_failed: "Sicherheitseinstellungen konnten nicht gespeichert werden."
+settings_section_apps: "Apps im Auto"
+settings_lock_all_title: "Alle Apps sperren"
+settings_lock_all_subtitle: "Telefonentsperrung vor dem Öffnen jeder App verlangen"
+settings_app_access_title: "App-Zugriff"
+settings_app_access_all_shown: "Alle Apps angezeigt"
+settings_app_access_locked: "{locked} gesperrt"
+settings_app_access_hidden: "{hidden} ausgeblendet"
+settings_app_access_locked_and_hidden: "{locked} gesperrt · {hidden} ausgeblendet"
+settings_app_access_all_locked: "Alle Apps gesperrt"
+settings_app_access_all_locked_and_hidden: "Alle Apps gesperrt · {hidden} ausgeblendet"
+settings_lock_all_banner: "Alle angezeigten Apps erfordern derzeit eine Entsperrung. Deine
+  Einzelregeln bleiben gespeichert und lassen sich unten weiter bearbeiten."
+launcher_apps_body: "Wähle, welche Apps auf dem Fahrzeugdisplay erscheinen. Gesperrte Apps erfordern
+  Zurück und dann Weiter am Lenkrad zum Öffnen."
+launcher_apps_loading: "Wird geladen…"
+launcher_apps_empty: "Keine startbaren Apps gefunden."
+launcher_apps_search_placeholder: "Apps suchen"
+launcher_apps_search_clear: "Suche leeren"
+launcher_apps_search_empty: "Keine passenden Apps gefunden."
+launcher_apps_list_failed: "Installierte Apps konnten nicht geladen werden."
+launcher_apps_load_failed: "Gespeicherte App-Zugriffsregeln konnten nicht geladen werden.
+  Änderungen sind deaktiviert, bis die Regeldatei wieder lesbar ist."
+launcher_apps_save_failed: "App-Zugriffsänderungen konnten nicht gespeichert werden."
+app_access_tooltip_shown: "Im Launcher sichtbar"
+app_access_tooltip_locked: "Gesperrt (Zurück, dann Weiter)"
+app_access_tooltip_hidden: "Im Launcher ausgeblendet"
+app_access_cycle_shown: "{app}: Im Launcher sichtbar, zum Sperren tippen"
+app_access_cycle_locked: "{app}: Gesperrt, zum Ausblenden tippen"
+app_access_cycle_hidden: "{app}: Im Launcher ausgeblendet, zum Zeigen tippen"
+status_no_vehicle_title: "Kein Fahrzeug gespeichert"
+status_no_vehicle_detail: "Einmal verbinden zum Speichern"
+status_no_vehicle_other_bt: "Anderes Bluetooth-Gerät verbunden"
+status_bluetooth_off_title: "Bluetooth ist aus"
+status_bluetooth_off_detail: "Bluetooth zum Verbinden einschalten"
+status_wifi_off_title: "WLAN ist aus"
+status_wifi_off_detail: "WLAN zum Verbinden einschalten"
+status_out_of_range_title: "Fahrzeug außer Reichweite"
+status_out_of_range_since: "Seit {age} getrennt"
+status_stopped_title: "Von dir beendet"
+status_stopped_detail: "Am Fahrzeug oder hier starten"
+status_stopped_since: "Vor {age} beendet"
+status_stopped_diagnostics_detail: "Du kannst die Projektion weiterhin vom Fahrzeugdisplay aus
+  starten."
+status_stopped_diagnostics_since: "Vor {age} beendet – du kannst weiterhin vom Fahrzeugdisplay aus
+  starten."
+status_ended_on_vehicle_title: "Am Fahrzeug beendet"
+status_ended_on_vehicle_detail: "Automatisches Verbinden pausiert"
+status_ended_on_vehicle_diagnostics: "Automatisches Verbinden pausiert – am Fahrzeug starten oder
+  auf „Kabellos verbinden“ tippen."
+status_waiting_title: "Warte auf Fahrzeug"
+status_waiting_open_link: "Warte auf Antwort des Fahrzeugs"
+status_waiting_listening: "Warte auf Fahrzeugstart"
+status_waiting_ready: "Bereit zum Verbinden"
+status_held_encryption_title: "Warte auf Bluetooth-Verschlüsselung"
+status_held_audio_title: "Warte auf Fahrzeug-Audio"
+status_held_short_links_title: "Gespeichertes WLAN wird versucht"
+status_held_usb_title: "Pausiert bei USB-Verbindung"
+status_held_dials_paused_title: "Automatisches Verbinden pausiert"
+status_refusing_title: "Fahrzeug lehnt Start ab"
+status_refusing_detail: "{count}× abgelehnt"
+status_refusing_since: "{count}× abgelehnt (seit {age})"
+status_refusing_diagnostics_detail: "{count}× abgelehnt – benötigt evtl. einen Moment oder
+  Infotainment-Neustart."
+status_refusing_diagnostics_since: "{count}× abgelehnt seit {age} – benötigt evtl. einen Moment oder
+  Infotainment-Neustart."
+status_needs_action_title: "Aktion erforderlich"
+status_usb_ready_title: "Fahrzeug über USB bereit"
+status_usb_approval_title: "USB-Fahrzeug braucht Freigabe"
+status_connecting_title: "Verbindet ({stage})"
+status_projecting_title: "Projektion aktiv"
+status_link_encrypted: "Bluetooth verschlüsselt"
+status_link_encrypted_age: "Bluetooth verschlüsselt (vor {age})"
+status_link_reconnected: "Vor {age} wieder verbunden nach {drop} Unterbrechung"
+status_link_up: "Bluetooth verbunden (noch nicht verschlüsselt)"
+status_link_up_age: "Bluetooth verbunden (vor {age})"
+status_link_down: "Bluetooth getrennt"
+status_link_down_age: "Bluetooth getrennt (vor {age})"
+status_link_unknown: "Bluetooth-Status unbekannt"
+status_audio_hfp_a2dp: "HFP, A2DP"
+status_audio_hfp: "HFP"
+status_audio_a2dp: "A2DP"
+status_wifi_on: "WLAN an"
+status_wifi_off: "WLAN aus"
+status_wifi_joined: "Fahrzeug-WLAN verbunden"
+status_path_listen: "Vom Fahrzeug"
+status_path_dial: "Bluetooth-Aufbau"
+status_path_wifi: "Gespeichertes WLAN"
+status_outcome_connected: "Verbunden"
+status_outcome_stopped: "Gestoppt"
+status_outcome_refused: "TCP abgelehnt"
+status_last_attempt: "Letzter Versuch: {summary}"
+status_last_attempt_age: "Letzter Versuch (vor {age}): {summary}"
+status_part_separator: " · "
+status_age_seconds: "{seconds}s"
+status_age_minutes: "{minutes}m"
+status_age_hours: "{hours}h {minutes}m"

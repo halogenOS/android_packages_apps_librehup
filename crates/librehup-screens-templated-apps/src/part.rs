@@ -1,0 +1,87 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+use librehup_templated_apps::{
+    ActionId, ChipId, GridItemId, KeypadKey, RowId, TabContentId, TemplateKind,
+};
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Part {
+    Template(TemplateKind),
+    Header,
+    Action(ActionId),
+    ActionStrip,
+    MapActionStrip,
+    Refresh,
+    Row(RowId),
+    Toggle(RowId),
+    GridItem(GridItemId),
+    Chip(ChipId),
+    Tab(TabContentId),
+    Loading,
+    NoItems,
+    Map,
+    MapSurface,
+    VisibleArea,
+    PanSwitch,
+    TurnPanel,
+    Maneuver,
+    Lanes,
+    NextStep,
+    Arrival,
+    Panel,
+    SearchField,
+    SignInField,
+    Key(KeypadKey),
+    DeleteDigit,
+    PhoneNumber,
+    Alert,
+    AlertDismiss,
+    AlertTimeout,
+    Toast,
+    TurnCard,
+    SuggestionsCard,
+    Suggestion(usize),
+}
+
+impl Part {
+    #[must_use]
+    pub fn tag(&self) -> String {
+        match self {
+            Self::Template(kind) => format!("templated-app-template-{kind:?}"),
+            Self::Header => "templated-app-header".to_owned(),
+            Self::Action(id) => format!("templated-app-action-{}", id.get()),
+            Self::ActionStrip => "templated-app-action-strip".to_owned(),
+            Self::MapActionStrip => "templated-app-map-action-strip".to_owned(),
+            Self::Refresh => "templated-app-refresh".to_owned(),
+            Self::Row(id) => format!("templated-app-row-{}", id.get()),
+            Self::Toggle(id) => format!("templated-app-toggle-{}", id.get()),
+            Self::GridItem(id) => format!("templated-app-grid-item-{}", id.get()),
+            Self::Chip(id) => format!("templated-app-chip-{}", id.get()),
+            Self::Tab(id) => format!("templated-app-tab-{}", id.as_str()),
+            Self::Loading => "templated-app-loading".to_owned(),
+            Self::NoItems => "templated-app-no-items".to_owned(),
+            Self::Map => "templated-app-map".to_owned(),
+            Self::MapSurface => "templated-app-map-surface".to_owned(),
+            Self::VisibleArea => "templated-app-visible-area".to_owned(),
+            Self::PanSwitch => "templated-app-pan-switch".to_owned(),
+            Self::TurnPanel => "templated-app-turn-panel".to_owned(),
+            Self::Maneuver => "templated-app-maneuver".to_owned(),
+            Self::Lanes => "templated-app-lanes".to_owned(),
+            Self::NextStep => "templated-app-next-step".to_owned(),
+            Self::Arrival => "templated-app-arrival".to_owned(),
+            Self::Panel => "templated-app-panel".to_owned(),
+            Self::SearchField => "templated-app-search-field".to_owned(),
+            Self::SignInField => "templated-app-sign-in-field".to_owned(),
+            Self::Key(key) => format!("templated-app-key-{}", key.symbol()),
+            Self::DeleteDigit => "templated-app-delete-digit".to_owned(),
+            Self::PhoneNumber => "templated-app-phone-number".to_owned(),
+            Self::Alert => "templated-app-alert".to_owned(),
+            Self::AlertDismiss => "templated-app-alert-dismiss".to_owned(),
+            Self::AlertTimeout => "templated-app-alert-timeout".to_owned(),
+            Self::Toast => "templated-app-toast".to_owned(),
+            Self::TurnCard => "templated-app-turn-card".to_owned(),
+            Self::SuggestionsCard => "templated-app-suggestions-card".to_owned(),
+            Self::Suggestion(place) => format!("templated-app-suggestion-{place}"),
+        }
+    }
+}

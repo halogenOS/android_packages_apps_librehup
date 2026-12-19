@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+PARAMETER_KEY_REQUEST_SYNC_FRAME = { class = "android.media.MediaCodec", field = "PARAMETER_KEY_REQUEST_SYNC_FRAME", type = "str" }
+
+COLOR_FORMAT_SURFACE = { class = "android.media.MediaCodecInfo$CodecCapabilities", field = "COLOR_FormatSurface", type = "i32" }
+
+H264_PROFILE_BASELINE = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCProfileBaseline", type = "i32" }
+H265_PROFILE_MAIN = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCProfileMain", type = "i32" }
+
+H264_LEVEL_1 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel1", type = "i32" }
+H264_LEVEL_11 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel11", type = "i32" }
+H264_LEVEL_12 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel12", type = "i32" }
+H264_LEVEL_13 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel13", type = "i32" }
+H264_LEVEL_2 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel2", type = "i32" }
+H264_LEVEL_21 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel21", type = "i32" }
+H264_LEVEL_22 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel22", type = "i32" }
+H264_LEVEL_3 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel3", type = "i32" }
+H264_LEVEL_31 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel31", type = "i32" }
+H264_LEVEL_32 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel32", type = "i32" }
+H264_LEVEL_4 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel4", type = "i32" }
+H264_LEVEL_41 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel41", type = "i32" }
+H264_LEVEL_42 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel42", type = "i32" }
+H264_LEVEL_5 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel5", type = "i32" }
+H264_LEVEL_51 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel51", type = "i32" }
+H264_LEVEL_52 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel52", type = "i32" }
+H264_LEVEL_6 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel6", type = "i32" }
+H264_LEVEL_61 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel61", type = "i32" }
+H264_LEVEL_62 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "AVCLevel62", type = "i32" }
+
+H265_MAIN_TIER_LEVEL_1 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel1", type = "i32" }
+H265_MAIN_TIER_LEVEL_2 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel2", type = "i32" }
+H265_MAIN_TIER_LEVEL_21 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel21", type = "i32" }
+H265_MAIN_TIER_LEVEL_3 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel3", type = "i32" }
+H265_MAIN_TIER_LEVEL_31 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel31", type = "i32" }
+H265_MAIN_TIER_LEVEL_4 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel4", type = "i32" }
+H265_MAIN_TIER_LEVEL_41 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel41", type = "i32" }
+H265_MAIN_TIER_LEVEL_5 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel5", type = "i32" }
+H265_MAIN_TIER_LEVEL_51 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel51", type = "i32" }
+H265_MAIN_TIER_LEVEL_52 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel52", type = "i32" }
+H265_MAIN_TIER_LEVEL_6 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel6", type = "i32" }
+H265_MAIN_TIER_LEVEL_61 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel61", type = "i32" }
+H265_MAIN_TIER_LEVEL_62 = { class = "android.media.MediaCodecInfo$CodecProfileLevel", field = "HEVCMainTierLevel62", type = "i32" }
+
+REGULAR_CODECS = { class = "android.media.MediaCodecList", field = "REGULAR_CODECS", type = "i32" }
+
+KEY_BIT_RATE = { class = "android.media.MediaFormat", field = "KEY_BIT_RATE", type = "str" }
+KEY_COLOR_FORMAT = { class = "android.media.MediaFormat", field = "KEY_COLOR_FORMAT", type = "str" }
+KEY_FRAME_RATE = { class = "android.media.MediaFormat", field = "KEY_FRAME_RATE", type = "str" }
+KEY_HEIGHT = { class = "android.media.MediaFormat", field = "KEY_HEIGHT", type = "str" }
+KEY_I_FRAME_INTERVAL = { class = "android.media.MediaFormat", field = "KEY_I_FRAME_INTERVAL", type = "str" }
+KEY_LEVEL = { class = "android.media.MediaFormat", field = "KEY_LEVEL", type = "str" }
+KEY_LATENCY = { class = "android.media.MediaFormat", field = "KEY_LATENCY", type = "str" }
+KEY_MAX_B_FRAMES = { class = "android.media.MediaFormat", field = "KEY_MAX_B_FRAMES", type = "str" }
+KEY_MIME = { class = "android.media.MediaFormat", field = "KEY_MIME", type = "str" }
+KEY_OPERATING_RATE = { class = "android.media.MediaFormat", field = "KEY_OPERATING_RATE", type = "str" }
+KEY_PRIORITY = { class = "android.media.MediaFormat", field = "KEY_PRIORITY", type = "str" }
+KEY_PREPEND_HEADER_TO_SYNC_FRAMES = { class = "android.media.MediaFormat", field = "KEY_PREPEND_HEADER_TO_SYNC_FRAMES", type = "str" }
+KEY_PROFILE = { class = "android.media.MediaFormat", field = "KEY_PROFILE", type = "str" }
+KEY_WIDTH = { class = "android.media.MediaFormat", field = "KEY_WIDTH", type = "str" }
+MIME_TYPE_H264 = { class = "android.media.MediaFormat", field = "MIMETYPE_VIDEO_AVC", type = "str" }
+MIME_TYPE_H265 = { class = "android.media.MediaFormat", field = "MIMETYPE_VIDEO_HEVC", type = "str" }

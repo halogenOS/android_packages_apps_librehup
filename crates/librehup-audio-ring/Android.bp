@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+genrule {
+    name: "librehup_audio_ring_aosp_constants",
+    defaults: ["librehup_aosp_constants_defaults"],
+    srcs: ["aosp-constants.toml"],
+    device_common_srcs: [
+        ":librehup-projected-app-contract",
+    ],
+    cmd: "$(location librehup-aosp-constants) $(location aosp-constants.toml) $(out) " +
+        "projected-app-contract=$(location :librehup-projected-app-contract)",
+}
+
+rust_library {
+    name: "liblibrehup_audio_ring",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_audio_ring",
+    crate_root: "src/lib.rs",
+    srcs: [":librehup_audio_ring_aosp_constants"],
+    rustlibs: [
+        "libjni_0_22",
+        "liblibc",
+        "liblog_rust",
+        "libndk",
+    ],
+}

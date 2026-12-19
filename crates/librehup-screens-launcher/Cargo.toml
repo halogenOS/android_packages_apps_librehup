@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-screens-launcher"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+lavashell-components.workspace = true
+lavashell-core.workspace = true
+lavashell-lucide.workspace = true
+librehup-templated-apps.workspace = true
+librehup-language.workspace = true
+num-traits.workspace = true
+librehup-screens-controls.workspace = true
+librehup-screens-taskbar.workspace = true
+librehup-screens-theme.workspace = true
+librehup-settings-core.workspace = true
+librehup-shell-model.workspace = true
+librehup-vehicle-apps.workspace = true
+
+[build-dependencies]
+librehup-words-build-script.workspace = true
+
+[dev-dependencies]
+lavashell-test-fixtures.workspace = true
+librehup-screens-test-support.workspace = true
+
+[lints]
+workspace = true

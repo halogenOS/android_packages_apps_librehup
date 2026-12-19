@@ -1,0 +1,284 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[workspace]
+members = [
+    "crates/librehup-aap-bootstrap",
+    "crates/librehup-aap-control",
+    "crates/librehup-aap-driver",
+    "crates/librehup-aap-identity",
+    "crates/librehup-aap-input",
+    "crates/librehup-aap-media",
+    "crates/librehup-aap-playback",
+    "crates/librehup-aap-protocol",
+    "crates/librehup-aap-registry",
+    "crates/librehup-aap-sensors",
+    "crates/librehup-aap-session",
+    "crates/librehup-aap-vehicle-services",
+    "crates/librehup-aap-wireless",
+    "crates/librehup-aosp-templated-app-host",
+    "crates/librehup-aosp-composition",
+    "crates/librehup-aosp-constants",
+    "crates/librehup-aosp-constants-build-script",
+    "crates/librehup-aosp-device-app",
+    "crates/librehup-aosp-device-status",
+    "crates/librehup-aosp-editor",
+    "crates/librehup-aosp-host",
+    "crates/librehup-aosp-hosted-apps",
+    "crates/librehup-aosp-hosted-audio",
+    "crates/librehup-aosp-icon-theme",
+    "crates/librehup-aosp-media-sessions",
+    "crates/librehup-aosp-notifications",
+    "crates/librehup-aosp-permissions",
+    "crates/librehup-aosp-playback-capture",
+    "crates/librehup-aosp-screen",
+    "crates/librehup-aosp-service",
+    "crates/librehup-aosp-wireless",
+    "crates/librehup-aospcustom-direct-outputs",
+    "crates/librehup-aosppriv-audio-policy",
+    "crates/librehup-aosppriv-hosted-activities",
+    "crates/librehup-audio-convert",
+    "crates/librehup-audio-format",
+    "crates/librehup-audio-mix",
+    "crates/librehup-audio-output-format",
+    "crates/librehup-audio-ring",
+    "crates/librehup-templated-apps",
+    "crates/librehup-vehicle-audio",
+    "crates/librehup-vehicle-memory",
+    "crates/librehup-vehicle-video",
+    "crates/librehup-card-surfaces",
+    "crates/librehup-cause-chain",
+    "crates/librehup-device-app",
+    "crates/librehup-hosted-apps",
+    "crates/librehup-hosted-audio",
+    "crates/librehup-hosted-windows",
+    "crates/librehup-jni-boundary",
+    "crates/librehup-language",
+    "crates/librehup",
+    "crates/librehup-media-core",
+    "crates/librehup-media-sessions",
+    "crates/librehup-ndk-encoder",
+    "crates/librehup-ndk-image",
+    "crates/librehup-ndk-motion",
+    "crates/librehup-notifications",
+    "crates/librehup-permissions",
+    "crates/librehup-prepare-advisory-database",
+    "crates/librehup-projection-api",
+    "crates/librehup-projection-core",
+    "crates/librehup-screens-templated-apps",
+    "crates/librehup-screens-vehicle-home",
+    "crates/librehup-screens-controls",
+    "crates/librehup-screens-device",
+    "crates/librehup-screens-launcher",
+    "crates/librehup-screens-settings",
+    "crates/librehup-screens-taskbar",
+    "crates/librehup-screens-test-support",
+    "crates/librehup-screens-theme",
+    "crates/librehup-screens-vehicle",
+    "crates/librehup-screens-vitals",
+    "crates/librehup-settings-core",
+    "crates/librehup-shell-insets",
+    "crates/librehup-shell-model",
+    "crates/librehup-usb-transport",
+    "crates/librehup-vehicle-apps",
+    "crates/librehup-vehicle-data",
+    "crates/librehup-vitals-app",
+    "crates/librehup-vitals-speed",
+    "crates/librehup-wireless-transport",
+    "crates/librehup-wireless-wait",
+    "crates/librehup-words",
+    "crates/librehup-words-build-script",
+    "crates/librehup-words-generated-code-tests",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+librehup-aap-bootstrap = { path = "crates/librehup-aap-bootstrap" }
+librehup-aap-control = { path = "crates/librehup-aap-control" }
+librehup-aap-driver = { path = "crates/librehup-aap-driver" }
+librehup-aap-identity = { path = "crates/librehup-aap-identity" }
+librehup-aap-input = { path = "crates/librehup-aap-input" }
+librehup-aap-media = { path = "crates/librehup-aap-media" }
+librehup-aap-playback = { path = "crates/librehup-aap-playback" }
+librehup-aap-protocol = { path = "crates/librehup-aap-protocol" }
+librehup-aap-registry = { path = "crates/librehup-aap-registry" }
+librehup-aap-sensors = { path = "crates/librehup-aap-sensors" }
+librehup-aap-session = { path = "crates/librehup-aap-session" }
+librehup-aap-vehicle-services = { path = "crates/librehup-aap-vehicle-services" }
+librehup-aap-wireless = { path = "crates/librehup-aap-wireless" }
+librehup-aosp-templated-app-host = { path = "crates/librehup-aosp-templated-app-host" }
+librehup-aosp-composition = { path = "crates/librehup-aosp-composition" }
+librehup-aosp-constants = { path = "crates/librehup-aosp-constants" }
+librehup-aosp-constants-build-script = { path = "crates/librehup-aosp-constants-build-script" }
+librehup-aosp-device-app = { path = "crates/librehup-aosp-device-app" }
+librehup-aosp-device-status = { path = "crates/librehup-aosp-device-status" }
+librehup-aosp-editor = { path = "crates/librehup-aosp-editor" }
+librehup-aosp-host = { path = "crates/librehup-aosp-host" }
+librehup-aosp-hosted-apps = { path = "crates/librehup-aosp-hosted-apps" }
+librehup-aosp-hosted-audio = { path = "crates/librehup-aosp-hosted-audio" }
+librehup-aosp-icon-theme = { path = "crates/librehup-aosp-icon-theme" }
+librehup-aosp-media-sessions = { path = "crates/librehup-aosp-media-sessions" }
+librehup-aosp-notifications = { path = "crates/librehup-aosp-notifications" }
+librehup-aosp-permissions = { path = "crates/librehup-aosp-permissions" }
+librehup-aosp-playback-capture = { path = "crates/librehup-aosp-playback-capture" }
+librehup-aosp-screen = { path = "crates/librehup-aosp-screen" }
+librehup-aosp-service = { path = "crates/librehup-aosp-service" }
+librehup-aosp-wireless = { path = "crates/librehup-aosp-wireless" }
+librehup-aospcustom-direct-outputs = { path = "crates/librehup-aospcustom-direct-outputs" }
+librehup-aosppriv-audio-policy = { path = "crates/librehup-aosppriv-audio-policy" }
+librehup-aosppriv-hosted-activities = { path = "crates/librehup-aosppriv-hosted-activities" }
+librehup-audio-convert = { path = "crates/librehup-audio-convert" }
+librehup-audio-format = { path = "crates/librehup-audio-format" }
+librehup-audio-mix = { path = "crates/librehup-audio-mix" }
+librehup-audio-output-format = { path = "crates/librehup-audio-output-format" }
+librehup-audio-ring = { path = "crates/librehup-audio-ring" }
+base64 = { version = "=0.22.1" }
+build-rs = { version = "=0.3.5" }
+librehup-templated-apps = { path = "crates/librehup-templated-apps" }
+librehup-vehicle-audio = { path = "crates/librehup-vehicle-audio" }
+librehup-vehicle-memory = { path = "crates/librehup-vehicle-memory" }
+librehup-vehicle-video = { path = "crates/librehup-vehicle-video" }
+librehup-card-surfaces = { path = "crates/librehup-card-surfaces" }
+librehup-cause-chain = { path = "crates/librehup-cause-chain" }
+librehup-device-app = { path = "crates/librehup-device-app" }
+der = { version = "=0.7.10", default-features = false, features = ["alloc", "oid", "std", "zeroize"] }
+fixed_decimal = { version = "=0.7.3", features = ["ryu"] }
+librehup-hosted-apps = { path = "crates/librehup-hosted-apps" }
+librehup-hosted-audio = { path = "crates/librehup-hosted-audio" }
+librehup-hosted-windows = { path = "crates/librehup-hosted-windows" }
+icu_decimal = { version = "=2.3.0", features = ["alloc"] }
+icu_locale_core = { version = "=2.3.0", features = ["alloc"] }
+icu_provider = { version = "=2.3.1" }
+jni = { version = "=0.22.4" }
+librehup-jni-boundary = { path = "crates/librehup-jni-boundary" }
+librehup-language = { path = "crates/librehup-language" }
+libc = { version = "=0.2.191" }
+log = { version = "=0.4.34" }
+material-colors = { version = "=0.5.0" }
+librehup-media-core = { path = "crates/librehup-media-core" }
+librehup-media-sessions = { path = "crates/librehup-media-sessions" }
+miniz_oxide = { version = "=0.9.1" }
+ndk = { version = "=0.9.0", default-features = false, features = ["media", "api-level-30"] }
+librehup-ndk-encoder = { path = "crates/librehup-ndk-encoder" }
+librehup-ndk-image = { path = "crates/librehup-ndk-image" }
+librehup-ndk-motion = { path = "crates/librehup-ndk-motion" }
+librehup-notifications = { path = "crates/librehup-notifications" }
+librehup-permissions = { path = "crates/librehup-permissions" }
+ndk-sys = { version = "=0.6.0", default-features = false, features = ["media"] }
+num-traits = { version = "=0.2.19" }
+librehup-prepare-advisory-database = { path = "crates/librehup-prepare-advisory-database" }
+librehup-projection-api = { path = "crates/librehup-projection-api" }
+librehup-projection-core = { path = "crates/librehup-projection-core" }
+png = { version = "=0.18.1" }
+prost = { version = "=0.14.6", default-features = false, features = ["derive", "std"] }
+ring = { version = "=0.17.14", features = ["std"] }
+rustix = { version = "=1.1.6", default-features = false, features = ["event", "net", "process", "std"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-webpki = { version = "=0.103.16", default-features = false, features = ["alloc", "ring", "std"] }
+librehup-screens-templated-apps = { path = "crates/librehup-screens-templated-apps" }
+librehup-screens-vehicle-home = { path = "crates/librehup-screens-vehicle-home" }
+librehup-screens-controls = { path = "crates/librehup-screens-controls" }
+librehup-screens-device = { path = "crates/librehup-screens-device" }
+librehup-screens-launcher = { path = "crates/librehup-screens-launcher" }
+librehup-screens-settings = { path = "crates/librehup-screens-settings" }
+librehup-screens-taskbar = { path = "crates/librehup-screens-taskbar" }
+librehup-screens-test-support = { path = "crates/librehup-screens-test-support" }
+librehup-screens-theme = { path = "crates/librehup-screens-theme" }
+librehup-screens-vehicle = { path = "crates/librehup-screens-vehicle" }
+librehup-screens-vitals = { path = "crates/librehup-screens-vitals" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.146" }
+librehup-settings-core = { path = "crates/librehup-settings-core" }
+librehup-shell-insets = { path = "crates/librehup-shell-insets" }
+librehup-shell-model = { path = "crates/librehup-shell-model" }
+toml = { version = "=0.8.23" }
+twox-hash = { version = "=2.1.5", default-features = false, features = ["xxhash64"] }
+librehup-usb-transport = { path = "crates/librehup-usb-transport" }
+url = { version = "=2.5.8" }
+uuid = { version = "=1.29.0", default-features = false }
+librehup-vehicle-apps = { path = "crates/librehup-vehicle-apps" }
+librehup-vehicle-data = { path = "crates/librehup-vehicle-data" }
+librehup-vitals-app = { path = "crates/librehup-vitals-app" }
+librehup-vitals-speed = { path = "crates/librehup-vitals-speed" }
+librehup-wireless-transport = { path = "crates/librehup-wireless-transport" }
+librehup-wireless-wait = { path = "crates/librehup-wireless-wait" }
+librehup-words = { path = "crates/librehup-words" }
+librehup-words-build-script = { path = "crates/librehup-words-build-script" }
+x509-cert = { version = "=0.2.5", default-features = false }
+zeroize = { version = "=1.9.1", default-features = false, features = ["alloc"] }
+
+[workspace.dependencies.lavashell]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+default-features = false
+
+[workspace.dependencies.lavashell-aosp]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-build-script]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-components]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-core]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-enum-values]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-keyboard]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-lucide]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-platform]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-renderer]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-runtime]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-test-fixtures]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-test-platform]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.dependencies.lavashell-test-platform-stand-ins]
+git = "https://github.com/xdevs23/lavashell"
+rev = "5a251aedbe1dfaf8d46081a5fc4d2dd7efd30d1c"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_results = "deny"
+warnings = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+allow_attributes = "deny"
+as_conversions = "deny"
+expect_used = "deny"
+let_underscore_must_use = "deny"
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "deny"

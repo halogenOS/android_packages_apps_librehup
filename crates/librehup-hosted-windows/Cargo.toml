@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-hosted-windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+icu_locale_core.workspace = true
+lavashell-core.workspace = true
+librehup-shell-insets.workspace = true
+librehup-shell-model.workspace = true
+
+[lints]
+workspace = true

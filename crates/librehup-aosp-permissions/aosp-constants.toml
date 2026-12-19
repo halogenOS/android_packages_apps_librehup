@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["system-stubs"]
+
+[constants]
+ADD_ALWAYS_UNLOCKED_DISPLAY = { class = "android.Manifest$permission", field = "ADD_ALWAYS_UNLOCKED_DISPLAY", type = "str" }
+ADD_TRUSTED_DISPLAY = { class = "android.Manifest$permission", field = "ADD_TRUSTED_DISPLAY", type = "str" }
+BLUETOOTH_CONNECT = { class = "android.Manifest$permission", field = "BLUETOOTH_CONNECT", type = "str" }
+CREATE_VIRTUAL_DEVICE = { class = "android.Manifest$permission", field = "CREATE_VIRTUAL_DEVICE", type = "str" }
+MEDIA_CONTENT_CONTROL = { class = "android.Manifest$permission", field = "MEDIA_CONTENT_CONTROL", type = "str" }
+MODIFY_AUDIO_ROUTING = { class = "android.Manifest$permission", field = "MODIFY_AUDIO_ROUTING", type = "str" }
+NEARBY_WIFI_DEVICES = { class = "android.Manifest$permission", field = "NEARBY_WIFI_DEVICES", type = "str" }
+POST_NOTIFICATIONS = { class = "android.Manifest$permission", field = "POST_NOTIFICATIONS", type = "str" }
+RECORD_AUDIO = { class = "android.Manifest$permission", field = "RECORD_AUDIO", type = "str" }
+REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION = { class = "android.Manifest$permission", field = "REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION", type = "str" }
+REQUEST_COMPANION_SELF_MANAGED = { class = "android.Manifest$permission", field = "REQUEST_COMPANION_SELF_MANAGED", type = "str" }
+
+AUTOMOTIVE_PROJECTION_ROLE = { class = "android.companion.AssociationRequest", field = "DEVICE_PROFILE_AUTOMOTIVE_PROJECTION", type = "str" }
+
+PERMISSION_GRANTED = { class = "android.content.pm.PackageManager", field = "PERMISSION_GRANTED", type = "i32" }

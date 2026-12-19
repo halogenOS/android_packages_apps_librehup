@@ -1,0 +1,13 @@
+/.cache/
+.gradle/
+.kotlin/
+**/build/
+/target/
+/local.properties
+/.idea/
+*.iml
+__pycache__/
+/.local/
+/result
+/result-*
+/aosp/debug-key/

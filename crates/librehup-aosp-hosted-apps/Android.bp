@@ -1,0 +1,39 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+genrule {
+    name: "librehup_aosp_hosted_apps_aosp_constants",
+    defaults: ["librehup_aosp_constants_defaults"],
+    srcs: ["aosp-constants.toml"],
+    device_common_srcs: [
+        ":sdk_public_36_android",
+        ":librehup-projected-app-contract",
+    ],
+    cmd: "$(location librehup-aosp-constants) $(location aosp-constants.toml) $(out) " +
+        "platform=$(location :sdk_public_36_android) projected-app-contract=$(location :librehup-projected-app-contract)",
+}
+
+rust_library {
+    name: "liblibrehup_aosp_hosted_apps",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_aosp_hosted_apps",
+    crate_root: "src/lib.rs",
+    srcs: [":librehup_aosp_hosted_apps_aosp_constants"],
+    rustlibs: [
+        "libicu_locale_core_2_3",
+        "libjni_0_22",
+        "liblavashell_core",
+        "liblibrehup_aosp_host",
+        "liblibrehup_hosted_apps",
+        "liblibrehup_hosted_windows",
+        "liblibrehup_media_core",
+        "liblibrehup_shell_insets",
+        "liblibrehup_shell_model",
+        "libnum_traits",
+    ],
+}

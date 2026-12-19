@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-wireless"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-wireless-transport.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-aosp-host.workspace = true
+librehup-cause-chain.workspace = true
+jni.workspace = true
+ndk-sys.workspace = true
+rustix.workspace = true
+
+[dev-dependencies]
+rustix.workspace = true
+
+[build-dependencies]
+librehup-aosp-constants-build-script.workspace = true
+
+[lints]
+workspace = true

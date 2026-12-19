@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["system-stubs"]
+
+[constants]
+TOUCH_CANCEL = { class = "android.hardware.input.VirtualTouchEvent", field = "ACTION_CANCEL", type = "i32" }
+TOUCH_DOWN = { class = "android.hardware.input.VirtualTouchEvent", field = "ACTION_DOWN", type = "i32" }
+TOUCH_MOVE = { class = "android.hardware.input.VirtualTouchEvent", field = "ACTION_MOVE", type = "i32" }
+TOUCH_UP = { class = "android.hardware.input.VirtualTouchEvent", field = "ACTION_UP", type = "i32" }
+
+TOOL_FINGER = { class = "android.hardware.input.VirtualTouchEvent", field = "TOOL_TYPE_FINGER", type = "i32" }
+TOOL_PALM = { class = "android.hardware.input.VirtualTouchEvent", field = "TOOL_TYPE_PALM", type = "i32" }
+
+KEYCODE_BACK = { class = "android.view.KeyEvent", field = "KEYCODE_BACK", type = "i32" }
+
+TYPE_MASK_CLASS = { class = "android.text.InputType", field = "TYPE_MASK_CLASS", type = "i32" }
+TYPE_CLASS_TEXT = { class = "android.text.InputType", field = "TYPE_CLASS_TEXT", type = "i32" }
+TYPE_CLASS_NUMBER = { class = "android.text.InputType", field = "TYPE_CLASS_NUMBER", type = "i32" }
+TYPE_CLASS_PHONE = { class = "android.text.InputType", field = "TYPE_CLASS_PHONE", type = "i32" }
+TYPE_CLASS_DATETIME = { class = "android.text.InputType", field = "TYPE_CLASS_DATETIME", type = "i32" }
+TYPE_MASK_VARIATION = { class = "android.text.InputType", field = "TYPE_MASK_VARIATION", type = "i32" }
+TYPE_TEXT_VARIATION_EMAIL_ADDRESS = { class = "android.text.InputType", field = "TYPE_TEXT_VARIATION_EMAIL_ADDRESS", type = "i32" }
+TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS = { class = "android.text.InputType", field = "TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS", type = "i32" }
+TYPE_TEXT_VARIATION_URI = { class = "android.text.InputType", field = "TYPE_TEXT_VARIATION_URI", type = "i32" }
+TYPE_TEXT_FLAG_CAP_CHARACTERS = { class = "android.text.InputType", field = "TYPE_TEXT_FLAG_CAP_CHARACTERS", type = "i32" }
+TYPE_TEXT_FLAG_CAP_WORDS = { class = "android.text.InputType", field = "TYPE_TEXT_FLAG_CAP_WORDS", type = "i32" }
+TYPE_TEXT_FLAG_CAP_SENTENCES = { class = "android.text.InputType", field = "TYPE_TEXT_FLAG_CAP_SENTENCES", type = "i32" }
+TYPE_TEXT_FLAG_MULTI_LINE = { class = "android.text.InputType", field = "TYPE_TEXT_FLAG_MULTI_LINE", type = "i32" }
+
+IME_MASK_ACTION = { class = "android.view.inputmethod.EditorInfo", field = "IME_MASK_ACTION", type = "i32" }
+IME_ACTION_SEARCH = { class = "android.view.inputmethod.EditorInfo", field = "IME_ACTION_SEARCH", type = "i32" }
+IME_ACTION_DONE = { class = "android.view.inputmethod.EditorInfo", field = "IME_ACTION_DONE", type = "i32" }
+IME_ACTION_NEXT = { class = "android.view.inputmethod.EditorInfo", field = "IME_ACTION_NEXT", type = "i32" }
+IME_ACTION_GO = { class = "android.view.inputmethod.EditorInfo", field = "IME_ACTION_GO", type = "i32" }
+IME_ACTION_SEND = { class = "android.view.inputmethod.EditorInfo", field = "IME_ACTION_SEND", type = "i32" }
+IME_FLAG_NO_ENTER_ACTION = { class = "android.view.inputmethod.EditorInfo", field = "IME_FLAG_NO_ENTER_ACTION", type = "i32" }
+
+KEYCODE_TAB = { class = "android.view.KeyEvent", field = "KEYCODE_TAB", type = "i32" }
+KEYCODE_ENTER = { class = "android.view.KeyEvent", field = "KEYCODE_ENTER", type = "i32" }
+KEYCODE_SPACE = { class = "android.view.KeyEvent", field = "KEYCODE_SPACE", type = "i32" }
+KEYCODE_DEL = { class = "android.view.KeyEvent", field = "KEYCODE_DEL", type = "i32" }
+KEYCODE_INSERT = { class = "android.view.KeyEvent", field = "KEYCODE_INSERT", type = "i32" }
+KEYCODE_FORWARD_DEL = { class = "android.view.KeyEvent", field = "KEYCODE_FORWARD_DEL", type = "i32" }
+KEYCODE_ESCAPE = { class = "android.view.KeyEvent", field = "KEYCODE_ESCAPE", type = "i32" }
+KEYCODE_MENU = { class = "android.view.KeyEvent", field = "KEYCODE_MENU", type = "i32" }
+KEYCODE_DPAD_LEFT = { class = "android.view.KeyEvent", field = "KEYCODE_DPAD_LEFT", type = "i32" }
+KEYCODE_DPAD_RIGHT = { class = "android.view.KeyEvent", field = "KEYCODE_DPAD_RIGHT", type = "i32" }
+KEYCODE_DPAD_UP = { class = "android.view.KeyEvent", field = "KEYCODE_DPAD_UP", type = "i32" }
+KEYCODE_DPAD_DOWN = { class = "android.view.KeyEvent", field = "KEYCODE_DPAD_DOWN", type = "i32" }
+KEYCODE_PAGE_UP = { class = "android.view.KeyEvent", field = "KEYCODE_PAGE_UP", type = "i32" }
+KEYCODE_PAGE_DOWN = { class = "android.view.KeyEvent", field = "KEYCODE_PAGE_DOWN", type = "i32" }
+KEYCODE_MOVE_HOME = { class = "android.view.KeyEvent", field = "KEYCODE_MOVE_HOME", type = "i32" }
+KEYCODE_MOVE_END = { class = "android.view.KeyEvent", field = "KEYCODE_MOVE_END", type = "i32" }
+KEYCODE_F1 = { class = "android.view.KeyEvent", field = "KEYCODE_F1", type = "i32" }
+KEYCODE_F2 = { class = "android.view.KeyEvent", field = "KEYCODE_F2", type = "i32" }
+KEYCODE_F3 = { class = "android.view.KeyEvent", field = "KEYCODE_F3", type = "i32" }
+KEYCODE_F4 = { class = "android.view.KeyEvent", field = "KEYCODE_F4", type = "i32" }
+KEYCODE_F5 = { class = "android.view.KeyEvent", field = "KEYCODE_F5", type = "i32" }
+KEYCODE_F6 = { class = "android.view.KeyEvent", field = "KEYCODE_F6", type = "i32" }
+KEYCODE_F7 = { class = "android.view.KeyEvent", field = "KEYCODE_F7", type = "i32" }
+KEYCODE_F8 = { class = "android.view.KeyEvent", field = "KEYCODE_F8", type = "i32" }
+KEYCODE_F9 = { class = "android.view.KeyEvent", field = "KEYCODE_F9", type = "i32" }
+KEYCODE_F10 = { class = "android.view.KeyEvent", field = "KEYCODE_F10", type = "i32" }
+KEYCODE_F11 = { class = "android.view.KeyEvent", field = "KEYCODE_F11", type = "i32" }
+KEYCODE_F12 = { class = "android.view.KeyEvent", field = "KEYCODE_F12", type = "i32" }

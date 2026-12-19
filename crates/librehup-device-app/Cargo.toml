@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-device-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-media.workspace = true
+librehup-permissions.workspace = true
+librehup-projection-api.workspace = true
+librehup-screens-device.workspace = true
+librehup-settings-core.workspace = true
+librehup-usb-transport.workspace = true
+librehup-wireless-transport.workspace = true
+librehup-wireless-wait.workspace = true
+
+[dev-dependencies]
+librehup-aap-identity.workspace = true
+
+[lints]
+workspace = true

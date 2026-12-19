@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+connection_channel: "Vehicle connection"
+connection_title: "Connected to vehicle"
+requests_channel: "Vehicle requests"
+access_notice_title: "Notification access needed"
+access_notice_body: "Tap to open settings, then turn on Allow notification access."
+access_notice_app_info: "App info"
+audio_output_device: "Vehicle"
+waiting_for_video: "Waiting for librehup"
+safe_mode_taps: "Safe mode — taps: {count}"
+safe_mode_tap_button: "Tap me"

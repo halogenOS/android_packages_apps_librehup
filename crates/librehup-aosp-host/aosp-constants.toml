@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+ERROR = { class = "android.util.Log", field = "ERROR", type = "i32" }
+INFO = { class = "android.util.Log", field = "INFO", type = "i32" }
+WARN = { class = "android.util.Log", field = "WARN", type = "i32" }

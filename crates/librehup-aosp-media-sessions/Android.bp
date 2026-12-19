@@ -1,0 +1,35 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+genrule {
+    name: "librehup_aosp_media_sessions_aosp_constants",
+    defaults: ["librehup_aosp_constants_defaults"],
+    srcs: ["aosp-constants.toml"],
+    device_common_srcs: [
+        ":sdk_system_36_android",
+    ],
+    cmd: "$(location librehup-aosp-constants) $(location aosp-constants.toml) $(out) " +
+        "system-stubs=$(location :sdk_system_36_android)",
+}
+
+rust_library {
+    name: "liblibrehup_aosp_media_sessions",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_aosp_media_sessions",
+    crate_root: "src/lib.rs",
+    srcs: [":librehup_aosp_media_sessions_aosp_constants"],
+    rustlibs: [
+        "libjni_0_22",
+        "liblibrehup_aosp_host",
+        "liblibrehup_aosp_hosted_apps",
+        "liblibrehup_aosp_permissions",
+        "liblibrehup_media_core",
+        "liblibrehup_media_sessions",
+        "liblibrehup_ndk_image",
+    ],
+}

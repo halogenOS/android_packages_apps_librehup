@@ -1,0 +1,36 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+rust_library_host {
+    name: "liblibrehup_aosp_constants",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_aosp_constants",
+    crate_root: "src/lib.rs",
+    rustlibs: [
+        "liblibrehup_cause_chain",
+        "libminiz_oxide",
+        "libserde",
+        "libtoml",
+    ],
+    compile_multilib: "first",
+}
+
+rust_binary_host {
+    name: "librehup-aosp-constants",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_aosp_constants",
+    crate_root: "src/main.rs",
+    rustlibs: [
+        "liblibrehup_aosp_constants",
+        "liblibrehup_cause_chain",
+        "libminiz_oxide",
+        "libserde",
+        "libtoml",
+    ],
+    compile_multilib: "first",
+}

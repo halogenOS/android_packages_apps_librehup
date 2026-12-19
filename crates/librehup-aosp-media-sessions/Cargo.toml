@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-media-sessions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni.workspace = true
+librehup-aosp-host.workspace = true
+librehup-aosp-hosted-apps.workspace = true
+librehup-aosp-permissions.workspace = true
+librehup-media-core.workspace = true
+librehup-media-sessions.workspace = true
+librehup-ndk-image.workspace = true
+
+[build-dependencies]
+librehup-aosp-constants-build-script.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform", "projected-app-contract"]
+
+[constants]
+SOURCE_TOUCHSCREEN = { class = "android.view.InputDevice", field = "SOURCE_TOUCHSCREEN", type = "i32" }
+
+ACTION_CANCEL = { class = "android.view.MotionEvent", field = "ACTION_CANCEL", type = "i32" }
+ACTION_DOWN = { class = "android.view.MotionEvent", field = "ACTION_DOWN", type = "i32" }
+ACTION_MOVE = { class = "android.view.MotionEvent", field = "ACTION_MOVE", type = "i32" }
+ACTION_UP = { class = "android.view.MotionEvent", field = "ACTION_UP", type = "i32" }
+
+DRIVING_UNKNOWN = { class = "org.halogenos.librehup.projected.contract.DrivingStateCode", field = "UNKNOWN", type = "i8" }
+
+BIND_PERMISSION = { class = "org.halogenos.librehup.projected.contract.IProjectedApp", field = "PERMISSION", type = "str" }
+CONTRACT_VERSION = { class = "org.halogenos.librehup.projected.contract.IProjectedApp", field = "VERSION", type = "i32" }
+MANIFEST = { class = "org.halogenos.librehup.projected.contract.IProjectedApp", field = "MANIFEST", type = "str" }
+
+INPUT_TOUCH = { class = "org.halogenos.librehup.projected.contract.InputKindCode", field = "TOUCH", type = "i8" }
+
+DIRECTION_LEFT_TO_RIGHT = { class = "org.halogenos.librehup.projected.contract.LayoutDirectionCode", field = "LTR", type = "i8" }
+DIRECTION_RIGHT_TO_LEFT = { class = "org.halogenos.librehup.projected.contract.LayoutDirectionCode", field = "RTL", type = "i8" }
+
+ACTION_FAST_FORWARD = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "FAST_FORWARD", type = "i8" }
+ACTION_PAUSE = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "PAUSE", type = "i8" }
+ACTION_PLAY = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "PLAY", type = "i8" }
+ACTION_PLAY_PAUSE = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "PLAY_PAUSE", type = "i8" }
+ACTION_REWIND = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "REWIND", type = "i8" }
+ACTION_SKIP_TO_NEXT = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "SKIP_TO_NEXT", type = "i8" }
+ACTION_SKIP_TO_PREVIOUS = { class = "org.halogenos.librehup.projected.contract.MediaActionCode", field = "SKIP_TO_PREVIOUS", type = "i8" }
+
+STATE_BUFFERING = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "BUFFERING", type = "i8" }
+STATE_CONNECTING = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "CONNECTING", type = "i8" }
+STATE_ERROR = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "ERROR", type = "i8" }
+STATE_NO_MEDIA = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "NO_MEDIA", type = "i8" }
+STATE_PAUSED = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "PAUSED", type = "i8" }
+STATE_PLAYING = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "PLAYING", type = "i8" }
+STATE_SKIPPING_TO_NEXT = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "SKIPPING_TO_NEXT", type = "i8" }
+STATE_SKIPPING_TO_PREVIOUS = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "SKIPPING_TO_PREVIOUS", type = "i8" }
+STATE_STOPPED = { class = "org.halogenos.librehup.projected.contract.PlaybackStateCode", field = "STOPPED", type = "i8" }
+
+END_DOCUMENT = { class = "org.xmlpull.v1.XmlPullParser", field = "END_DOCUMENT", type = "i32" }
+START_TAG = { class = "org.xmlpull.v1.XmlPullParser", field = "START_TAG", type = "i32" }
+
+TEXT_ACTION_SEARCH = { class = "org.halogenos.librehup.projected.contract.TextActionCode", field = "SEARCH", type = "i8" }
+TEXT_ACTION_DONE = { class = "org.halogenos.librehup.projected.contract.TextActionCode", field = "DONE", type = "i8" }
+TEXT_ACTION_NEXT = { class = "org.halogenos.librehup.projected.contract.TextActionCode", field = "NEXT", type = "i8" }
+TEXT_ACTION_GO = { class = "org.halogenos.librehup.projected.contract.TextActionCode", field = "GO", type = "i8" }
+TEXT_ACTION_SEND = { class = "org.halogenos.librehup.projected.contract.TextActionCode", field = "SEND", type = "i8" }
+
+PURPOSE_NUMBER = { class = "org.halogenos.librehup.projected.contract.TextPurposeCode", field = "NUMBER", type = "i8" }
+PURPOSE_PHONE = { class = "org.halogenos.librehup.projected.contract.TextPurposeCode", field = "PHONE", type = "i8" }
+PURPOSE_EMAIL = { class = "org.halogenos.librehup.projected.contract.TextPurposeCode", field = "EMAIL", type = "i8" }
+PURPOSE_URL = { class = "org.halogenos.librehup.projected.contract.TextPurposeCode", field = "URL", type = "i8" }
+
+CAPITALIZE_SENTENCES = { class = "org.halogenos.librehup.projected.contract.CapitalizationCode", field = "SENTENCES", type = "i8" }
+CAPITALIZE_WORDS = { class = "org.halogenos.librehup.projected.contract.CapitalizationCode", field = "WORDS", type = "i8" }
+CAPITALIZE_CHARACTERS = { class = "org.halogenos.librehup.projected.contract.CapitalizationCode", field = "CHARACTERS", type = "i8" }
+
+FIELD_TEXT_BEFORE_CURSOR = { class = "org.halogenos.librehup.projected.contract.FieldTextKindCode", field = "BEFORE_CURSOR", type = "i8" }
+
+UNSENT_PROTECTED = { class = "org.halogenos.librehup.projected.contract.UnsentTextCode", field = "PROTECTED", type = "i8" }
+
+TEXT_EDIT_COMMIT = { class = "org.halogenos.librehup.projected.contract.TextEditKindCode", field = "COMMIT", type = "i8" }
+TEXT_EDIT_KEY = { class = "org.halogenos.librehup.projected.contract.TextEditKindCode", field = "KEY", type = "i8" }
+TEXT_EDIT_ACTION = { class = "org.halogenos.librehup.projected.contract.TextEditKindCode", field = "ACTION", type = "i8" }
+
+TEXT_KEY_ENTER = { class = "org.halogenos.librehup.projected.contract.TextKeyCode", field = "ENTER", type = "i8" }
+TEXT_KEY_BACKSPACE = { class = "org.halogenos.librehup.projected.contract.TextKeyCode", field = "BACKSPACE", type = "i8" }

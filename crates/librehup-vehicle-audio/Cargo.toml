@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-vehicle-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-control.workspace = true
+librehup-aap-media.workspace = true
+librehup-aap-session.workspace = true
+librehup-hosted-apps.workspace = true
+librehup-hosted-audio.workspace = true
+librehup-projection-api.workspace = true
+
+[dev-dependencies]
+librehup-audio-convert.workspace = true
+librehup-hosted-audio = { workspace = true, features = ["test-support"] }
+
+[lints]
+workspace = true

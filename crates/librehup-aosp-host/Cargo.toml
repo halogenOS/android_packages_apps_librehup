@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aosp-host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+librehup-cause-chain.workspace = true
+jni.workspace = true
+librehup-jni-boundary.workspace = true
+log = { workspace = true, features = ["std"] }
+rustix = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+log.workspace = true
+
+[build-dependencies]
+librehup-aosp-constants-build-script.workspace = true
+
+[lints]
+workspace = true

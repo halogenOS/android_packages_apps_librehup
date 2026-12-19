@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform", "projected-app-contract"]
+
+[constants]
+CHANNEL_BACK_CENTER = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_BACK_CENTER", type = "i32" }
+CHANNEL_BACK_LEFT = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_BACK_LEFT", type = "i32" }
+CHANNEL_BACK_RIGHT = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_BACK_RIGHT", type = "i32" }
+CHANNEL_FRONT_CENTER = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_FRONT_CENTER", type = "i32" }
+CHANNEL_FRONT_LEFT = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_FRONT_LEFT", type = "i32" }
+CHANNEL_FRONT_LEFT_OF_CENTER = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_FRONT_LEFT_OF_CENTER", type = "i32" }
+CHANNEL_FRONT_RIGHT = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_FRONT_RIGHT", type = "i32" }
+CHANNEL_FRONT_RIGHT_OF_CENTER = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_FRONT_RIGHT_OF_CENTER", type = "i32" }
+CHANNEL_LOW_FREQUENCY = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_LOW_FREQUENCY", type = "i32" }
+CHANNEL_SIDE_LEFT = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_SIDE_LEFT", type = "i32" }
+CHANNEL_SIDE_RIGHT = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_SIDE_RIGHT", type = "i32" }
+
+FOCUS_GAIN = { class = "org.halogenos.librehup.projected.contract.AudioFocusCode", field = "GAIN", type = "i8" }
+FOCUS_LOSS = { class = "org.halogenos.librehup.projected.contract.AudioFocusCode", field = "LOSS", type = "i8" }
+FOCUS_LOSS_TRANSIENT = { class = "org.halogenos.librehup.projected.contract.AudioFocusCode", field = "LOSS_TRANSIENT", type = "i8" }
+FOCUS_LOSS_TRANSIENT_CAN_DUCK = { class = "org.halogenos.librehup.projected.contract.AudioFocusCode", field = "LOSS_TRANSIENT_CAN_DUCK", type = "i8" }
+
+REFUSAL_GONE = { class = "org.halogenos.librehup.projected.contract.AudioRefusalCode", field = "GONE", type = "i8" }
+REFUSAL_UNSUPPORTED_FORMAT = { class = "org.halogenos.librehup.projected.contract.AudioRefusalCode", field = "UNSUPPORTED_FORMAT", type = "i8" }
+
+STATE_GONE = { class = "org.halogenos.librehup.projected.contract.AudioStreamStateCode", field = "GONE", type = "i64" }
+STATE_INVALID = { class = "org.halogenos.librehup.projected.contract.AudioStreamStateCode", field = "INVALID", type = "i64" }
+STATE_OPEN = { class = "org.halogenos.librehup.projected.contract.AudioStreamStateCode", field = "OPEN", type = "i64" }
+STATE_REPLACED = { class = "org.halogenos.librehup.projected.contract.AudioStreamStateCode", field = "REPLACED", type = "i64" }
+
+ENCODING_FLOAT = { class = "org.halogenos.librehup.projected.contract.SampleEncodingCode", field = "PCM_FLOAT", type = "i8" }
+ENCODING_PCM_16 = { class = "org.halogenos.librehup.projected.contract.SampleEncodingCode", field = "PCM_16_BIT", type = "i8" }
+ENCODING_PCM_24_PACKED = { class = "org.halogenos.librehup.projected.contract.SampleEncodingCode", field = "PCM_24_BIT_PACKED", type = "i8" }
+ENCODING_PCM_32 = { class = "org.halogenos.librehup.projected.contract.SampleEncodingCode", field = "PCM_32_BIT", type = "i8" }

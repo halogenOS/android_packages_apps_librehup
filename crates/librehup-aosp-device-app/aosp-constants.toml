@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+FLAG_ACTIVITY_NEW_TASK = { class = "android.content.Intent", field = "FLAG_ACTIVITY_NEW_TASK", type = "i32" }
+
+ACTION_APPLICATION_DETAILS_SETTINGS = { class = "android.provider.Settings", field = "ACTION_APPLICATION_DETAILS_SETTINGS", type = "str" }
+ACTION_BLUETOOTH_SETTINGS = { class = "android.provider.Settings", field = "ACTION_BLUETOOTH_SETTINGS", type = "str" }
+ACTION_SETTINGS = { class = "android.provider.Settings", field = "ACTION_SETTINGS", type = "str" }
+ACTION_VPN_SETTINGS = { class = "android.provider.Settings", field = "ACTION_VPN_SETTINGS", type = "str" }

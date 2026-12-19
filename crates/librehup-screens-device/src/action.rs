@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-3.0-only
+use librehup_settings_core::{AppAccess, AppAccessKey};
+use librehup_wireless_transport::BluetoothAddress;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum DeviceAction {
+    ConnectWirelessly,
+    ChooseAnotherVehicle,
+    ChooseVehicle(BluetoothAddress),
+    RefreshVehicles,
+    OpenBluetoothSettings,
+    OpenAppSettings,
+    GoBack,
+    StopConnection,
+    ConnectOverUsb,
+    ConfirmUsbVehicle,
+    DismissUsbVehicle,
+    ContinueUsbApproval,
+    SkipUsbApproval,
+    AskForNearbyDevices,
+    SkipNearbyDevices,
+    OpenVpnSettings,
+    OpenVehicleCertificate,
+    AllowVehicleCertificate,
+    AllowVehicleCertificateUpdates,
+    DownloadVehicleCertificate,
+    DeclineVehicleCertificate,
+    CheckVehicleCertificateUpdate,
+    RevokeVehicleCertificateConsent,
+    RemoveVehicleCertificate,
+    RetryVehicleCertificate,
+    ShareLogs,
+    ConnectInSafeMode,
+    ExitSafeMode,
+    OpenSettings,
+    RefreshSecuritySettings,
+    SetRequireUnlock(bool),
+    SetRelockWhenSetDown(bool),
+    SetLockAllApps(bool),
+    RefreshManagedApps,
+    SetAppAccess {
+        key: AppAccessKey,
+        access: AppAccess,
+    },
+}

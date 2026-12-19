@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-screens-theme"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+lavashell-core.workspace = true
+lavashell-enum-values.workspace = true
+librehup-settings-core.workspace = true
+librehup-vehicle-data.workspace = true
+
+[dev-dependencies]
+material-colors.workspace = true
+librehup-screens-test-support.workspace = true
+
+[lints]
+workspace = true

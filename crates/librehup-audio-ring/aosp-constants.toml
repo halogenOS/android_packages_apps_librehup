@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["projected-app-contract"]
+
+[constants]
+ADVANCING_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "ADVANCING_OFFSET", type = "usize" }
+CAPACITY_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "CAPACITY_OFFSET", type = "usize" }
+GENERATION_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "GENERATION_OFFSET", type = "usize" }
+HEADER_BYTES = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "HEADER_BYTES", type = "u16" }
+MOVED_AT_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "MOVED_AT_OFFSET", type = "usize" }
+PLAYED_POSITION_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "PLAYED_POSITION_OFFSET", type = "usize" }
+PLAYED_TIME_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "PLAYED_TIME_OFFSET", type = "usize" }
+READ_POSITION_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "READ_POSITION_OFFSET", type = "usize" }
+SEQUENCE_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "SEQUENCE_OFFSET", type = "usize" }
+STATE_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "STATE_OFFSET", type = "usize" }
+UNDERRUNS_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "UNDERRUNS_OFFSET", type = "usize" }
+WRITE_POSITION_OFFSET = { class = "org.halogenos.librehup.projected.contract.IAudioStream", field = "WRITE_POSITION_OFFSET", type = "usize" }

@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+AUDIO_SERVICE = { class = "android.content.Context", field = "AUDIO_SERVICE", type = "str" }
+MEDIA_PROJECTION_SERVICE = { class = "android.content.Context", field = "MEDIA_PROJECTION_SERVICE", type = "str" }
+
+USAGE_ASSISTANCE_NAVIGATION_GUIDANCE = { class = "android.media.AudioAttributes", field = "USAGE_ASSISTANCE_NAVIGATION_GUIDANCE", type = "i32" }
+USAGE_ASSISTANCE_SONIFICATION = { class = "android.media.AudioAttributes", field = "USAGE_ASSISTANCE_SONIFICATION", type = "i32" }
+USAGE_ASSISTANT = { class = "android.media.AudioAttributes", field = "USAGE_ASSISTANT", type = "i32" }
+USAGE_GAME = { class = "android.media.AudioAttributes", field = "USAGE_GAME", type = "i32" }
+USAGE_MEDIA = { class = "android.media.AudioAttributes", field = "USAGE_MEDIA", type = "i32" }
+USAGE_NOTIFICATION = { class = "android.media.AudioAttributes", field = "USAGE_NOTIFICATION", type = "i32" }
+USAGE_UNKNOWN = { class = "android.media.AudioAttributes", field = "USAGE_UNKNOWN", type = "i32" }
+
+CHANNEL_IN_BACK = { class = "android.media.AudioFormat", field = "CHANNEL_IN_BACK", type = "i32" }
+CHANNEL_IN_FRONT = { class = "android.media.AudioFormat", field = "CHANNEL_IN_FRONT", type = "i32" }
+CHANNEL_IN_LEFT = { class = "android.media.AudioFormat", field = "CHANNEL_IN_LEFT", type = "i32" }
+CHANNEL_IN_RIGHT = { class = "android.media.AudioFormat", field = "CHANNEL_IN_RIGHT", type = "i32" }
+CHANNEL_OUT_MONO = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_MONO", type = "i32" }
+CHANNEL_OUT_STEREO = { class = "android.media.AudioFormat", field = "CHANNEL_OUT_STEREO", type = "i32" }
+ENCODING_PCM_16BIT = { class = "android.media.AudioFormat", field = "ENCODING_PCM_16BIT", type = "i32" }
+ENCODING_PCM_24BIT_PACKED = { class = "android.media.AudioFormat", field = "ENCODING_PCM_24BIT_PACKED", type = "i32" }
+ENCODING_PCM_32BIT = { class = "android.media.AudioFormat", field = "ENCODING_PCM_32BIT", type = "i32" }
+ENCODING_PCM_FLOAT = { class = "android.media.AudioFormat", field = "ENCODING_PCM_FLOAT", type = "i32" }
+
+STREAM_MUSIC = { class = "android.media.AudioManager", field = "STREAM_MUSIC", type = "i32" }

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aap-sensors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-protocol.workspace = true
+librehup-aap-registry.workspace = true
+prost.workspace = true
+librehup-vehicle-data.workspace = true
+
+[lints]
+workspace = true

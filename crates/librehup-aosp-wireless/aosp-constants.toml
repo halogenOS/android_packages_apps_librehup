@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+BOND_BONDED = { class = "android.bluetooth.BluetoothDevice", field = "BOND_BONDED", type = "i32" }
+
+HEADSET = { class = "android.bluetooth.BluetoothProfile", field = "HEADSET", type = "i32" }
+A2DP = { class = "android.bluetooth.BluetoothProfile", field = "A2DP", type = "i32" }
+STATE_DISCONNECTED = { class = "android.bluetooth.BluetoothProfile", field = "STATE_DISCONNECTED", type = "i32" }
+STATE_CONNECTING = { class = "android.bluetooth.BluetoothProfile", field = "STATE_CONNECTING", type = "i32" }
+STATE_CONNECTED = { class = "android.bluetooth.BluetoothProfile", field = "STATE_CONNECTED", type = "i32" }
+STATE_DISCONNECTING = { class = "android.bluetooth.BluetoothProfile", field = "STATE_DISCONNECTING", type = "i32" }
+
+RTN_UNICAST = { class = "android.net.RouteInfo", field = "RTN_UNICAST", type = "i32" }
+RTN_THROW = { class = "android.net.RouteInfo", field = "RTN_THROW", type = "i32" }
+RTN_UNREACHABLE = { class = "android.net.RouteInfo", field = "RTN_UNREACHABLE", type = "i32" }

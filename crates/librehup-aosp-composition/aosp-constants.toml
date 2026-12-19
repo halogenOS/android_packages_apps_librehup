@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+ROOT_UID = { class = "android.os.Process", field = "ROOT_UID", type = "u32" }
+SHELL_UID = { class = "android.os.Process", field = "SHELL_UID", type = "u32" }

@@ -1,0 +1,34 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+genrule {
+    name: "librehup_screens_settings_words",
+    defaults: ["librehup_words_defaults"],
+    srcs: ["words/*.yaml"],
+    cmd: "set -- $(in) && $(location librehup-words) $$(dirname $$1) $(out)",
+}
+
+rust_library {
+    name: "liblibrehup_screens_settings",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_screens_settings",
+    crate_root: "src/lib.rs",
+    srcs: [":librehup_screens_settings_words"],
+    rustlibs: [
+        "liblavashell_components",
+        "liblavashell_core",
+        "liblavashell_keyboard",
+        "liblavashell_lucide",
+        "liblibrehup_language",
+        "liblibrehup_screens_controls",
+        "liblibrehup_screens_theme",
+        "liblibrehup_settings_core",
+        "liblibrehup_shell_model",
+        "liblibrehup_vehicle_apps",
+    ],
+}

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+
+classpath = ["platform"]
+
+[constants]
+SIGNAL_STRENGTH_POOR = { class = "android.telephony.CellSignalStrength", field = "SIGNAL_STRENGTH_POOR", type = "i32" }
+SIGNAL_STRENGTH_MODERATE = { class = "android.telephony.CellSignalStrength", field = "SIGNAL_STRENGTH_MODERATE", type = "i32" }
+SIGNAL_STRENGTH_GOOD = { class = "android.telephony.CellSignalStrength", field = "SIGNAL_STRENGTH_GOOD", type = "i32" }
+SIGNAL_STRENGTH_GREAT = { class = "android.telephony.CellSignalStrength", field = "SIGNAL_STRENGTH_GREAT", type = "i32" }
+OVERRIDE_NETWORK_TYPE_LTE_CA = { class = "android.telephony.TelephonyDisplayInfo", field = "OVERRIDE_NETWORK_TYPE_LTE_CA", type = "i32" }
+OVERRIDE_NETWORK_TYPE_LTE_ADVANCED_PRO = { class = "android.telephony.TelephonyDisplayInfo", field = "OVERRIDE_NETWORK_TYPE_LTE_ADVANCED_PRO", type = "i32" }
+OVERRIDE_NETWORK_TYPE_NR_NSA = { class = "android.telephony.TelephonyDisplayInfo", field = "OVERRIDE_NETWORK_TYPE_NR_NSA", type = "i32" }
+OVERRIDE_NETWORK_TYPE_NR_NSA_MMWAVE = { class = "android.telephony.TelephonyDisplayInfo", field = "OVERRIDE_NETWORK_TYPE_NR_NSA_MMWAVE", type = "i32" }
+OVERRIDE_NETWORK_TYPE_NR_ADVANCED = { class = "android.telephony.TelephonyDisplayInfo", field = "OVERRIDE_NETWORK_TYPE_NR_ADVANCED", type = "i32" }
+NETWORK_TYPE_GPRS = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_GPRS", type = "i32" }
+NETWORK_TYPE_EDGE = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_EDGE", type = "i32" }
+NETWORK_TYPE_UMTS = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_UMTS", type = "i32" }
+NETWORK_TYPE_CDMA = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_CDMA", type = "i32" }
+NETWORK_TYPE_EVDO_0 = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_EVDO_0", type = "i32" }
+NETWORK_TYPE_EVDO_A = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_EVDO_A", type = "i32" }
+NETWORK_TYPE_1X_RTT = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_1xRTT", type = "i32" }
+NETWORK_TYPE_HSDPA = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_HSDPA", type = "i32" }
+NETWORK_TYPE_HSUPA = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_HSUPA", type = "i32" }
+NETWORK_TYPE_HSPA = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_HSPA", type = "i32" }
+NETWORK_TYPE_IDEN = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_IDEN", type = "i32" }
+NETWORK_TYPE_EVDO_B = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_EVDO_B", type = "i32" }
+NETWORK_TYPE_LTE = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_LTE", type = "i32" }
+NETWORK_TYPE_EHRPD = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_EHRPD", type = "i32" }
+NETWORK_TYPE_HSPAP = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_HSPAP", type = "i32" }
+NETWORK_TYPE_GSM = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_GSM", type = "i32" }
+NETWORK_TYPE_TD_SCDMA = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_TD_SCDMA", type = "i32" }
+NETWORK_TYPE_NR = { class = "android.telephony.TelephonyManager", field = "NETWORK_TYPE_NR", type = "i32" }

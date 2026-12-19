@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-ndk-motion"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-vitals-speed.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+log.workspace = true
+ndk-sys.workspace = true
+rustix = { workspace = true, features = ["time"] }
+
+[lints]
+workspace = true

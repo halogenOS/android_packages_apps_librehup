@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-hosted-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-audio-convert.workspace = true
+librehup-audio-format.workspace = true
+librehup-audio-mix.workspace = true
+librehup-audio-output-format.workspace = true
+librehup-audio-ring.workspace = true
+librehup-hosted-apps.workspace = true
+
+[features]
+test-support = []
+
+[lints]
+workspace = true

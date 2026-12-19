@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+rust_library {
+    name: "liblibrehup_aosp_templated_app_host",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_aosp_templated_app_host",
+    crate_root: "src/lib.rs",
+    rustlibs: [
+        "libjni_0_22",
+        "liblavashell_aosp",
+        "liblavashell_core",
+        "liblibrehup_aosp_host",
+        "liblibrehup_templated_apps",
+        "liblibrehup_card_surfaces",
+        "liblibrehup_hosted_windows",
+        "liblibrehup_media_core",
+        "liblibrehup_shell_model",
+        "libserde",
+        "libserde_json",
+    ],
+}

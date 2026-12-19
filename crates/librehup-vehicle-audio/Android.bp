@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: ["//packages/apps/librehup:__subpackages__"],
+}
+
+rust_library {
+    name: "liblibrehup_vehicle_audio",
+    defaults: ["librehup_defaults"],
+    crate_name: "librehup_vehicle_audio",
+    crate_root: "src/lib.rs",
+    rustlibs: [
+        "liblibrehup_aap_control",
+        "liblibrehup_aap_media",
+        "liblibrehup_aap_session",
+        "liblibrehup_hosted_apps",
+        "liblibrehup_hosted_audio",
+        "liblibrehup_projection_api",
+    ],
+}

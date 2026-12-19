@@ -1,0 +1,89 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: GPL-3.0-only
+
+package {
+    default_applicable_licenses: ["librehup_license"],
+    default_visibility: [":__subpackages__"],
+}
+
+license {
+    name: "librehup_license",
+    license_kinds: ["SPDX-license-identifier-GPL-3.0-only"],
+    license_text: ["COPYING"],
+}
+
+rust_defaults {
+    name: "librehup_defaults",
+    edition: "2024",
+    cargo_env_compat: true,
+    cargo_pkg_version: "0.1.0",
+    lints: "vendor",
+    clippy_lints: "vendor",
+}
+
+genrule_defaults {
+    name: "librehup_aosp_constants_defaults",
+    tools: ["librehup-aosp-constants"],
+    out: ["aosp_constants.rs"],
+}
+
+genrule_defaults {
+    name: "librehup_words_defaults",
+    tools: ["librehup-words"],
+    out: ["words.rs"],
+}
+
+java_library {
+    name: "librehup-projected-app-contract",
+    srcs: ["aosp/projected-app-contract/src/main/aidl/**/*.aidl"],
+    aidl: {
+        local_include_dirs: ["aosp/projected-app-contract/src/main/aidl"],
+    },
+    sdk_version: "36",
+    min_sdk_version: "36",
+    installable: false,
+}
+
+android_app {
+    name: "librehup",
+    srcs: [
+        "aosp/app/src/main/kotlin/**/*.kt",
+        "aosp/app/src/aospcustom/kotlin/**/*.kt",
+    ],
+    manifest: "aosp/app/src/main/AndroidManifest.xml",
+    resource_dirs: ["aosp/app/src/main/res"],
+    sdk_version: "system_current",
+    min_sdk_version: "36",
+    target_sdk_version: "36",
+    kotlincflags: ["-Werror"],
+    static_libs: [
+        "librehup-projected-app-contract",
+    ],
+    jni_libs: ["liblibrehup"],
+    use_embedded_native_libs: true,
+    jni_uses_platform_apis: true,
+    optimize: {
+        proguard_flags_files: ["aosp/r8-rules.pro"],
+    },
+    privileged: true,
+    product_specific: true,
+    privapp_allowlist: "aosp/preinstall/privapp-permissions.xml",
+    required: [
+        "LibrehupProjectionRoleOverlay",
+        "default-permissions-librehup.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "default-permissions-librehup.xml",
+    src: "aosp/preinstall/default-permissions.xml",
+    sub_dir: "default-permissions",
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "LibrehupProjectionRoleOverlay",
+    manifest: "aosp/preinstall/role-overlay/AndroidManifest.xml",
+    resource_dirs: ["aosp/preinstall/role-overlay/res"],
+    product_specific: true,
+}

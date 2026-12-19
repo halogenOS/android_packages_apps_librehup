@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[package]
+name = "librehup-aap-playback"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+librehup-aap-protocol.workspace = true
+librehup-aap-registry.workspace = true
+librehup-media-core.workspace = true
+prost.workspace = true
+
+[lints]
+workspace = true
