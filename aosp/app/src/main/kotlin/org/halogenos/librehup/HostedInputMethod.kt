@@ -8,7 +8,6 @@ import android.os.Looper
 import android.text.InputType
 import android.view.Display
 import android.view.View
-import android.view.WindowManager
 import android.view.autofill.AutofillId
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.SurroundingText
@@ -41,7 +40,6 @@ class HostedInputMethod : InputMethodService() {
         window?.window?.run {
             isNavigationBarContrastEnforced = false
             attributes = attributes.apply { setFitInsetsTypes(0) }
-            addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
         }
         running = this
     }
