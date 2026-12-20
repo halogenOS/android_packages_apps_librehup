@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use lavashell_components::UiExt;
 use lavashell_core::prelude::{
-    Align, Axis, Dp, Icon, IconStyle, Image, ImageFit, Insets, Modifier, Size, Ui,
+    Align, Axis, Deferred, Dp, Icon, IconStyle, Image, ImageFit, Insets, Modifier, NodeRef, Size,
+    Ui,
 };
 use librehup_media_core::{MediaAction, TransportAction};
 use librehup_screens_controls::{
@@ -9,6 +10,7 @@ use librehup_screens_controls::{
 };
 
 use crate::copy;
+use crate::fit::MiddleFit;
 use crate::island::{Island, across, filling, padding_along, sized};
 use crate::metrics::{
     BAR_PLAY, DISC_GLYPH, IDENTITY_DISC, MARGIN, MEDIA_GLYPH, PLAY_PILL, TITLE_INSET,
@@ -40,7 +42,13 @@ const NEXT: TransportButton = TransportButton {
 };
 
 impl<A: Clone + 'static> Island<'_, A> {
-    pub(crate) fn compose_media_well(&self, ui: &mut Ui, axis: Axis, track: &ShownTrack) {
+    pub(crate) fn compose_media_well(
+        &self,
+        ui: &mut Ui,
+        axis: Axis,
+        track: &ShownTrack,
+        fit: &MiddleFit,
+    ) {
         let well = across(axis, WELL)
             .tag(Part::MediaWell.tag())
             .clip(pill(WELL))
@@ -54,12 +62,13 @@ impl<A: Clone + 'static> Island<'_, A> {
         };
         ui.layout(axis, padding_along(axis, MARGIN), |ui| {
             ui.layout(axis, well, |ui| {
-                self.compose_media_app(ui, axis, track);
+                self.compose_media_app(ui, axis, track, fit);
                 match axis {
                     Axis::Horizontal => {
-                        self.compose_skip(ui, axis, track, PREVIOUS);
+                        let show_skips = fit.show_skips();
+                        self.compose_skip(ui, axis, track, PREVIOUS, show_skips.clone());
                         self.compose_play(ui, axis, track, play(BAR_PLAY));
-                        self.compose_skip(ui, axis, track, NEXT);
+                        self.compose_skip(ui, axis, track, NEXT, show_skips);
                     }
                     Axis::Vertical => self.compose_play(ui, axis, track, play(WELL)),
                 }
@@ -67,7 +76,7 @@ impl<A: Clone + 'static> Island<'_, A> {
         });
     }
 
-    fn compose_media_app(&self, ui: &mut Ui, axis: Axis, track: &ShownTrack) {
+    fn compose_media_app(&self, ui: &mut Ui, axis: Axis, track: &ShownTrack, fit: &MiddleFit) {
         let colors = self.theme.colors;
         let opens = track.app == MediaApp::OpensFullScreen;
         let button = Modifier::new()
@@ -80,7 +89,7 @@ impl<A: Clone + 'static> Island<'_, A> {
             ui.layout(axis, Modifier::new().align_items(Align::Center), |ui| {
                 self.compose_identity(ui, &track.identity);
                 if axis == Axis::Horizontal {
-                    self.compose_title(ui, track);
+                    self.compose_title(ui, track, fit);
                 }
             });
         });
@@ -107,14 +116,22 @@ impl<A: Clone + 'static> Island<'_, A> {
         });
     }
 
-    fn compose_title(&self, ui: &mut Ui, track: &ShownTrack) {
+    fn compose_title(&self, ui: &mut Ui, track: &ShownTrack, fit: &MiddleFit) {
         let (colors, typography) = (self.theme.colors, self.theme.typography);
+        let title_ref = NodeRef::new();
+        let width = title_ref
+            .natural_width()
+            .zip(&fit.title_room())
+            .map(|(natural, budget)| {
+                let ceiling = TITLE_LONGEST.min(budget);
+                let floor = TITLE_SHORTEST.min(ceiling);
+                natural.clamp(floor, ceiling)
+            });
         let block = Modifier::new()
+            .node_ref(&title_ref)
             .tag(Part::Title.tag())
-            .size_in(
-                Size::new(TITLE_SHORTEST, Dp::ZERO),
-                Size::new(TITLE_LONGEST, Dp::INFINITY),
-            )
+            .shown_when(fit.show_title())
+            .width(width)
             .insets(Insets {
                 left: TITLE_INSET,
                 ..Insets::default()
@@ -135,7 +152,14 @@ impl<A: Clone + 'static> Island<'_, A> {
         });
     }
 
-    fn compose_skip(&self, ui: &mut Ui, axis: Axis, track: &ShownTrack, button: TransportButton) {
+    fn compose_skip(
+        &self,
+        ui: &mut Ui,
+        axis: Axis,
+        track: &ShownTrack,
+        button: TransportButton,
+        shown: Deferred<bool>,
+    ) {
         let colors = self.theme.colors;
         let icon = self.icons.transport(button.action);
         let glyph = Modifier::new()
@@ -143,6 +167,7 @@ impl<A: Clone + 'static> Island<'_, A> {
             .color(colors.on_surface);
         let modifier = sized(axis, button.length, WELL)
             .tag(button.part.tag())
+            .shown_when(shown)
             .then(transport_semantics(track, button))
             .then(state_layer(colors.on_surface, pill(WELL)));
         ui.button(modifier, self.taps.on(button.taskbar_action()), |ui| {

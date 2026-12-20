@@ -4,7 +4,7 @@ use std::hash::Hash;
 use lavashell_components::UiExt;
 use lavashell_core::prelude::{
     Align, Axis, Backdrop, BoundsMotion, Corners, Dp, FinitePoint, Glass, Material, Modifier,
-    NonNegative, NonNegativeDp, Point, Presence, Stroke, Transition, Tween, Ui, constant,
+    NodeRef, NonNegative, NonNegativeDp, Point, Presence, Stroke, Transition, Tween, Ui, constant,
 };
 use librehup_screens_controls::motion::{
     BAR_DOCK, CROSSFADE, GEOMETRY, PIECE_SLIDE, PRESENCE, gone_by, moving_piece,
@@ -14,9 +14,11 @@ use librehup_screens_theme::VehicleTheme;
 use librehup_settings_core::{Clock, Side};
 
 use crate::discs::Outer;
+use crate::fit::MiddleFit;
 use crate::icons::Icons;
-use crate::metrics::{DEPTH, MARGIN, THICKNESS};
+use crate::metrics::{DEPTH, MARGIN, MOST_HOME_SLOTS, THICKNESS};
 use crate::part::Part;
+use crate::slots::slots_shown;
 use crate::{
     ISLAND_GLASS_KEY, IslandGlass, ScreenEdge, TaskbarAction, TaskbarMenu, TaskbarMode,
     TaskbarSettings, TaskbarState,
@@ -71,22 +73,26 @@ enum Place {
     Room,
 }
 
-const BAR: [Place; 6] = [
-    Place::Piece(Piece::Discs),
-    Place::Piece(Piece::LockIndicator),
+const BAR_MIDDLE: [Place; 3] = [
     Place::Piece(Piece::HomeSlots),
     Place::Room,
     Place::Piece(Piece::Media),
-    Place::Piece(Piece::Status),
 ];
-const RAIL: [Place; 6] = [
-    Place::Piece(Piece::Status),
+const RAIL_MIDDLE: [Place; 3] = [
     Place::Room,
     Place::Piece(Piece::Media),
     Place::Piece(Piece::HomeSlots),
-    Place::Piece(Piece::LockIndicator),
-    Place::Piece(Piece::Discs),
 ];
+
+struct IslandBody {
+    axis: Axis,
+    outer: Outer,
+    middle_places: [Place; 3],
+    border_clip: Modifier,
+    piece_motion: Modifier,
+    docked: bool,
+    enabled: bool,
+}
 
 impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
     pub(crate) fn compose(
@@ -98,17 +104,12 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
     ) {
         let edge = settings.screen_edge();
         let docked = edge.docks(state.mode.dock());
-        let (axis, places) = match edge {
+        let (axis, outer, middle_places) = match edge {
             ScreenEdge::Bottom => match settings.driver_side {
-                Side::Left => (Axis::Horizontal, BAR),
-                Side::Right => (Axis::Horizontal, reversed(BAR)),
+                Side::Left => (Axis::Horizontal, Outer::Start, BAR_MIDDLE),
+                Side::Right => (Axis::Horizontal, Outer::End, reversed(BAR_MIDDLE)),
             },
-            ScreenEdge::Left | ScreenEdge::Right => (Axis::Vertical, RAIL),
-        };
-        let outer = if places.first() == Some(&Place::Piece(Piece::Discs)) {
-            Outer::Start
-        } else {
-            Outer::End
+            ScreenEdge::Left | ScreenEdge::Right => (Axis::Vertical, Outer::End, RAIL_MIDDLE),
         };
         let (margin, breadth, corners) = if docked {
             (Dp::ZERO, THICKNESS, Corners::all(Dp::ZERO))
@@ -125,43 +126,25 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
             .align_items(Align::Center)
             .transition(entering_from(edge, glass));
         let piece_motion = Modifier::new().transition(piece_transition(edge, glass));
-        let layout_pieces = |ui: &mut Ui| {
-            for place in places {
-                match place {
-                    Place::Room => ui.space(Modifier::new()),
-                    Place::Piece(piece) if piece.shows_in(state) => {
-                        ui.key(piece, piece_motion.clone(), |ui| {
-                            self.compose_piece(ui, piece, (axis, outer), state, settings);
-                        });
-                    }
-                    Place::Piece(_) => {}
-                }
-            }
-        };
         let border_clip = match island_transition(edge, glass) {
             Some(transition) => filling().clip(corners).transition(transition),
             None => filling().clip(corners),
         };
         let compose_island = |ui: &mut Ui, enabled: bool| {
-            ui.stack(border_clip.clone(), |ui| {
-                if docked {
-                    let hairline = Modifier::new()
-                        .fill_max_width()
-                        .height(GLASS_BORDER_WIDTH.get())
-                        .transition(top_border_transition());
-                    ui.key(Part::TopBorder, hairline, |ui| {
-                        ui.space(
-                            Modifier::new()
-                                .fill_max_width()
-                                .height(GLASS_BORDER_WIDTH.get())
-                                .background(self.theme.colors.glass_border)
-                                .tag(Part::TopBorder.tag()),
-                        );
-                    });
-                }
-            });
-            let pieces = filling().align_items(Align::Center).enabled(enabled);
-            ui.layout(axis, pieces, layout_pieces);
+            self.compose_island_body(
+                ui,
+                IslandBody {
+                    axis,
+                    outer,
+                    middle_places,
+                    border_clip: border_clip.clone(),
+                    piece_motion: piece_motion.clone(),
+                    docked,
+                    enabled,
+                },
+                state,
+                settings,
+            );
         };
         let end_spacer = |ui: &mut Ui| match axis {
             Axis::Horizontal => ui.spacer(margin, Dp::ZERO, Modifier::new()),
@@ -192,6 +175,102 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
         });
     }
 
+    fn compose_island_body(
+        &self,
+        ui: &mut Ui,
+        body: IslandBody,
+        state: &TaskbarState<A>,
+        settings: TaskbarSettings,
+    ) {
+        let IslandBody {
+            axis,
+            outer,
+            middle_places,
+            border_clip,
+            piece_motion,
+            docked,
+            enabled,
+        } = body;
+        let (island_room, driver_end, status_end) =
+            (NodeRef::new(), NodeRef::new(), NodeRef::new());
+        let fit = middle_fit(axis, (&island_room, &driver_end, &status_end), state);
+        ui.stack(border_clip, |ui| {
+            if docked {
+                let hairline = Modifier::new()
+                    .fill_max_width()
+                    .height(GLASS_BORDER_WIDTH.get())
+                    .transition(top_border_transition());
+                ui.key(Part::TopBorder, hairline, |ui| {
+                    ui.space(
+                        Modifier::new()
+                            .fill_max_width()
+                            .height(GLASS_BORDER_WIDTH.get())
+                            .background(self.theme.colors.glass_border)
+                            .tag(Part::TopBorder.tag()),
+                    );
+                });
+            }
+        });
+        ui.spacer(Dp::ZERO, Dp::ZERO, filling().node_ref(&island_room));
+        let pieces = filling().align_items(Align::Center).enabled(enabled);
+        let compose_driver = |ui: &mut Ui| {
+            let piece = match state.mode {
+                TaskbarMode::Interactive { .. } => Piece::Discs,
+                TaskbarMode::Locked { .. } => Piece::LockIndicator,
+            };
+            ui.key(piece, piece_motion.clone().node_ref(&driver_end), |ui| {
+                self.compose_piece(ui, piece, (axis, outer), state, settings, &fit);
+            });
+        };
+        let compose_status = |ui: &mut Ui| {
+            ui.key(
+                Piece::Status,
+                piece_motion.clone().node_ref(&status_end),
+                |ui| {
+                    self.compose_piece(ui, Piece::Status, (axis, outer), state, settings, &fit);
+                },
+            );
+        };
+        let compose_middle = |ui: &mut Ui| {
+            let middle = Modifier::new()
+                .weight(1.0)
+                .then(across(axis, THICKNESS))
+                .align_items(Align::Center);
+            ui.layout(axis, middle, |ui| {
+                for place in middle_places {
+                    match place {
+                        Place::Room => ui.space(Modifier::new()),
+                        Place::Piece(piece) if piece.shows_in(state) => {
+                            let motion = match piece {
+                                Piece::HomeSlots => {
+                                    piece_motion.clone().shown_when(fit.has_slots())
+                                }
+                                Piece::Media => piece_motion.clone().shown_when(fit.show_media()),
+                                _ => piece_motion.clone(),
+                            };
+                            ui.key(piece, motion, |ui| {
+                                self.compose_piece(ui, piece, (axis, outer), state, settings, &fit);
+                            });
+                        }
+                        Place::Piece(_) => {}
+                    }
+                }
+            });
+        };
+        ui.layout(axis, pieces, |ui| match outer {
+            Outer::Start => {
+                compose_driver(ui);
+                compose_middle(ui);
+                compose_status(ui);
+            }
+            Outer::End => {
+                compose_status(ui);
+                compose_middle(ui);
+                compose_driver(ui);
+            }
+        });
+    }
+
     fn compose_piece(
         &self,
         ui: &mut Ui,
@@ -199,6 +278,7 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
         (axis, outer): (Axis, Outer),
         state: &TaskbarState<A>,
         settings: TaskbarSettings,
+        fit: &MiddleFit,
     ) {
         match (piece, &state.mode) {
             (Piece::Discs, TaskbarMode::Interactive { back, launcher, .. }) => {
@@ -209,7 +289,7 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
             }
             (Piece::HomeSlots, TaskbarMode::Interactive { home_slots, .. }) => {
                 let away = settings.screen_edge().piece_away();
-                self.compose_home_slots(ui, (axis, outer), home_slots, away);
+                self.compose_home_slots(ui, (axis, outer), home_slots, away, fit);
             }
             (
                 Piece::Media,
@@ -218,7 +298,7 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
                     ..
                 },
             ) => {
-                self.compose_media_well(ui, axis, playing);
+                self.compose_media_well(ui, axis, playing, fit);
             }
             (Piece::Status, _) => {
                 let clock = Clock {
@@ -324,6 +404,31 @@ impl ScreenEdge {
             Self::Right => constant!(FinitePoint::try_new(Point::new(PIECE_SLIDE, Dp::ZERO))),
         }
     }
+}
+
+fn middle_fit<A>(
+    axis: Axis,
+    (island, driver, status): (&NodeRef, &NodeRef, &NodeRef),
+    state: &TaskbarState<A>,
+) -> MiddleFit {
+    let span = |node: &NodeRef| match axis {
+        Axis::Horizontal => node.width(),
+        Axis::Vertical => node.height(),
+    };
+    let available = span(island)
+        .zip(&span(driver))
+        .zip(&span(status))
+        .map(|((island, driver), status)| (island - driver - status).max(Dp::ZERO));
+    let (slot_count, has_media) = match &state.mode {
+        TaskbarMode::Interactive {
+            home_slots, media, ..
+        } => (
+            slots_shown(home_slots, MOST_HOME_SLOTS).len(),
+            media.is_some(),
+        ),
+        TaskbarMode::Locked { .. } => (0, false),
+    };
+    MiddleFit::new(axis, &available, slot_count, has_media)
 }
 
 fn reversed<const N: usize>(mut places: [Place; N]) -> [Place; N] {

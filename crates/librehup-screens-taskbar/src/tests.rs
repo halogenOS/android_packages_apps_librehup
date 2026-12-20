@@ -37,6 +37,7 @@ mod locked;
 mod media_app;
 mod motion;
 mod now_playing;
+mod overflow;
 mod signal;
 mod state_layers;
 mod view;
@@ -231,6 +232,15 @@ impl Shown {
         state: TaskbarState<TestApp>,
         color_scheme: ColorScheme,
     ) -> Result<Self, TestError> {
+        Self::in_viewport(placement, state, color_scheme, VEHICLE)
+    }
+
+    fn in_viewport(
+        placement: (TaskbarEdge, Side),
+        state: TaskbarState<TestApp>,
+        color_scheme: ColorScheme,
+        viewport: Size,
+    ) -> Result<Self, TestError> {
         let settings = settings(placement);
         let sent = Rc::new(RefCell::new(Vec::new()));
         let record = Rc::clone(&sent);
@@ -266,7 +276,7 @@ impl Shown {
                 );
             });
         });
-        let mut screen = Screen::new(view, Viewport::new(VEHICLE, Density::ONE));
+        let mut screen = Screen::new(view, Viewport::new(viewport, Density::ONE));
         screen.advance(MOTION_SETTLES_WITHIN)?;
         Ok(Self {
             screen,

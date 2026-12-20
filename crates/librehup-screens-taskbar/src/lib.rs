@@ -5,6 +5,7 @@ mod battery;
 mod copy;
 mod discs;
 mod error;
+mod fit;
 mod icons;
 mod island;
 mod media;
@@ -123,6 +124,16 @@ pub enum SlotPresence {
     Focused,
     Covered,
     Away,
+}
+
+impl SlotPresence {
+    pub(crate) const fn keep_priority(self) -> u8 {
+        match self {
+            Self::Focused => 0,
+            Self::Covered => 1,
+            Self::Away => 2,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

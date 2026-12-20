@@ -15,6 +15,7 @@ use librehup_screens_theme::VehicleColors;
 
 use crate::copy;
 use crate::discs::Outer;
+use crate::fit::MiddleFit;
 use crate::island::{Island, filling, sized};
 use crate::metrics::{
     DISC_GLYPH, HOME_SLOT, HOME_SLOT_DISC, HOME_SLOT_RING, MOST_HOME_SLOTS, THICKNESS,
@@ -32,24 +33,31 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
         (axis, outer): (Axis, Outer),
         slots: &[HomeSlot<A>],
         away: FinitePoint,
+        fit: &MiddleFit,
     ) {
-        let mut shown: Vec<_> = slots_shown(slots, MOST_HOME_SLOTS)
-            .into_iter()
-            .enumerate()
-            .collect();
+        let shown = slots_shown(slots, MOST_HOME_SLOTS);
         if shown.is_empty() {
             return;
         }
+        let ranks = keep_ranks(&shown);
+        let mut items: Vec<_> = shown
+            .into_iter()
+            .enumerate()
+            .zip(ranks)
+            .map(|((place, slot), rank)| (place, slot, rank))
+            .collect();
         if outer == Outer::End {
-            shown.reverse();
+            items.reverse();
         }
+        let kept = fit.kept_slots();
         let row = Modifier::new()
             .tag(Part::HomeSlots.tag())
             .align_items(Align::Center);
         let motion = Modifier::new().transition(moving_piece(away));
         ui.layout(axis, row, |ui| {
-            for (place, slot) in shown {
-                ui.key(&slot.app, motion.clone(), |ui| {
+            for (place, slot, rank) in items {
+                let visible = kept.map(move |count| rank < count);
+                ui.key(&slot.app, motion.clone().shown_when(visible), |ui| {
                     self.compose_home_slot(ui, axis, place, slot);
                 });
             }
@@ -108,6 +116,16 @@ pub(crate) fn slots_shown<A>(slots: &[HomeSlot<A>], most: usize) -> Vec<&HomeSlo
         shown.push(held);
     }
     shown
+}
+
+fn keep_ranks<A>(slots: &[&HomeSlot<A>]) -> Vec<usize> {
+    let mut order: Vec<usize> = (0..slots.len()).collect();
+    order.sort_by_key(|&place| (slots[place].presence.keep_priority(), place));
+    let mut ranks = vec![0; slots.len()];
+    for (rank, place) in order.into_iter().enumerate() {
+        ranks[place] = rank;
+    }
+    ranks
 }
 
 const fn ring_color(presence: SlotPresence, colors: &VehicleColors) -> Option<Color> {

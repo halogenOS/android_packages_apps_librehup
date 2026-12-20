@@ -6,6 +6,7 @@ use lavashell_components::UiExt;
 use lavashell_core::prelude::{Align, Color, Dp, Insets, Modifier, NodeRef, Ui};
 use librehup_screens_controls::{
     AnchoredMenu, MenuRun, compose_anchored_menu, compose_icon, compose_line, pill, state_layer,
+    whole,
 };
 
 use crate::copy::REMOVE_FROM_HOME;
@@ -72,31 +73,34 @@ impl Taskbar {
             .align_items(Align::Center)
             .gap(MENU_GLYPH_TO_LABEL);
         let badge = self.icons.slot_badge(slot.badge, Part::HomeSlotMenuBadge);
-        compose_anchored_menu(
-            ui,
-            anchored,
-            move || closing.close(),
-            |ui| compose_static_slot_disc(ui, slot.icon.as_ref(), badge, &colors),
-            |ui| {
-                ui.button(target, picked, |ui| {
-                    ui.row(line, |ui| {
-                        compose_icon(
-                            ui,
-                            self.icons.remove_from_home,
-                            MENU_GLYPH,
-                            colors.primary,
-                            Modifier::new(),
-                        );
-                        compose_line(
-                            ui,
-                            REMOVE_FROM_HOME,
-                            typography.setting.selected(),
-                            colors.on_surface,
-                            Modifier::new(),
-                        );
+        let anchor_visible = opened.disc.width().map(|width| width > Dp::ZERO);
+        ui.stack(whole().shown_when(anchor_visible), |ui| {
+            compose_anchored_menu(
+                ui,
+                anchored,
+                move || closing.close(),
+                |ui| compose_static_slot_disc(ui, slot.icon.as_ref(), badge, &colors),
+                |ui| {
+                    ui.button(target, picked, |ui| {
+                        ui.row(line, |ui| {
+                            compose_icon(
+                                ui,
+                                self.icons.remove_from_home,
+                                MENU_GLYPH,
+                                colors.primary,
+                                Modifier::new(),
+                            );
+                            compose_line(
+                                ui,
+                                REMOVE_FROM_HOME,
+                                typography.setting.selected(),
+                                colors.on_surface,
+                                Modifier::new(),
+                            );
+                        });
                     });
-                });
-            },
-        );
+                },
+            );
+        });
     }
 }
