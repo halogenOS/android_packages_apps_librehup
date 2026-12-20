@@ -1,19 +1,23 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: GPL-3.0-only
-use lavashell_core::prelude::{Dp, Insets, Point, Rect};
+use lavashell_core::prelude::{
+    Density, Dp, Insets, MOTION, MotionPreference, Point, Rect, State, View, Viewport,
+};
 use lavashell_core::ui::TouchId;
 use lavashell_core::view::InputEvent;
-use librehup_screens_test_support::encloses;
+use librehup_screens_controls::Taps;
+use librehup_screens_test_support::{Screen, encloses};
+use librehup_settings_core::HourCycle;
 use librehup_templated_apps::{
-    Loadable, MapGesture, NavigationInfo, NavigationMessage, Template, TemplatedAppInteraction,
-    Toast, ToastLength, VisibleArea,
+    Loadable, MapGesture, NavigationInfo, NavigationMessage, Template, TemplatedApp,
+    TemplatedAppInteraction, Toast, ToastLength, VisibleArea,
 };
 use num_traits::ToPrimitive;
 
 use super::fixtures::{ARRIVAL, action_id, app_showing, navigation};
-use super::{Shown, TestError, TestResult, VEHICLE, bottom, dark_theme, right};
+use super::{Shown, TestError, TestResult, VEHICLE, bottom, dark_theme, right, screens};
 use crate::metrics::TURN_PANEL_WIDTH;
-use crate::{Part, ShellCover};
+use crate::{Part, ShellCover, ShownTemplatedApp, TemplateImages};
 
 fn guiding() -> Result<Shown, TestError> {
     Shown::of(Template::Navigation(navigation()))
@@ -408,5 +412,140 @@ fn long_next_step_road_name_stays_inside_turn_panel() -> TestResult {
         encloses(panel, next_step),
         "next step {next_step:?} overflows panel {panel:?}"
     );
+    Ok(())
+}
+
+struct ShownMap {
+    screen: Screen,
+    cover: State<Insets>,
+    sent: State<Vec<TemplatedAppInteraction>>,
+}
+
+impl ShownMap {
+    fn new(app: TemplatedApp, cover: Insets) -> Result<Self, TestError> {
+        let screens = screens()?;
+        let cover = State::new(cover);
+        let sent = State::new(Vec::new());
+        let (shown_cover, recorded) = (cover.clone(), sent.clone());
+        let taps = Taps::new(move |interaction| recorded.update(|sent| sent.push(interaction)));
+        let theme = dark_theme();
+        let images = TemplateImages::default();
+        let view = View::new(lavashell_test_fixtures::facts(), move |ui| {
+            let shown = ShownTemplatedApp {
+                app: &app,
+                images: &images,
+                map_frame: None,
+                hour_cycle: HourCycle::TwentyFourHour,
+                taps: &taps,
+            };
+            screens.compose_map(ui, &theme, &shown, shown_cover.get());
+        });
+        view.provide(&MOTION, MotionPreference::Reduced);
+        let mut screen = Screen::new(view, Viewport::new(VEHICLE, Density::ONE));
+        screen.frame()?;
+        Ok(Self {
+            screen,
+            cover,
+            sent,
+        })
+    }
+
+    fn set_cover(&mut self, cover: Insets) -> TestResult {
+        self.cover.set(cover);
+        Ok(self.screen.frame()?)
+    }
+
+    fn take_sent(&self) -> Vec<TemplatedAppInteraction> {
+        self.sent.update(std::mem::take)
+    }
+}
+
+#[test]
+fn compose_map_reports_visible_area_for_cover_updates_on_cover_change_and_passes_gestures()
+-> TestResult {
+    let page = dark_theme().spacing.page;
+    let initial = Insets {
+        top: Dp::ZERO,
+        right: Dp::new(340.0),
+        bottom: Dp::new(112.0),
+        left: Dp::ZERO,
+    };
+    let mut shown = ShownMap::new(app_showing(Template::Navigation(navigation())), initial)?;
+    assert_eq!(
+        shown.screen.bounds(&Part::MapSurface.tag())?,
+        Rect::from_size(VEHICLE)
+    );
+    let initial_area = shown.screen.bounds(&Part::VisibleArea.tag())?;
+    assert_eq!(
+        initial_area,
+        Rect::new(
+            initial.left + page,
+            initial.top + page,
+            VEHICLE.width - initial.left - initial.right - page * 2.0,
+            VEHICLE.height - initial.top - initial.bottom - page * 2.0,
+        )
+    );
+    assert_eq!(shown.take_sent(), Vec::from_iter(learns(initial_area)));
+
+    let tap_at = initial_area.center();
+    shown.screen.tap_at(tap_at);
+    shown.screen.frame()?;
+    assert_eq!(
+        shown.take_sent(),
+        [TemplatedAppInteraction::MapGesture(MapGesture::Click {
+            x: tap_at.x.get(),
+            y: tap_at.y.get(),
+        })]
+    );
+
+    let swipe_from = initial_area.center();
+    let swipe_to = Point::new(swipe_from.x + Dp::new(80.0), swipe_from.y);
+    shown.screen.swipe(swipe_from, swipe_to)?;
+    shown.screen.frame()?;
+    let swipe_sent = shown.take_sent();
+    assert!(
+        matches!(
+            swipe_sent.as_slice(),
+            [
+                TemplatedAppInteraction::MapGesture(MapGesture::Scroll { .. }),
+                TemplatedAppInteraction::MapGesture(MapGesture::Fling { .. }),
+            ]
+        ),
+        "expected scroll and fling, got {swipe_sent:?}"
+    );
+
+    let taskbar_only = Insets {
+        bottom: Dp::new(112.0),
+        ..Insets::default()
+    };
+    shown.set_cover(taskbar_only)?;
+    let wider_area = shown.screen.bounds(&Part::VisibleArea.tag())?;
+    assert_eq!(
+        wider_area,
+        Rect::new(
+            page,
+            page,
+            VEHICLE.width - page * 2.0,
+            VEHICLE.height - taskbar_only.bottom - page * 2.0,
+        )
+    );
+    assert_eq!(shown.take_sent(), Vec::from_iter(learns(wider_area)));
+
+    let left_taskbar = Insets {
+        left: Dp::new(80.0),
+        ..Insets::default()
+    };
+    shown.set_cover(left_taskbar)?;
+    let shifted_area = shown.screen.bounds(&Part::VisibleArea.tag())?;
+    assert_eq!(
+        shifted_area,
+        Rect::new(
+            left_taskbar.left + page,
+            page,
+            VEHICLE.width - left_taskbar.left - page * 2.0,
+            VEHICLE.height - page * 2.0,
+        )
+    );
+    assert_eq!(shown.take_sent(), Vec::from_iter(learns(shifted_area)));
     Ok(())
 }

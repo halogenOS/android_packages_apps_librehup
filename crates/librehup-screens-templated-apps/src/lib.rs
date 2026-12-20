@@ -136,9 +136,19 @@ impl TemplatedAppScreens {
         });
     }
 
-    pub fn compose_map(&self, ui: &mut Ui, theme: &VehicleTheme, shown: &ShownTemplatedApp<'_>) {
-        self.draw(theme, shown, (None, Point::new(Dp::ZERO, Dp::ZERO)))
-            .map(ui);
+    pub fn compose_map(
+        &self,
+        ui: &mut Ui,
+        theme: &VehicleTheme,
+        shown: &ShownTemplatedApp<'_>,
+        cover: Insets,
+    ) {
+        let origin = Point::new(cover.left, cover.top);
+        let draw = self.draw(theme, shown, (None, origin));
+        ui.stack(whole(), |ui| {
+            draw.map(ui);
+            draw.map_visible_area(ui, cover);
+        });
     }
 
     fn draw<'a>(

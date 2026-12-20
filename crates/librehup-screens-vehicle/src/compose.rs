@@ -4,7 +4,7 @@ use std::rc::Rc;
 
 use lavashell_components::UiExt;
 use lavashell_core::prelude::{
-    Axis, Deferred, Derived, Dp, Icon, Modifier, NodeRef, Rect, State, Ui,
+    Axis, Deferred, Derived, Dp, Icon, Insets, Modifier, NodeRef, Rect, State, Ui,
 };
 use librehup_language::Language;
 use librehup_screens_controls::motion::crossfading;
@@ -171,21 +171,29 @@ impl Inputs {
         (self.card_contents).with(|contents| frame_cards(&shell, contents, room, spacing))
     }
 
+    pub(crate) fn held_home(&self) -> Option<ShellApp> {
+        self.homes
+            .held_app()
+            .and_then(|app| self.homes.shell_app(&app))
+    }
+
     pub(crate) fn shown_cards(&self, cards: OwnCards<'_>) -> Vec<(ShellApp, CardId)> {
+        let home = self.held_home();
         (self.shell_with(cards).visible_cards())
-            .map(|card| (card_app(card, cards), card.clone()))
+            .map(|card| (card_app(card, cards, home.as_ref()), card.clone()))
             .collect()
     }
 
     fn shell_with(&self, cards: OwnCards<'_>) -> Shell {
         let (app_cards, templated_app_cards) = cards;
-        let mut shell = (self.shell)
-            .with(|hosted| templated_app_cards.shell_after(&app_cards.shell_after(hosted)));
-        let home = (self.homes.held_app()).and_then(|app| self.homes.shell_app(&app));
+        let home = self.held_home();
+        let mut shell = (self.shell).with(|hosted| {
+            templated_app_cards.shell_after(&app_cards.shell_after(hosted), home.as_ref())
+        });
         let blocked: Vec<CardId> = self.app_access.with(|policy| {
             shell
                 .visible_cards()
-                .filter(|card| match card_app(card, cards) {
+                .filter(|card| match card_app(card, cards, home.as_ref()) {
                     app @ ShellApp::Included(_) => home.as_ref() == Some(&app),
                     ShellApp::Hosted(hosted) => policy.access_of(&hosted) != AppAccess::Shown,
                 })
@@ -201,8 +209,15 @@ impl Inputs {
     }
 }
 
-fn card_app(card: &CardId, (app_cards, templated_app_cards): OwnCards<'_>) -> ShellApp {
-    match (app_cards.app_of(card), templated_app_cards.app_of(card)) {
+fn card_app(
+    card: &CardId,
+    (app_cards, templated_app_cards): OwnCards<'_>,
+    home: Option<&ShellApp>,
+) -> ShellApp {
+    match (
+        app_cards.app_of(card),
+        templated_app_cards.app_of(card, home),
+    ) {
         (Some(app), _) => ShellApp::Included(app),
         (None, Some(app)) => ShellApp::Hosted(HostedApp::TemplatedApp(app)),
         (None, None) => ShellApp::Hosted(HostedApp::Projected(card.provider().clone())),
@@ -508,8 +523,9 @@ impl Composition {
         match (home, home_app) {
             (Some(home), _) => self.compose_hosted(ui, projection, home),
             (None, Some(ShellApp::Hosted(HostedApp::TemplatedApp(app)))) => {
+                let beside = self.beside_cards(projection, area);
                 ui.stack(whole().insets(projection.content_margins()), |ui| {
-                    self.compose_templated_app(ui, app, TemplatedAppShown::Map);
+                    self.compose_templated_app(ui, app, TemplatedAppShown::Map(beside.covered));
                 });
             }
             (None, Some(ShellApp::Included(app))) => {
@@ -525,6 +541,9 @@ impl Composition {
     }
 
     fn beside_cards(&self, projection: &Projection, area: PageArea) -> PageArea {
+        if !self.has_visible_cards() {
+            return area;
+        }
         let (content, cards) = (projection.content(), self.inputs.card_area());
         let gap = self.spacing.with(|spacing| spacing.gap);
         let (mut covered, mut inset) = (area.covered, area.content);
@@ -551,6 +570,11 @@ impl Composition {
             content: inset,
             ..area
         }
+    }
+
+    fn has_visible_cards(&self) -> bool {
+        self.card_frames
+            .with(|frames| frames.iter().next().is_some())
     }
 
     fn compose_hosted(&self, ui: &mut Ui, projection: &Projection, window: ShellWindow<HostedApp>) {
@@ -595,8 +619,10 @@ impl Composition {
                             .templated_apps
                             .compose(ui, drawn, &app, shown_as, cover);
                     }
-                    TemplatedAppShown::Map => {
-                        inputs.templated_apps.compose_map(ui, drawn, &app, shown_as);
+                    TemplatedAppShown::Map(cover) => {
+                        inputs
+                            .templated_apps
+                            .compose_map(ui, drawn, &app, shown_as, *cover);
                     }
                 }
             });
@@ -719,14 +745,14 @@ fn compose_along_taskbar(
 
 enum TemplatedAppShown {
     Screen(ShellCover),
-    Map,
+    Map(Insets),
 }
 
 impl TemplatedAppShown {
     const fn part(&self) -> VehiclePart {
         match self {
             Self::Screen(_) => VehiclePart::TemplatedApp,
-            Self::Map => VehiclePart::TemplatedAppMap,
+            Self::Map(_) => VehiclePart::TemplatedAppMap,
         }
     }
 }

@@ -68,10 +68,12 @@ impl TemplatedAppScreens {
     pub fn suggestions_card(
         &self,
         catalog: &TemplatedAppCatalog,
+        include_app: impl Fn(&TemplatedAppId) -> bool,
         images: TemplateImages,
         taps: Taps<TemplatedAppCardTap>,
     ) -> Option<SuggestionsCard> {
         let suggestions: Vec<SuggestionOfApp> = (catalog.suggestions())
+            .filter(|(app, _)| include_app(&app.id))
             .map(|(app, suggestion)| SuggestionOfApp {
                 app: app.id.clone(),
                 icon: app.icon,

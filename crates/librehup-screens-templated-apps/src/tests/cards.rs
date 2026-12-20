@@ -139,7 +139,7 @@ fn a_tap_on_a_suggestion_passes_its_action_to_its_app() -> TestResult {
         }],
         ..hosted(nav_app(), "Navigator", vec![TemplatedAppKind::Navigation])
     });
-    let card = screens()?.suggestions_card(&catalog, TemplateImages::default(), taps);
+    let card = screens()?.suggestions_card(&catalog, |_| true, TemplateImages::default(), taps);
     let Some(card) = card else {
         panic!("a suggestion makes no card");
     };
@@ -169,7 +169,7 @@ fn no_suggestions_card_shows_without_suggestions() -> TestResult {
     ));
     assert!(
         screens()?
-            .suggestions_card(&catalog, TemplateImages::default(), taps)
+            .suggestions_card(&catalog, |_| true, TemplateImages::default(), taps)
             .is_none()
     );
     Ok(())
@@ -189,7 +189,7 @@ fn a_suggestion_row_places_its_icon_and_text_side_by_side_without_overlap() -> T
         }],
         ..hosted(nav_app(), "Navigator", vec![TemplatedAppKind::Navigation])
     });
-    let card = screens()?.suggestions_card(&catalog, TemplateImages::default(), taps);
+    let card = screens()?.suggestions_card(&catalog, |_| true, TemplateImages::default(), taps);
     let Some(card) = card else {
         panic!("a suggestion makes no card");
     };
@@ -271,9 +271,12 @@ fn turn_and_suggestions_cards_report_a_matching_preferred_width() -> TestResult 
         }],
         ..hosted(nav_app(), "Navigator", vec![TemplatedAppKind::Navigation])
     });
-    let Some(suggestions) =
-        screens()?.suggestions_card(&catalog, TemplateImages::default(), suggestion_taps)
-    else {
+    let Some(suggestions) = screens()?.suggestions_card(
+        &catalog,
+        |_| true,
+        TemplateImages::default(),
+        suggestion_taps,
+    ) else {
         panic!("a suggestion makes no card");
     };
     let turn_width = CardFrame::AsLargeAsContent(Some(Rc::new(turn))).preferred_width();

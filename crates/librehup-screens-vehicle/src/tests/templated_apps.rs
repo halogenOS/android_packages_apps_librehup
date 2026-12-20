@@ -16,17 +16,21 @@ use librehup_settings_core::{
     CardsOnHome, DisplayChoice, DisplaySettings, DriverSide, TaskbarEdge,
 };
 use librehup_shell_model::{
-    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, RememberedHomeApps,
+    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, RememberedHomeApps, Shell,
+    ShellWindow,
 };
 use librehup_templated_apps::{
-    Action, ActionId, ActionStrip, Header, ItemList, ListContent, ListTemplate, Loadable, Row,
-    RowId, Screen, ScreenId, SearchTemplate, SessionState, Step, Suggestion, SuggestionId,
-    Template, TemplateKind, TemplatedApp, TemplatedAppApiLevel, TemplatedAppCatalog,
-    TemplatedAppId, TemplatedAppInteraction, TemplatedAppKind, Toast, ToastLength, Trip,
+    Action, ActionId, ActionStrip, Header, ItemList, ListContent, ListTemplate, Loadable,
+    MapControls, NavigationTemplate, Row, RowId, Screen, ScreenId, SearchTemplate, SessionState,
+    Step, Suggestion, SuggestionId, Template, TemplateKind, TemplatedApp, TemplatedAppApiLevel,
+    TemplatedAppCatalog, TemplatedAppId, TemplatedAppInteraction, TemplatedAppKind, Toast,
+    ToastLength, Trip, VisibleArea,
 };
 use librehup_vehicle_apps::{CardsOnHomeChoice, UnitNames};
 use librehup_vehicle_data::vehicle_data_flow;
+use num_traits::ToPrimitive;
 
+use super::hosted_windows::frame_of;
 use super::keyboard::{bottom_bar, side_bar};
 use super::{Listed, TestError, TestResult, Vehicle, WIDE, hosted_change, nothing_on_home};
 use crate::VehiclePart;
@@ -724,5 +728,286 @@ fn a_turn_card_with_a_long_road_name_stays_at_card_width_alongside_vitals_on_who
         long_turn_bounds.width,
         cards_room.width,
     );
+    Ok(())
+}
+
+fn navigation_screen() -> Screen {
+    Screen {
+        id: ScreenId::new("nav"),
+        step: 1,
+        stack_depth: 1,
+        template: Template::Navigation(NavigationTemplate {
+            info: None,
+            destination_estimate: None,
+            action_strip: Some(ActionStrip {
+                actions: vec![Action::titled(ActionId::new(40), "Search")],
+            }),
+            map: MapControls {
+                action_strip: None,
+                follows_pan_mode: true,
+            },
+            background: None,
+        }),
+    }
+}
+
+fn suggestion_for(id: &str, title: &str, action: u64) -> Suggestion {
+    Suggestion {
+        id: SuggestionId::new(id),
+        title: title.to_owned(),
+        subtitle: None,
+        icon: None,
+        action: ActionId::new(action),
+    }
+}
+
+fn smart_home() -> ActivityName {
+    ActivityName::new("org.example.smarthome", "org.example.smarthome.Main")
+}
+
+fn last_visible_area(
+    interactions: Vec<(TemplatedAppId, TemplatedAppInteraction)>,
+    app: &TemplatedAppId,
+) -> Option<VisibleArea> {
+    interactions
+        .into_iter()
+        .rev()
+        .find_map(|(target, interaction)| match interaction {
+            TemplatedAppInteraction::VisibleAreaChanged(area) if target == *app => Some(area),
+            _ => None,
+        })
+}
+
+fn content_area_pixels(
+    vehicle: &Vehicle,
+    part: &TemplatedAppPart,
+) -> Result<VisibleArea, TestError> {
+    let content = vehicle.video.content()?;
+    let bounds = vehicle.bounds(&part.tag())?;
+    let density = f64::from(vehicle.video.dpi) / 160.0;
+    let to_px = |dp: Dp| (dp.get() * density).round().to_i32();
+    let Some(left) = to_px(bounds.x - content.x) else {
+        panic!("left did not convert to i32");
+    };
+    let Some(top) = to_px(bounds.y - content.y) else {
+        panic!("top did not convert to i32");
+    };
+    let Some(width) = to_px(bounds.width) else {
+        panic!("width did not convert to i32");
+    };
+    let Some(height) = to_px(bounds.height) else {
+        panic!("height did not convert to i32");
+    };
+    Ok(VisibleArea {
+        left,
+        top,
+        right: left + width,
+        bottom: top + height,
+    })
+}
+
+fn nav_home_vehicle(display: DisplaySettings, app: TemplatedApp) -> Result<Vehicle, TestError> {
+    let home = HostedApp::TemplatedApp(nav_app());
+    let listed = Listed {
+        apps: Vec::new(),
+        activities: Vec::new(),
+        cards_on_home: nothing_on_home(),
+        home_apps: HomeApps::restored(RememberedHomeApps {
+            listed: vec![HomeApp::Hosted(home.clone())],
+            removed: Vec::new(),
+            active: Some(HomeApp::Hosted(home)),
+            hidden: false,
+        }),
+    };
+    let mut vehicle = Vehicle::listing(WIDE, display, listed)?;
+    vehicle.screen.set_shell(Shell::new());
+    vehicle.screen.set_templated_apps(catalog_of(vec![app]));
+    vehicle.settle()?;
+    Ok(vehicle)
+}
+
+#[test]
+fn a_navigation_app_on_home_reports_visible_area_excluding_taskbar_and_active_cards() -> TestResult
+{
+    for display in [
+        bottom_bar(),
+        side_bar(DriverSide::Left),
+        side_bar(DriverSide::Right),
+    ] {
+        let with_suggestion = TemplatedApp {
+            suggestions: vec![suggestion_for("home", "Home", 71)],
+            ..nav_showing(navigation_screen())
+        };
+        let mut vehicle = nav_home_vehicle(display, with_suggestion)?;
+        let expected_with_cards = content_area_pixels(&vehicle, &TemplatedAppPart::VisibleArea)?;
+        let reported_with_cards = last_visible_area(vehicle.sent_to_templated_apps(), &nav_app());
+        assert_eq!(reported_with_cards, Some(expected_with_cards));
+
+        let visible_rect = vehicle.bounds(&TemplatedAppPart::VisibleArea.tag())?;
+        let taskbar_rect = vehicle.bounds(&VehiclePart::Taskbar.tag())?;
+        let cards_rect = vehicle.bounds(&VehiclePart::Cards.tag())?;
+        assert_eq!(
+            visible_rect.intersection(taskbar_rect),
+            None,
+            "{visible_rect:?} overlaps taskbar {taskbar_rect:?}"
+        );
+        assert_eq!(
+            visible_rect.intersection(cards_rect),
+            None,
+            "{visible_rect:?} overlaps cards {cards_rect:?}"
+        );
+
+        vehicle
+            .screen
+            .set_templated_apps(catalog_of(vec![nav_showing(navigation_screen())]));
+        vehicle.settle()?;
+
+        let expected_without_cards = content_area_pixels(&vehicle, &TemplatedAppPart::VisibleArea)?;
+        let reported_without_cards =
+            last_visible_area(vehicle.sent_to_templated_apps(), &nav_app());
+        assert_eq!(reported_without_cards, Some(expected_without_cards));
+        assert!(
+            expected_without_cards.right - expected_without_cards.left
+                > expected_with_cards.right - expected_with_cards.left,
+            "without cards {expected_without_cards:?} should be wider than with cards {expected_with_cards:?}"
+        );
+
+        let expanded_rect = vehicle.bounds(&TemplatedAppPart::VisibleArea.tag())?;
+        let taskbar_after = vehicle.bounds(&VehiclePart::Taskbar.tag())?;
+        assert_eq!(
+            expanded_rect.intersection(taskbar_after),
+            None,
+            "{expanded_rect:?} overlaps taskbar {taskbar_after:?}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn returning_home_from_full_screen_templated_app_resends_home_visible_area() -> TestResult {
+    let with_suggestion = TemplatedApp {
+        suggestions: vec![suggestion_for("home", "Home", 71)],
+        ..nav_showing(navigation_screen())
+    };
+    let mut vehicle = nav_home_vehicle(bottom_bar(), with_suggestion)?;
+    let home_area = last_visible_area(vehicle.sent_to_templated_apps(), &nav_app());
+    assert!(home_area.is_some());
+
+    vehicle.screen.open_templated_app(nav_app());
+    vehicle.settle()?;
+    assert!(vehicle.shows_templated_app(TemplateKind::Navigation));
+    let full_screen_area = last_visible_area(vehicle.sent_to_templated_apps(), &nav_app());
+    assert!(full_screen_area.is_some());
+    assert_ne!(full_screen_area, home_area);
+
+    vehicle.screen.press_key(ShellKey::Back);
+    vehicle.settle()?;
+    assert!(vehicle.shows_map_on_home());
+    let returned_home_area = last_visible_area(vehicle.sent_to_templated_apps(), &nav_app());
+    assert_eq!(returned_home_area, home_area);
+    Ok(())
+}
+
+#[test]
+fn idle_templated_app_suggestions_stay_off_home_when_another_app_is_active_home() -> TestResult {
+    let activity = smart_home();
+    let home = HostedApp::Activity(activity.clone());
+    let listed = Listed {
+        apps: Vec::new(),
+        activities: vec![LaunchableActivity {
+            name: activity.clone(),
+            label: "Smart Home".to_owned(),
+            icon: None,
+        }],
+        cards_on_home: nothing_on_home(),
+        home_apps: HomeApps::restored(RememberedHomeApps {
+            listed: vec![HomeApp::Hosted(home.clone())],
+            removed: Vec::new(),
+            active: Some(HomeApp::Hosted(home.clone())),
+            hidden: false,
+        }),
+    };
+    let mut vehicle = Vehicle::listing(WIDE, bottom_bar(), listed)?;
+    vehicle.screen.set_shell(Shell::new());
+    let idle_with_suggestions = TemplatedApp {
+        suggestions: vec![
+            suggestion_for("home", "Home", 71),
+            suggestion_for("work", "Work", 72),
+        ],
+        ..nav_showing(navigation_screen())
+    };
+    vehicle
+        .screen
+        .set_templated_apps(catalog_of(vec![idle_with_suggestions]));
+    vehicle.settle()?;
+
+    assert!(!vehicle.composes(&TemplatedAppPart::SuggestionsCard.tag()));
+    let frame = frame_of(&mut vehicle, &ShellWindow::Home(home))?;
+    assert_eq!(frame.insets.visible.right, 0);
+    assert_eq!(frame.insets.visible.left, 0);
+
+    let guiding_trip = TemplatedApp {
+        trip: Some(Trip {
+            current_road: Some(ROAD.to_owned()),
+            ..Trip::default()
+        }),
+        suggestions: vec![suggestion_for("home", "Home", 71)],
+        ..nav_showing(navigation_screen())
+    };
+    vehicle
+        .screen
+        .set_templated_apps(catalog_of(vec![guiding_trip]));
+    vehicle.settle()?;
+
+    assert!(vehicle.composes(&TemplatedAppPart::TurnCard.tag()));
+    assert!(!vehicle.composes(&TemplatedAppPart::SuggestionsCard.tag()));
+    Ok(())
+}
+
+#[test]
+fn a_templated_app_on_home_shows_only_its_own_suggestions() -> TestResult {
+    let nav_action = ActionId::new(71);
+    let parking_action = ActionId::new(72);
+    let nav_suggesting = TemplatedApp {
+        suggestions: vec![suggestion_for("home", "Drive Home", 71)],
+        ..nav_showing(navigation_screen())
+    };
+    let parking_suggesting = TemplatedApp {
+        suggestions: vec![suggestion_for("garage", "Reserve Garage", 72)],
+        ..hosted(
+            parking(),
+            "Parking",
+            TemplatedAppKind::Parking,
+            parking_list(1),
+        )
+    };
+    let mut vehicle = nav_home_vehicle(bottom_bar(), nav_suggesting)?;
+    vehicle.screen.set_templated_apps(catalog_of(vec![
+        parking_suggesting.clone(),
+        TemplatedApp {
+            suggestions: vec![suggestion_for("home", "Drive Home", 71)],
+            ..nav_showing(navigation_screen())
+        },
+    ]));
+    vehicle.settle()?;
+    assert!(last_visible_area(vehicle.sent_to_templated_apps(), &nav_app()).is_some());
+
+    assert!(vehicle.composes(&TemplatedAppPart::SuggestionsCard.tag()));
+    assert!(vehicle.composes(&TemplatedAppPart::Suggestion(0).tag()));
+    assert!(!vehicle.composes(&TemplatedAppPart::Suggestion(1).tag()));
+
+    vehicle.tap(&TemplatedAppPart::Suggestion(0).tag())?;
+    assert_eq!(
+        vehicle.sent_to_templated_apps(),
+        [(nav_app(), TemplatedAppInteraction::TapAction(nav_action))]
+    );
+    assert_ne!(nav_action, parking_action);
+
+    vehicle.screen.set_templated_apps(catalog_of(vec![
+        parking_suggesting,
+        nav_showing(navigation_screen()),
+    ]));
+    vehicle.settle()?;
+    assert!(!vehicle.composes(&TemplatedAppPart::SuggestionsCard.tag()));
     Ok(())
 }

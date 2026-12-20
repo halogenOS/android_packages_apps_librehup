@@ -4,7 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use lavashell_components::UiExt;
-use lavashell_core::prelude::{Align, Dp, ImageFit, Modifier, Size, Ui};
+use lavashell_core::prelude::{Align, Dp, ImageFit, Insets, Modifier, Size, Ui};
 use librehup_screens_controls::{
     Taps, compose_centered, compose_icon, compose_line, pill, state_layer, whole,
 };
@@ -74,6 +74,24 @@ impl Draw<'_> {
         let density = ui.viewport().density.get();
         ui.stack(whole().tag(Part::Map.tag()), |ui| {
             self.map_surface(ui, density);
+        });
+    }
+
+    pub(crate) fn map_visible_area(&self, ui: &mut Ui, cover: Insets) {
+        let (page, density) = (self.theme.spacing.page, ui.viewport().density.get());
+        let uncovered = Insets {
+            left: cover.left + page,
+            top: cover.top + page,
+            right: cover.right + page,
+            bottom: cover.bottom + page,
+        };
+        ui.row(whole().insets(uncovered), |ui| {
+            self.visible_area(
+                ui,
+                self.map_origin.x + page,
+                self.map_origin.y + page,
+                density,
+            );
         });
     }
 

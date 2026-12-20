@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-use lavashell_core::prelude::{Derived, Dp, State, StreamImage, Ui};
+use lavashell_core::prelude::{Derived, Dp, Insets, State, StreamImage, Ui};
 use librehup_screens_controls::Taps;
 use librehup_screens_launcher::{LaunchableTemplatedApp, LaunchableTemplatedApps};
 use librehup_screens_templated_apps::{
@@ -13,11 +13,12 @@ use librehup_screens_templated_apps::{
 use librehup_screens_theme::VehicleTheme;
 use librehup_screens_vehicle_home::{CardContent, CardContents, ShownContent};
 use librehup_settings_core::HourCycle;
-use librehup_shell_model::{CardError, CardId, CardName, CardNames, ProviderId, Shell};
+use librehup_shell_model::{CardError, CardId, CardName, CardNames, HostedApp, ProviderId, Shell};
 use librehup_templated_apps::{
     Screen, TemplatedAppCatalog, TemplatedAppId, TemplatedAppInteraction,
 };
 
+use crate::ShellApp;
 use crate::compose::Inputs;
 
 pub(crate) type TemplatedAppInteractions = Rc<dyn Fn(TemplatedAppId, TemplatedAppInteraction)>;
@@ -94,9 +95,10 @@ impl TemplatedAppInputs {
         (screens, theme): (&TemplatedAppScreens, &VehicleTheme),
         app: &TemplatedAppId,
         (hour_cycle, taps): (HourCycle, &Taps<TemplatedAppInteraction>),
+        cover: Insets,
     ) {
         self.with_shown(app, (hour_cycle, taps), |shown| {
-            screens.compose_map(ui, theme, shown);
+            screens.compose_map(ui, theme, shown, cover);
         });
     }
 
@@ -131,6 +133,30 @@ enum TemplatedAppCard {
     Suggestions,
 }
 
+enum SuggestionEligibility<'a> {
+    Any,
+    Only(&'a TemplatedAppId),
+    Blocked,
+}
+
+impl<'a> SuggestionEligibility<'a> {
+    const fn for_home(home: Option<&'a ShellApp>) -> Self {
+        match home {
+            None => Self::Any,
+            Some(ShellApp::Hosted(HostedApp::TemplatedApp(app))) => Self::Only(app),
+            Some(ShellApp::Included(_) | ShellApp::Hosted(_)) => Self::Blocked,
+        }
+    }
+
+    fn includes(&self, app: &TemplatedAppId) -> bool {
+        match self {
+            Self::Any => true,
+            Self::Only(allowed) => *allowed == app,
+            Self::Blocked => false,
+        }
+    }
+}
+
 impl TemplatedAppCard {
     const ALL: [Self; 2] = [Self::Turn, Self::Suggestions];
 
@@ -142,12 +168,18 @@ impl TemplatedAppCard {
         CardId::new(provider(), CardName::new(name))
     }
 
-    fn app(self, catalog: &TemplatedAppCatalog) -> Option<TemplatedAppId> {
+    fn app(self, catalog: &TemplatedAppCatalog, home: Option<&ShellApp>) -> Option<TemplatedAppId> {
         match self {
             Self::Turn => (catalog.navigating())
                 .filter(|app| app.trip.is_some())
                 .map(|app| app.id.clone()),
-            Self::Suggestions => catalog.suggestions().next().map(|(app, _)| app.id.clone()),
+            Self::Suggestions => {
+                let eligibility = SuggestionEligibility::for_home(home);
+                catalog
+                    .suggestions()
+                    .find(|(app, _)| eligibility.includes(&app.id))
+                    .map(|(app, _)| app.id.clone())
+            }
         }
     }
 }
@@ -189,10 +221,10 @@ impl TemplatedAppCards {
         })
     }
 
-    pub(crate) fn shell_after(&self, shell: &Shell) -> Shell {
+    pub(crate) fn shell_after(&self, shell: &Shell, home: Option<&ShellApp>) -> Shell {
         let shown: Vec<CardId> = self.inputs.catalog.with(|catalog| {
             (TemplatedAppCard::ALL.into_iter())
-                .filter(|card| card.app(catalog).is_some())
+                .filter(|card| card.app(catalog, home).is_some())
                 .map(TemplatedAppCard::id)
                 .collect()
         });
@@ -202,11 +234,11 @@ impl TemplatedAppCards {
         shell
     }
 
-    pub(crate) fn app_of(&self, card: &CardId) -> Option<TemplatedAppId> {
+    pub(crate) fn app_of(&self, card: &CardId, home: Option<&ShellApp>) -> Option<TemplatedAppId> {
         let shown = TemplatedAppCard::ALL
             .into_iter()
             .find(|shown| shown.id() == *card)?;
-        self.inputs.catalog.with(|catalog| shown.app(catalog))
+        self.inputs.catalog.with(|catalog| shown.app(catalog, home))
     }
 
     pub(crate) fn contents_after(&self, hosted: CardContents) -> CardContents {
@@ -236,7 +268,14 @@ impl CardContent for TemplatedAppCardContent {
                 }
             }
             TemplatedAppCard::Suggestions => {
-                if let Some(card) = self.screens.suggestions_card(catalog, images, taps) {
+                let home = self.inputs.held_home();
+                let eligibility = SuggestionEligibility::for_home(home.as_ref());
+                if let Some(card) = self.screens.suggestions_card(
+                    catalog,
+                    |app| eligibility.includes(app),
+                    images,
+                    taps,
+                ) {
                     card.compose(ui, theme);
                 }
             }
