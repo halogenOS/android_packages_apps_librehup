@@ -17,12 +17,14 @@ use jni::EnvUnowned;
 use jni::objects::{JObject, JString};
 use librehup_aosp_host::{EntryError, boundary};
 
+#[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
+use super::find_containing_vma;
+#[cfg(target_arch = "aarch64")]
+use super::strip_arm64_pointer_tag;
 use super::{
     CancelOutcome, CaptureSlot, CapturedSample, ProcessMaps, SymbolInfo, ThreadCaptureOutcome,
     ThreadMetadata, VmaRange, format_mapped_libraries, format_thread_entry, parse_thread_status,
 };
-#[cfg(target_arch = "aarch64")]
-use super::{find_containing_vma, strip_arm64_pointer_tag};
 
 const MAX_STACK_VMAS: usize = 4096;
 const MAX_FP_FRAMES: usize = 64;
@@ -337,7 +339,7 @@ unsafe fn walk_aarch64_frames(initial_fp: u64, sp: u64, vma: VmaRange, sample_pt
 /// # Safety
 /// `sample_ptr` must be exclusively owned by the caller, and `vma` must be the mapped stack range
 /// containing the interrupted thread's `sp`.
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
 unsafe fn copy_stack_words(sp: u64, vma: VmaRange, sample_ptr: *mut RawSample) {
     let aligned_sp = sp.saturating_add(7) & !7;
     let mut word_addr = aligned_sp;
@@ -373,7 +375,8 @@ unsafe fn copy_stack_words(sp: u64, vma: VmaRange, sample_ptr: *mut RawSample) {
 }
 
 /// # Safety
-/// Caller must hold exclusive write ownership of `sample_ptr`.
+/// Caller must hold exclusive write ownership of `sample_ptr` (between `try_begin_write` and
+/// `finish_write`), and `VMA_TABLE` must be immutable for the duration of the call.
 #[cfg(target_arch = "x86_64")]
 unsafe fn capture_ucontext(ucontext: *mut c_void, sample_ptr: *mut RawSample) {
     // SAFETY: Caller guarantees exclusive ownership of `sample_ptr`.
@@ -414,6 +417,26 @@ unsafe fn capture_ucontext(ucontext: *mut c_void, sample_ptr: *mut RawSample) {
         ptr::addr_of_mut!((*sample_ptr).lr).write(0);
         ptr::addr_of_mut!((*sample_ptr).fp).write(fp);
         ptr::addr_of_mut!((*sample_ptr).sp).write(sp);
+    }
+
+    let table_ptr = VMA_TABLE.0.get();
+    // SAFETY: `VMA_TABLE` is populated before signals are armed and stays read-only until all
+    // threads are sampled; `len <= MAX_STACK_VMAS`.
+    let stack_vma = unsafe {
+        let len = ptr::addr_of!((*table_ptr).len).read().min(MAX_STACK_VMAS);
+        let ranges_ptr = ptr::addr_of!((*table_ptr).ranges).cast::<VmaRange>();
+        let ranges = std::slice::from_raw_parts(ranges_ptr, len);
+        find_containing_vma(ranges, sp)
+    };
+
+    let Some(vma) = stack_vma else {
+        return;
+    };
+
+    // SAFETY: Caller guarantees exclusive ownership of `sample_ptr` and `vma` is a readable,
+    // writable VMA from `/proc/self/maps` containing the interrupted thread's active stack pointer.
+    unsafe {
+        copy_stack_words(sp, vma, sample_ptr);
     }
 }
 
