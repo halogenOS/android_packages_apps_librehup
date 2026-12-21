@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use lavashell_components::UiExt;
 use lavashell_core::prelude::{
-    Align, Dp, FONT_ROLES, Icon, IconStyle, Image, ImageFit, Modifier, Size, TextAlignment,
-    TextStyle, Ui,
+    Align, Dp, FONT_ROLES, Icon, IconStyle, Modifier, TextAlignment, TextStyle, Ui,
 };
 use librehup_screens_controls::{compose_centered, compose_icon, icon_options, pill, state_layer};
 
@@ -12,13 +11,6 @@ use crate::metrics::{
     BUTTON, BUTTON_GLYPH, BUTTON_HORIZONTAL, DIVIDER, HEADING, LEADING, LEADING_GLYPH, ROW,
     ROW_GAP, SWITCH_HEIGHT, SWITCH_THUMB, SWITCH_WIDTH,
 };
-
-#[derive(Clone, Copy)]
-pub(crate) enum Leading<'a> {
-    Glyph(&'static Icon),
-    Picture(&'a Image),
-    Blank,
-}
 
 pub(crate) enum Trailing {
     Glyph {
@@ -40,7 +32,7 @@ pub(crate) enum Trailing {
 
 pub(crate) struct Item<'a> {
     pub mark: Option<bool>,
-    pub leading: Option<Leading<'a>>,
+    pub leading: Option<&'static Icon>,
     pub label: &'a str,
     pub status: Option<&'a str>,
     pub tag: String,
@@ -190,7 +182,7 @@ impl Page<'_> {
                 } else {
                     self.icons.not_chosen
                 };
-                self.compose_leading(ui, Leading::Glyph(icon), chosen);
+                self.compose_leading(ui, icon, chosen);
             }
             if let Some(leading) = leading {
                 self.compose_leading(ui, leading, selected);
@@ -233,7 +225,7 @@ impl Page<'_> {
         });
     }
 
-    fn compose_leading(&self, ui: &mut Ui, leading: Leading<'_>, selected: bool) {
+    fn compose_leading(&self, ui: &mut Ui, icon: &'static Icon, selected: bool) {
         let colors = self.theme.colors;
         let ink = if selected {
             colors.primary
@@ -241,21 +233,9 @@ impl Page<'_> {
             colors.on_surface_variant
         };
         let slot = Modifier::new().size(LEADING, LEADING);
-        match leading {
-            Leading::Glyph(icon) => compose_centered(ui, slot, |ui| {
-                compose_icon(ui, icon, LEADING_GLYPH, ink, Modifier::new());
-            }),
-            Leading::Picture(picture) => {
-                let disc = slot.clip(pill(LEADING));
-                ui.image(
-                    picture.clone(),
-                    Size::new(LEADING, LEADING),
-                    ImageFit::cover(),
-                    disc,
-                );
-            }
-            Leading::Blank => ui.spacer(LEADING, LEADING, Modifier::new()),
-        }
+        compose_centered(ui, slot, |ui| {
+            compose_icon(ui, icon, LEADING_GLYPH, ink, Modifier::new());
+        });
     }
 
     fn compose_trailing(&self, ui: &mut Ui, trailing: Trailing) {

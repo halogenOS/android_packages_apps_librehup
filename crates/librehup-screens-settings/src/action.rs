@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: GPL-3.0-only
 use librehup_settings_core::{IntegrationsAction, KeyboardLayout, SettingsChange};
-use librehup_shell_model::{CardId, HomeApp, HomeAppsChange};
+use librehup_shell_model::CardId;
 
 use crate::tab::ShownPage;
 
@@ -10,7 +10,7 @@ pub(crate) enum SettingsAction {
     Show(ShownPage),
     Change(SettingsChange),
     AddLayout(KeyboardLayout),
-    Home(HomeAppsChange<HomeApp>),
+    SetHomeAppShown(bool),
     SetCard { card: CardId, on: bool },
     Integrations(IntegrationsAction),
 }

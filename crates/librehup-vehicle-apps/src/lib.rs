@@ -14,7 +14,7 @@ use librehup_shell_model::IncludedAppKey;
 pub use card::{AppCard, CardSettings, CardSwitch, CardView, CardsOnHomeChoice};
 pub use error::AppBuildError;
 pub use home::HomeAppsChoice;
-pub use home_tab::{AvailableHomeApp, HomeChoices, OfferedCard};
+pub use home_tab::{HomeChoices, OfferedCard};
 pub use units::{DistanceUnit, LengthUnit, SpeedUnit, Unit, UnitNames};
 
 pub struct VehicleApp {

@@ -14,7 +14,7 @@ use librehup_shell_model::{
     WindowState,
 };
 use librehup_templated_apps::TemplatedAppId;
-use librehup_vehicle_apps::{AvailableHomeApp, HomeAppsChoice};
+use librehup_vehicle_apps::HomeAppsChoice;
 
 use crate::ShellApp;
 use crate::templated_apps::TemplatedAppInputs;
@@ -149,46 +149,6 @@ impl HomeHolding {
                         app_access,
                     })
                 })
-            })
-        })
-    }
-
-    pub(crate) fn available(&self, device: &DeviceApps<'_>) -> Vec<AvailableHomeApp> {
-        self.with_offering(|offering| {
-            self.choice.with(|apps| {
-                let mut seen = Vec::new();
-                let offered = (offering.projected.iter().cloned())
-                    .map(|provider| HomeApp::Hosted(HostedApp::Projected(provider)))
-                    .chain(
-                        (offering.templated_apps.iter().cloned())
-                            .map(|app| HomeApp::Hosted(HostedApp::TemplatedApp(app))),
-                    )
-                    .chain(
-                        (offering.included.iter())
-                            .map(|included| HomeApp::Included(included.key.clone())),
-                    )
-                    .chain((device.activities.iter()).map(|(_, listed)| {
-                        HomeApp::Hosted(HostedApp::Activity(listed.name.clone()))
-                    }));
-                apps.listed()
-                    .iter()
-                    .chain(apps.removed())
-                    .cloned()
-                    .chain(offered)
-                    .filter(|app| offering.offers(app))
-                    .filter(|app| {
-                        if seen.contains(app) {
-                            false
-                        } else {
-                            seen.push(app.clone());
-                            true
-                        }
-                    })
-                    .map(|app| {
-                        let (name, icon) = self.identity(&app, device);
-                        AvailableHomeApp { app, name, icon }
-                    })
-                    .collect()
             })
         })
     }

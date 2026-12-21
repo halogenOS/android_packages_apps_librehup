@@ -33,8 +33,8 @@ use librehup_shell_model::{
 };
 use librehup_templated_apps::{TemplatedAppId, TemplatedAppInteraction};
 use librehup_vehicle_apps::{
-    AppBuildError, AvailableHomeApp, CardsOnHomeChoice, HomeAppsChoice, HomeChoices,
-    MeasurementSystem, OfferedCard, VehicleApp,
+    AppBuildError, CardsOnHomeChoice, HomeAppsChoice, HomeChoices, MeasurementSystem, OfferedCard,
+    VehicleApp,
 };
 use librehup_vehicle_data::Daylight;
 
@@ -288,7 +288,6 @@ struct Vehicle {
     discarded_parked_activities: Rc<RefCell<Vec<ActivityName>>>,
     window_frames: HostedWindowFrames,
     home_apps: HomeAppsChoice,
-    available_homes: State<Vec<AvailableHomeApp>>,
     kept_home_apps: Rc<RefCell<Vec<HomeApps<HomeApp>>>>,
 }
 
@@ -404,7 +403,6 @@ impl Vehicle {
             keeping.borrow_mut().push(apps.clone());
         });
         let settings = SettingsSource::new(Settings::new(display, default_keyboard()?));
-        let available_homes = State::new(Vec::new());
         let recorded = RecordedCalls::default();
         let integration_actions: Rc<RefCell<Vec<IntegrationsAction>>> = Rc::default();
         let integrations = State::new(IntegrationsStatus::default());
@@ -418,7 +416,6 @@ impl Vehicle {
             themed_icons: State::new(ThemedIconsReport::NoAnswer),
             home: HomeChoices {
                 apps: home_apps.clone(),
-                available: available_homes.clone(),
                 cards: cards_on_home.clone(),
                 offered_cards: OfferedCard::of_apps(&apps),
             },
@@ -438,7 +435,6 @@ impl Vehicle {
                 templated_app_screens,
                 cards_on_home,
                 home_apps: home_apps.clone(),
-                available_homes: available_homes.clone(),
             },
             DeviceFormats {
                 hour_cycle: HourCycle::TwentyFourHour,
@@ -487,7 +483,6 @@ impl Vehicle {
             discarded_parked_activities,
             window_frames,
             home_apps,
-            available_homes,
             kept_home_apps,
         })
     }

@@ -15,7 +15,6 @@ rust_library {
         "libicu_provider_2_3",
         "liblavashell_core",
         "liblavashell_lucide",
-        "liblibrehup_screens_controls",
         "liblibrehup_screens_theme",
         "liblibrehup_settings_core",
         "liblibrehup_shell_model",

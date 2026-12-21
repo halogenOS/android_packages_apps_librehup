@@ -18,7 +18,7 @@ use crate::choice::{ChoiceSetting, SwitchSetting};
 use crate::layouts::{layout_name, layout_status};
 use crate::metrics::ROW;
 use crate::part::Part;
-use crate::rows::{Item, Leading, RowList, Trailing};
+use crate::rows::{Item, RowList, Trailing};
 use crate::tab::ShownPage;
 
 impl Page<'_> {
@@ -39,7 +39,7 @@ impl Page<'_> {
                     ui,
                     Item {
                         mark: None,
-                        leading: Some(Leading::Glyph(page.icons.add)),
+                        leading: Some(page.icons.add),
                         label: page.words.add_layout,
                         status: None,
                         tag: Part::AddLayout.tag(),
@@ -129,7 +129,7 @@ impl Page<'_> {
                 ui,
                 Item {
                     mark: None,
-                    leading: Some(Leading::Glyph(page.icons.back)),
+                    leading: Some(page.icons.back),
                     label: page.words.add_layout,
                     status: None,
                     tag: Part::Back.tag(),
@@ -173,7 +173,7 @@ impl Page<'_> {
                     ui,
                     Item {
                         mark: None,
-                        leading: Some(Leading::Glyph(page.icons.add)),
+                        leading: Some(page.icons.add),
                         label: layout_name(layout),
                         status: status.as_deref(),
                         tag: Part::AddableLayout(layout.clone()).tag(),

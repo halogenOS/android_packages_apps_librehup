@@ -18,7 +18,6 @@ use librehup_settings_core::{
     IntegrationsStatus, KeyboardChange, KeyboardSettings, LayoutError, MediaAccess, Settings,
     SettingsChange, TaskbarEdge, ThemedIconsReport,
 };
-use librehup_shell_model::HomeApps;
 
 use crate::action::SettingsAction;
 use crate::choice::{ChoiceOption, ChoiceSetting, SwitchSetting};
@@ -114,8 +113,7 @@ fn display_state(kept_free: Insets) -> Result<SettingsState, TestError> {
         settings: Settings::new(DisplaySettings::default(), keyboard()?),
         themed_icons: ThemedIconsReport::Launcher { themed: false },
         home: HomeState {
-            apps: HomeApps::new(),
-            available: Vec::new(),
+            app_shown: true,
             cards: Vec::new(),
         },
         integrations: IntegrationsStatus::default(),

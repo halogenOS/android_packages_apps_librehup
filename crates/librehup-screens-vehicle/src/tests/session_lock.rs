@@ -3,7 +3,7 @@
 use std::rc::Rc;
 
 use icu_locale_core::locale;
-use lavashell_core::prelude::{State, View};
+use lavashell_core::prelude::View;
 use lavashell_lucide as lucide;
 use librehup_language::Language;
 use librehup_projection_api::{ShellKey, UnlockKey, UnlockPromptState};
@@ -164,7 +164,6 @@ fn starting_locked_shows_gate_on_frame_one_without_exposing_home_or_hosted_windo
     let settings =
         SettingsSource::new(Settings::new(bottom_bar_on_the_left(), default_keyboard()?));
     let home_apps = HomeAppsChoice::new(HomeApps::<HomeApp>::new(), |_| {});
-    let available_homes = State::new(Vec::new());
     let recorded = RecordedCalls::default();
     let templated_app_screens = TemplatedAppScreens::new(&locale!("en"), Language::En)?;
     let screen = VehicleScreen::new(
@@ -176,7 +175,6 @@ fn starting_locked_shows_gate_on_frame_one_without_exposing_home_or_hosted_windo
             templated_app_screens,
             cards_on_home: nothing_on_home(),
             home_apps: home_apps.clone(),
-            available_homes,
         },
         DeviceFormats {
             hour_cycle: HourCycle::TwentyFourHour,

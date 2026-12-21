@@ -93,14 +93,12 @@ impl VehicleView {
         let templated_app_screens = TemplatedAppScreens::new(&facts.locale, facts.language)
             .map_err(VehicleVideoError::BuildTemplatedAppScreens)?;
         let home_apps = home_apps_choice(sources.home_apps);
-        let available_homes = State::new(Vec::new());
         let settings_app = settings_app(SettingsSources {
             settings: settings.clone(),
             on_refused,
             themed_icons: themed_icons.clone(),
             home: HomeChoices {
                 apps: home_apps.clone(),
-                available: available_homes.clone(),
                 cards: cards_on_home.clone(),
                 offered_cards,
             },
@@ -118,7 +116,6 @@ impl VehicleView {
                 templated_app_screens,
                 cards_on_home,
                 home_apps,
-                available_homes,
             },
             DeviceFormats {
                 hour_cycle: facts.hour_cycle,

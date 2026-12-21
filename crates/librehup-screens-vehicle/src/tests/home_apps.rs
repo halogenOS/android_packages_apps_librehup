@@ -14,8 +14,8 @@ use librehup_screens_vehicle_home::{
 };
 use librehup_settings_core::{DisplayChoice, DisplaySettings, DriverSide};
 use librehup_shell_model::{
-    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, IncludedAppKey, ProviderId,
-    RememberedHomeApps, Shell, ShellWindow,
+    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, ProviderId, RememberedHomeApps,
+    Shell, ShellWindow,
 };
 
 use super::hosted_activities::{gallery as gallery_activity, gallery_page};
@@ -377,32 +377,17 @@ fn home_holds_the_selected_app_shows_only_the_cards_while_hidden_and_falls_back_
 #[test]
 fn projected_apps_offering_home_stay_off_home_until_explicitly_added() -> TestResult {
     let mut vehicle = vehicle_remembering(Vec::new(), HomeApps::new())?;
-    let settings = HomeApp::Included(IncludedAppKey::new("settings"));
 
     vehicle.screen.set_offered_homes(vec![transit()]);
     vehicle.settle()?;
     assert!(vehicle.home_apps.with(|apps| apps.listed().is_empty()));
     assert!(vehicle.kept_home_apps.borrow().is_empty());
     assert_eq!(shown_home_windows(&mut vehicle)?, []);
-    let available: Vec<HomeApp> = vehicle
-        .available_homes
-        .with(|apps| apps.iter().map(|entry| entry.app.clone()).collect());
-    assert_eq!(
-        available,
-        [HomeApp::Hosted(projected(transit())), settings.clone()]
-    );
 
     change(&mut vehicle, HomeAppsChange::Add(projected(transit())))?;
     assert_eq!(
         shown_home_windows(&mut vehicle)?,
         [home_of(projected(transit()))]
-    );
-    let available_after_add: Vec<HomeApp> = vehicle
-        .available_homes
-        .with(|apps| apps.iter().map(|entry| entry.app.clone()).collect());
-    assert_eq!(
-        available_after_add,
-        [HomeApp::Hosted(projected(transit())), settings.clone()]
     );
 
     change(&mut vehicle, HomeAppsChange::Remove(projected(transit())))?;
@@ -410,13 +395,6 @@ fn projected_apps_offering_home_stay_off_home_until_explicitly_added() -> TestRe
     vehicle.settle()?;
     assert_eq!(vehicle.kept_home_apps.borrow().len(), 2);
     assert_eq!(shown_home_windows(&mut vehicle)?, []);
-    let available_after_remove: Vec<HomeApp> = vehicle
-        .available_homes
-        .with(|apps| apps.iter().map(|entry| entry.app.clone()).collect());
-    assert_eq!(
-        available_after_remove,
-        [HomeApp::Hosted(projected(transit())), settings]
-    );
     Ok(())
 }
 

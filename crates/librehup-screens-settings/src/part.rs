@@ -3,7 +3,7 @@ use librehup_settings_core::{
     AppearanceMode, ClockFormat, DisplayChoice, DisplaySetting, DriverSide, KeyboardLayout,
     KeyboardPosition, TaskbarEdge,
 };
-use librehup_shell_model::{CardId, HomeApp};
+use librehup_shell_model::CardId;
 
 use crate::choice::{ChoiceOption, ChoiceSetting, SwitchSetting};
 use crate::tab::SettingsTab;
@@ -20,10 +20,6 @@ pub enum Part {
     Choice(ChoiceSetting),
     Option(ChoiceOption),
     Switch(SwitchSetting),
-    HomeApp(HomeApp),
-    AddHomeApp(HomeApp),
-    RemoveHomeApp(HomeApp),
-    NoHomeApps,
     Card(CardId),
     Layout(KeyboardLayout),
     RemoveLayout(KeyboardLayout),
@@ -52,10 +48,6 @@ impl Part {
             Self::Choice(setting) => format!("choice-{}", setting_name(*setting)),
             Self::Option(option) => format!("option-{}", option_name(*option)),
             Self::Switch(setting) => format!("switch-{}", switch_name(*setting)),
-            Self::HomeApp(app) => format!("home-app-{app}"),
-            Self::AddHomeApp(app) => format!("add-home-app-{app}"),
-            Self::RemoveHomeApp(app) => format!("remove-home-app-{app}"),
-            Self::NoHomeApps => "no-home-apps".to_owned(),
             Self::Card(card) => format!("card-{card}"),
             Self::Layout(layout) => format!("layout-{}", layout.as_str()),
             Self::RemoveLayout(layout) => format!("remove-layout-{}", layout.as_str()),

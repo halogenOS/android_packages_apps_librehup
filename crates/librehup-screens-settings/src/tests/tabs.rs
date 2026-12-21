@@ -12,10 +12,8 @@ use librehup_settings_core::{
     DisplayChange, IntegrationsAction, IntegrationsStatus, KeyboardChange, KeyboardLayout,
     KeyboardPosition, MediaAccess, SettingsChange, ThemedIconsReport, VehicleCertificateState,
 };
-use librehup_shell_model::{
-    ActivityName, CardId, CardName, HomeApp, HomeApps, HostedApp, ProviderId, RememberedHomeApps,
-};
-use librehup_vehicle_apps::{AvailableHomeApp, OfferedCard};
+use librehup_shell_model::{CardId, CardName, ProviderId};
+use librehup_vehicle_apps::OfferedCard;
 
 use super::{Shown, TALL, TestError, TestResult, display_state};
 use crate::action::SettingsAction;
@@ -58,18 +56,6 @@ fn keyboard_change(change: KeyboardChange) -> SettingsAction {
 
 fn layout(shipped: &lavashell_keyboard::Layout) -> KeyboardLayout {
     KeyboardLayout::new(shipped.id)
-}
-
-fn projected(name: &str) -> HomeApp {
-    HomeApp::Hosted(HostedApp::Projected(ProviderId::new(name)))
-}
-
-fn available(app: &HomeApp, name: &str) -> AvailableHomeApp {
-    AvailableHomeApp {
-        app: app.clone(),
-        name: name.to_owned(),
-        icon: None,
-    }
 }
 
 #[test]
@@ -246,71 +232,39 @@ fn the_page_of_layouts_to_add_lists_only_those_not_added_and_goes_back() -> Test
 }
 
 #[test]
-fn the_home_tab_marks_the_app_home_holds_and_sends_each_home_change() -> TestResult {
-    let (maps, music, radio) = (
-        projected("org.example.maps"),
-        projected("org.example.music"),
-        HomeApp::Hosted(HostedApp::Activity(ActivityName::new(
-            "org.example.radio",
-            "org.example.Radio",
-        ))),
-    );
-    let apps = HomeApps::restored(RememberedHomeApps {
-        listed: vec![maps.clone(), music.clone()],
-        removed: vec![radio.clone()],
-        active: Some(music.clone()),
-        hidden: false,
-    });
+fn the_home_tab_toggles_the_home_app_and_offered_cards() -> TestResult {
+    let cards_heading = Words::of(Language::En).cards_on_home;
     let card = OfferedCard {
         id: CardId::new(ProviderId::new("app:vitals"), CardName::new("vitals")),
         name: "Vitals",
     };
-    let mut state = state_on(ShownPage::Tab(SettingsTab::Home))?;
-    state.home.apps = apps;
-    state.home.available = vec![
-        available(&maps, "Maps"),
-        available(&music, "Music"),
-        available(&radio, "Radio"),
-    ];
-    state.home.cards = vec![ShownCard {
+
+    let mut without_cards = show(state_on(ShownPage::Tab(SettingsTab::Home))?)?;
+    assert!(
+        !without_cards
+            .texts()
+            .iter()
+            .any(|text| text == cards_heading)
+    );
+    assert_eq!(
+        tap(
+            &mut without_cards,
+            &Part::Switch(SwitchSetting::HomeAppShown)
+        )?,
+        [SettingsAction::SetHomeAppShown(false)]
+    );
+
+    let mut hidden_with_card = state_on(ShownPage::Tab(SettingsTab::Home))?;
+    hidden_with_card.home.app_shown = false;
+    hidden_with_card.home.cards = vec![ShownCard {
         card: card.clone(),
         on_home: false,
     }];
-    let mut shown = show(state)?;
-
-    let select = format!("{}-tap", Part::HomeApp(maps.clone()).tag());
-    shown.screen.tap(&select)?;
-    assert_eq!(
-        shown.sent.take(),
-        [SettingsAction::Home(
-            librehup_shell_model::HomeAppsChange::Select(maps.clone())
-        )]
-    );
-    assert!(
-        shown
-            .screen
-            .view()
-            .bounds_of(&format!("{}-tap", Part::HomeApp(music.clone()).tag()))
-            .is_none(),
-        "the app home holds is already chosen"
-    );
-    assert_eq!(
-        tap(&mut shown, &Part::RemoveHomeApp(music.clone()))?,
-        [SettingsAction::Home(
-            librehup_shell_model::HomeAppsChange::Remove(music)
-        )]
-    );
-    assert_eq!(
-        tap(&mut shown, &Part::AddHomeApp(radio.clone()))?,
-        [SettingsAction::Home(
-            librehup_shell_model::HomeAppsChange::Add(radio)
-        )]
-    );
+    let mut shown = show(hidden_with_card)?;
+    assert!(shown.texts().iter().any(|text| text == cards_heading));
     assert_eq!(
         tap(&mut shown, &Part::Switch(SwitchSetting::HomeAppShown))?,
-        [SettingsAction::Home(
-            librehup_shell_model::HomeAppsChange::Hide
-        )]
+        [SettingsAction::SetHomeAppShown(true)]
     );
     assert_eq!(
         tap(&mut shown, &Part::Card(card.id.clone()))?,
@@ -318,32 +272,6 @@ fn the_home_tab_marks_the_app_home_holds_and_sends_each_home_change() -> TestRes
             card: card.id,
             on: true
         }]
-    );
-    Ok(())
-}
-
-#[test]
-fn the_home_tab_says_so_when_no_app_can_be_home() -> TestResult {
-    let shown = show(state_on(ShownPage::Tab(SettingsTab::Home))?)?;
-    assert!(composes(&shown, &Part::NoHomeApps));
-    Ok(())
-}
-
-#[test]
-fn the_home_tab_offers_newly_discovered_unpinned_home_apps_to_add() -> TestResult {
-    let transit = projected("org.example.transit");
-    let mut state = state_on(ShownPage::Tab(SettingsTab::Home))?;
-    state.home.apps = HomeApps::new();
-    state.home.available = vec![available(&transit, "Transit")];
-    let mut shown = show(state)?;
-
-    assert!(!composes(&shown, &Part::NoHomeApps));
-    assert!(!composes(&shown, &Part::RemoveHomeApp(transit.clone())));
-    assert_eq!(
-        tap(&mut shown, &Part::AddHomeApp(transit.clone()))?,
-        [SettingsAction::Home(
-            librehup_shell_model::HomeAppsChange::Add(transit)
-        )]
     );
     Ok(())
 }

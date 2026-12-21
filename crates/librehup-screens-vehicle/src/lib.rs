@@ -49,12 +49,10 @@ use librehup_shell_model::{
     WindowError, WindowRequest, WindowState,
 };
 use librehup_templated_apps::{TemplatedAppCatalog, TemplatedAppId, TemplatedAppInteraction};
-use librehup_vehicle_apps::{
-    AvailableHomeApp, CardsOnHomeChoice, HomeAppsChoice, MeasurementSystem, VehicleApp,
-};
+use librehup_vehicle_apps::{CardsOnHomeChoice, HomeAppsChoice, MeasurementSystem, VehicleApp};
 
 use compose::{Composition, Inputs, Screens, VehicleTaps};
-use home::{DeviceApps, HomeHolding};
+use home::HomeHolding;
 use included_cards::IncludedAppCards;
 pub use keyboard::{FieldRequests, KeyboardError};
 use keyboard::{PositionRequests, VehicleKeyboard};
@@ -127,7 +125,6 @@ pub struct VehicleApps {
     pub templated_app_screens: TemplatedAppScreens,
     pub cards_on_home: CardsOnHomeChoice,
     pub home_apps: HomeAppsChoice,
-    pub available_homes: State<Vec<AvailableHomeApp>>,
 }
 
 pub struct VehicleCalls {
@@ -182,26 +179,6 @@ fn follow_settings(
     })
 }
 
-fn available_homes_of(inputs: &Inputs, screens: &Rc<Screens>) -> Derived<Vec<AvailableHomeApp>> {
-    let (homes, projected_apps, screens) = (
-        inputs.homes.clone(),
-        inputs.projected_apps.clone(),
-        Rc::clone(screens),
-    );
-    let templated_apps = inputs.launchable_templated_apps.clone();
-    Derived::new(move || {
-        templated_apps.with(|templated_apps| {
-            projected_apps.with(|projected_apps| {
-                homes.available(&DeviceApps {
-                    activities: &screens.activities,
-                    projected_apps,
-                    templated_apps,
-                })
-            })
-        })
-    })
-}
-
 fn home_card_frames(
     inputs: &Inputs,
     spacing: &Derived<Spacing>,
@@ -246,8 +223,6 @@ pub struct VehicleScreen {
     templated_app_cards: Rc<TemplatedAppCards>,
     taps: Rc<VehicleTaps>,
     keyboard: Rc<VehicleKeyboard>,
-    available_homes: State<Vec<AvailableHomeApp>>,
-    available: Derived<Vec<AvailableHomeApp>>,
     shown_templated_apps: Derived<BTreeSet<TemplatedAppId>>,
     _settings_watch: SettingsWatch,
 }
@@ -271,7 +246,6 @@ impl VehicleScreen {
             templated_app_screens,
             cards_on_home,
             home_apps,
-            available_homes,
         } = apps;
         let chosen = settings.current();
         let screen_height = projection.content_size().height;
@@ -340,7 +314,6 @@ impl VehicleScreen {
         let hosted_cards = CardContents::default();
         (inputs.card_contents)
             .set(templated_app_cards.contents_after(app_cards.contents_after(hosted_cards)));
-        let available = available_homes_of(&inputs, &screens);
         let (themes, spacing) = derive_themes(&inputs.look);
         let cards = (Rc::clone(&app_cards), Rc::clone(&templated_app_cards));
         let (card_frames, shown_cards) = home_card_frames(&inputs, &spacing, &cards);
@@ -356,8 +329,6 @@ impl VehicleScreen {
             templated_app_cards,
             taps: Rc::new(taps),
             keyboard,
-            available_homes,
-            available,
             shown_templated_apps,
             _settings_watch: settings_watch,
         };
@@ -523,11 +494,6 @@ impl VehicleScreen {
 
     pub fn follow_home(&self) {
         self.inputs.homes.follow(&self.inputs.windows);
-        self.available.with(|available| {
-            if self.available_homes.peek_with(|shown| shown != available) {
-                self.available_homes.set(available.clone());
-            }
-        });
     }
 
     #[must_use]

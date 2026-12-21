@@ -34,8 +34,7 @@ use librehup_language::Language;
 use librehup_screens_controls::Taps;
 use librehup_screens_theme::VehicleTheme;
 use librehup_settings_core::{IntegrationsStatus, Settings, ThemedIconsReport};
-use librehup_shell_model::{HomeApp, HomeApps};
-use librehup_vehicle_apps::{AvailableHomeApp, OfferedCard};
+use librehup_vehicle_apps::OfferedCard;
 use part::LAYOUT_SEARCH;
 #[cfg(feature = "test-parts")]
 pub use part::Part;
@@ -58,8 +57,7 @@ pub(crate) struct SettingsState {
 
 #[derive(Clone, PartialEq)]
 pub(crate) struct HomeState {
-    pub apps: HomeApps<HomeApp>,
-    pub available: Vec<AvailableHomeApp>,
+    pub app_shown: bool,
     pub cards: Vec<ShownCard>,
 }
 

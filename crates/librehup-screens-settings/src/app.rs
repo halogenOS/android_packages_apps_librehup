@@ -9,7 +9,7 @@ use librehup_settings_core::{
     IntegrationsAction, IntegrationsStatus, KeyboardChange, LayoutError, Settings, SettingsChange,
     SettingsSource, SettingsWatch, ThemedIconsReport,
 };
-use librehup_shell_model::IncludedAppKey;
+use librehup_shell_model::{HomeApps, HomeAppsChange, IncludedAppKey};
 use librehup_vehicle_apps::{
     AppBuildError, AppPage, CardSwitch, HomeChoices, PageArea, VehicleApp,
 };
@@ -51,8 +51,7 @@ impl SettingsPage {
             })
             .collect();
         HomeState {
-            apps: self.home.apps.with(Clone::clone),
-            available: self.home.available.get(),
+            app_shown: !self.home.apps.with(HomeApps::is_hidden),
             cards,
         }
     }
@@ -147,7 +146,11 @@ impl ActionHandler {
                 self.shown
                     .set_if_changed(ShownPage::Tab(SettingsTab::Keyboard));
             }
-            SettingsAction::Home(change) => self.home.apps.change(change),
+            SettingsAction::SetHomeAppShown(shown) => self.home.apps.change(if shown {
+                HomeAppsChange::Show
+            } else {
+                HomeAppsChange::Hide
+            }),
             SettingsAction::SetCard { card, on } => self.home.cards.set(&card, on),
             SettingsAction::Integrations(action) => (self.on_integration)(action),
         }

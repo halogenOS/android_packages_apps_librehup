@@ -8,7 +8,6 @@ use lavashell_core::prelude::{Dp, State};
 use librehup_language::Language;
 use librehup_projection_api::ShellKey;
 use librehup_screens_launcher::{LaunchableActivity, MenuEntry, Part as LauncherPart};
-use librehup_screens_settings::{Part as SettingsPart, SettingsTab};
 use librehup_screens_taskbar::Part as TaskbarPart;
 use librehup_screens_templated_apps::Part as TemplatedAppPart;
 use librehup_screens_test_support::{encloses, icon_outlines};
@@ -17,8 +16,8 @@ use librehup_settings_core::{
     CardsOnHome, DisplayChoice, DisplaySettings, DriverSide, TaskbarEdge,
 };
 use librehup_shell_model::{
-    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, IncludedAppKey, RememberedHomeApps,
-    Shell, ShellWindow,
+    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, RememberedHomeApps, Shell,
+    ShellWindow,
 };
 use librehup_templated_apps::{
     Action, ActionId, ActionStrip, Header, ItemList, ListContent, ListTemplate, Loadable,
@@ -492,16 +491,6 @@ fn a_navigation_app_that_is_not_chosen_as_home_stays_off_home() -> TestResult {
     assert_eq!(vehicle.screen.shown_templated_apps().get(), BTreeSet::new());
     assert!(vehicle.home_apps.with(|apps| apps.listed().is_empty()));
     assert!(vehicle.kept_home_apps.borrow().is_empty());
-    let available: Vec<HomeApp> = vehicle
-        .available_homes
-        .with(|apps| apps.iter().map(|entry| entry.app.clone()).collect());
-    assert_eq!(
-        available,
-        [
-            HomeApp::Hosted(HostedApp::TemplatedApp(nav_app())),
-            HomeApp::Included(IncludedAppKey::new("settings")),
-        ]
-    );
 
     vehicle
         .home_apps
@@ -1019,8 +1008,7 @@ fn a_templated_app_on_home_shows_only_its_own_suggestions() -> TestResult {
 }
 
 #[test]
-fn a_non_navigation_templated_app_joins_home_from_launcher_and_settings_and_renders_its_screen()
--> TestResult {
+fn a_non_navigation_templated_app_joins_home_from_launcher_and_renders_its_screen() -> TestResult {
     let mut vehicle = vehicle_with(vec![hosted(
         parking(),
         "Parking",
@@ -1029,13 +1017,19 @@ fn a_non_navigation_templated_app_joins_home_from_launcher_and_settings_and_rend
     )])?;
     let parking_home = HomeApp::Hosted(HostedApp::TemplatedApp(parking()));
 
-    vehicle.open_settings()?;
-    vehicle.tap(&SettingsPart::Tab(SettingsTab::Home).tag())?;
-    assert!(vehicle.composes(&SettingsPart::AddHomeApp(parking_home.clone()).tag()));
-    vehicle.tap(&SettingsPart::AddHomeApp(parking_home.clone()).tag())?;
-    vehicle.tap(&TaskbarPart::Launcher.tag())?;
+    vehicle.open_launcher()?;
+    let entry = vehicle.templated_app_entry(&parking())?;
+    vehicle.long_press(&entry)?;
+    assert!(vehicle.composes(&menu_entry(MenuEntry::AddToHome)));
+    vehicle.tap(&menu_entry(MenuEntry::AddToHome))?;
+    vehicle.settle()?;
+    vehicle.screen.press_key(ShellKey::Back);
     vehicle.settle()?;
 
+    assert_eq!(
+        vehicle.home_apps.with(|apps| apps.listed().to_vec()),
+        [parking_home]
+    );
     assert!(vehicle.shows_templated_app(TemplateKind::List));
     assert!(!vehicle.shows_map_on_home());
     assert!(vehicle.composes(&VehiclePart::Cards.tag()));
@@ -1066,27 +1060,17 @@ fn a_non_navigation_templated_app_joins_home_from_launcher_and_settings_and_rend
     assert_eq!(vehicle.sent_to_templated_apps(), []);
     assert!(vehicle.shows_templated_app(TemplateKind::List));
 
-    vehicle
-        .home_apps
-        .change(HomeAppsChange::Remove(parking_home.clone()));
-    vehicle.settle()?;
-    assert!(!vehicle.shows_templated_app(TemplateKind::List));
-
     vehicle.open_launcher()?;
     let entry = vehicle.templated_app_entry(&parking())?;
     vehicle.long_press(&entry)?;
-    assert!(vehicle.composes(&menu_entry(MenuEntry::AddToHome)));
-    vehicle.tap(&menu_entry(MenuEntry::AddToHome))?;
+    assert!(vehicle.composes(&menu_entry(MenuEntry::RemoveFromHome)));
+    vehicle.tap(&menu_entry(MenuEntry::RemoveFromHome))?;
     vehicle.settle()?;
     vehicle.screen.press_key(ShellKey::Back);
     vehicle.settle()?;
 
-    assert_eq!(
-        vehicle.home_apps.with(|apps| apps.listed().to_vec()),
-        [parking_home]
-    );
-    assert!(vehicle.shows_templated_app(TemplateKind::List));
-    assert!(!vehicle.shows_map_on_home());
+    assert!(vehicle.home_apps.with(|apps| apps.listed().is_empty()));
+    assert!(!vehicle.shows_templated_app(TemplateKind::List));
     Ok(())
 }
 

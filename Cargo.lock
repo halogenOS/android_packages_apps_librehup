@@ -3084,7 +3084,6 @@ dependencies = [
  "icu_provider",
  "lavashell-core",
  "lavashell-lucide",
- "librehup-screens-controls",
  "librehup-screens-theme",
  "librehup-settings-core",
  "librehup-shell-model",
