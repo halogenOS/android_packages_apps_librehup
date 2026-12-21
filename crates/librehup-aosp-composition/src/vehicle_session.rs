@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use std::time::{Duration, Instant};
 
+use librehup_aap_control::VehicleDescription;
 use librehup_aap_driver::DriverEvent;
 use librehup_aap_media::{VideoEvent, Writability};
 use librehup_aosp_host::{LOG_TAG, Priority, log_warning, write_log};
@@ -121,6 +122,7 @@ pub(crate) struct VehicleSession {
     integrations: IntegrationsStatus,
     app_access: AppAccessPolicy,
     session_locked: bool,
+    vehicle_description: Option<VehicleDescription>,
     windows: Option<PlatformWindows>,
     activities: Option<ActivityHosting>,
     offered: OfferedWindows,
@@ -155,6 +157,7 @@ impl VehicleSession {
             integrations: IntegrationsStatus::default(),
             app_access: AppAccessPolicy::default(),
             session_locked: false,
+            vehicle_description: None,
             windows: None,
             activities: None,
             offered: OfferedWindows::default(),
@@ -257,8 +260,34 @@ impl VehicleSession {
         now_playing: Option<&ShownTrack>,
     ) -> Vec<VehicleVideoError> {
         self.log_video_telemetry(event);
+        self.follow_vehicle_description(event);
         let changes = self.planner.follow(event);
         self.apply(changes, now_playing)
+    }
+
+    fn follow_vehicle_description(&mut self, event: &DriverEvent) {
+        let DriverEvent::Session(session_event) = event else {
+            return;
+        };
+        let Some(description) = session_event.get::<VehicleDescription>() else {
+            return;
+        };
+        let message = format!(
+            "session {} vehicle description: driver_position={:?}, shows_clock={}, \
+             shows_phone_signal={}, shows_battery_level={}",
+            self.id.as_u64(),
+            description.driver_position,
+            description.receiver_status.shows_clock,
+            description.receiver_status.shows_phone_signal,
+            description.receiver_status.shows_battery_level,
+        );
+        if let Err(error) = write_log(Priority::Info, LOG_TAG, &message) {
+            log_warning("cannot write vehicle description log", &error);
+        }
+        self.vehicle_description = Some(description.clone());
+        if let Some(run) = self.active_run() {
+            run.follow_vehicle_description(description.clone());
+        }
     }
 
     fn log_video_telemetry(&mut self, event: &DriverEvent) {
@@ -654,6 +683,7 @@ impl VehicleSession {
                     files,
                     app_access: self.app_access.clone(),
                     session_locked: self.session_locked,
+                    vehicle_description: self.vehicle_description.clone(),
                     integrations: self.integrations,
                     now_playing: now_playing.cloned(),
                     windows: self.windows.clone(),

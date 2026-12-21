@@ -466,7 +466,7 @@ impl<R> Control<R> {
                 _ => DriverPosition::Unknown,
             },
             receiver_status: ReceiverStatus {
-                shows_clock: configuration & 1 != 0,
+                shows_clock: discovery.hide_clock.unwrap_or(false) || (configuration & 1 != 0),
                 shows_phone_signal: configuration & 2 != 0,
                 shows_battery_level: configuration & 4 != 0,
             },

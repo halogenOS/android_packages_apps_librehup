@@ -93,6 +93,7 @@ pub(crate) struct Inputs {
     pub windows: State<WindowState<ShellApp>>,
     pub display: State<DisplaySettings>,
     pub reported_driver_side: State<Option<Side>>,
+    pub reported_vehicle_shows_clock: State<bool>,
     pub device_hour_cycle: State<HourCycle>,
     pub time: State<TimeOfDay>,
     pub device: State<DeviceStatus>,
@@ -141,6 +142,7 @@ impl Inputs {
             edge: self.display.with(DisplaySettings::taskbar_edge),
             driver_side: self.driver_side(),
             hour_cycle: clock.hour_cycle(device),
+            show_clock: !self.reported_vehicle_shows_clock.get(),
         }
     }
 

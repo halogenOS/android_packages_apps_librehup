@@ -289,21 +289,7 @@ impl Run {
             }
             RunMessage::Back(window) => self.port.pass_back(&window),
             RunMessage::Fit(fit) => self.port.place_windows(&fit),
-            RunMessage::WindowFrameReady(window) => {
-                let is_map = TemplatedAppMaps::shows(&window);
-                handle_window_frame_ready(
-                    &self.rules,
-                    &mut self.port,
-                    |port| port.wake_window(window),
-                    |port| {
-                        if is_map {
-                            port.latch_templated_app_maps();
-                        } else {
-                            port.latch_windows();
-                        }
-                    },
-                );
-            }
+            RunMessage::WindowFrameReady(window) => self.window_frame_ready(window),
             RunMessage::DisplayEmptied(emptied) => self.port.end_activity(emptied),
             RunMessage::DisplayActivityForegrounded(foregrounded) => {
                 self.port.foreground_activity(foregrounded);
@@ -332,6 +318,10 @@ impl Run {
             }
             RunMessage::SessionLocked(locked) => {
                 self.port.change(VehicleChange::SessionLocked(locked));
+            }
+            RunMessage::VehicleDescription(description) => {
+                self.port
+                    .change(VehicleChange::VehicleDescription(description));
             }
             RunMessage::OpenProjectedApp(app) => {
                 self.port.change(VehicleChange::OpenProjectedApp(app));
@@ -370,6 +360,22 @@ impl Run {
             RunMessage::ScreenWakeAt(wake_at) => self.screen_wake.set(wake_at),
         }
         Ok(ControlFlow::Continue(()))
+    }
+
+    fn window_frame_ready(&mut self, window: ShellWindow<HostedApp>) {
+        let is_map = TemplatedAppMaps::shows(&window);
+        handle_window_frame_ready(
+            &self.rules,
+            &mut self.port,
+            |port| port.wake_window(window),
+            |port| {
+                if is_map {
+                    port.latch_templated_app_maps();
+                } else {
+                    port.latch_windows();
+                }
+            },
+        );
     }
 
     fn encoded(
@@ -674,6 +680,7 @@ fn start_normal_mode(
             files: normal_context.files,
             app_access: normal_context.app_access,
             session_locked: normal_context.session_locked,
+            vehicle_description: normal_context.vehicle_description,
             themed_icons: env.look_sources.themed_icons(),
             integrations: normal_context.integrations,
             vehicle_data,

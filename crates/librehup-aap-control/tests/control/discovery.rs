@@ -114,6 +114,38 @@ fn absent_and_unknown_vehicle_description_values_stay_unknown() -> TestResult {
 }
 
 #[test]
+fn discovery_hide_clock_and_session_configuration_report_receiver_clock() -> TestResult {
+    for (body, expected_shows_clock) in [
+        (vec![96, 1], true),
+        (vec![96, 0, 104, 1], true),
+        (vec![96, 0], false),
+        (vec![], false),
+    ] {
+        let mut service = control(|| 0);
+        let (opened_messages, opened_events) = open(&mut service, millis(0))?;
+        assert_eq!(opened_messages.len(), 1);
+        assert_eq!(opened_events, []);
+        let (messages, events) = receive(&mut service, &message(6, &body), millis(0))?;
+        assert_eq!(messages, []);
+        assert_eq!(
+            events,
+            [Event::Discovered {
+                offers: vec![],
+                vehicle: VehicleDescription {
+                    driver_position: DriverPosition::Unknown,
+                    receiver_status: ReceiverStatus {
+                        shows_clock: expected_shows_clock,
+                        shows_phone_signal: false,
+                        shows_battery_level: false,
+                    },
+                },
+            }]
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn plaintext_early_malformed_and_repeated_discovery_answers_are_fatal() -> TestResult {
     let mut early = control(|| 0);
     assert!(matches!(

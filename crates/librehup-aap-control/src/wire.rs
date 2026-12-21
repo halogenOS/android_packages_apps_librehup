@@ -23,6 +23,8 @@ struct DiscoveryResponse {
     channels: Vec<Vec<u8>>,
     #[prost(int32, optional, tag = "6")]
     driver_position: Option<i32>,
+    #[prost(bool, optional, tag = "12")]
+    hide_clock: Option<bool>,
     #[prost(int32, optional, tag = "13")]
     session_configuration: Option<i32>,
 }
@@ -68,6 +70,7 @@ struct Status {
 pub(crate) struct Discovery {
     pub(crate) channels: Vec<Vec<u8>>,
     pub(crate) driver_position: Option<i32>,
+    pub(crate) hide_clock: Option<bool>,
     pub(crate) session_configuration: Option<i32>,
 }
 
@@ -87,6 +90,7 @@ pub(crate) fn decode_discovery(body: &[u8]) -> Result<Discovery, prost::DecodeEr
     Ok(Discovery {
         channels: response.channels,
         driver_position: response.driver_position,
+        hide_clock: response.hide_clock,
         session_configuration: response.session_configuration,
     })
 }

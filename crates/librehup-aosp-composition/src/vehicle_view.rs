@@ -3,6 +3,7 @@ use std::collections::BTreeSet;
 use std::time::Duration;
 
 use lavashell_core::prelude::{Derived, NumberError, State, StreamImage, Ui};
+use librehup_aap_control::{DriverPosition, VehicleDescription};
 use librehup_aosp_screen::ContextFacts;
 use librehup_hosted_windows::ShownField;
 use librehup_projection_api::{ShellKey, UnlockKey};
@@ -19,7 +20,7 @@ use librehup_screens_vehicle_home::{CardContents, WindowContents};
 use librehup_screens_vitals::vitals_app;
 use librehup_settings_core::{
     AppAccessPolicy, CardsOnHome, DeviceStatus, IntegrationsAction, IntegrationsStatus,
-    LayoutError, Settings, SettingsSource, ThemedIconsReport, TimeOfDay,
+    LayoutError, Settings, SettingsSource, Side, ThemedIconsReport, TimeOfDay,
 };
 use librehup_shell_model::{
     ActivityName, HomeApp, HomeApps, HostedApp, ProviderId, Shell, ShellWindow, WindowError,
@@ -179,6 +180,17 @@ impl VehicleView {
 
     pub(crate) fn set_device_status(&self, device: DeviceStatus) {
         self.screen.set_device_status(device);
+    }
+
+    pub(crate) fn set_vehicle_description(&self, description: &VehicleDescription) {
+        let driver_side = match description.driver_position {
+            DriverPosition::Left => Some(Side::Left),
+            DriverPosition::Right => Some(Side::Right),
+            DriverPosition::Center | DriverPosition::Unknown => None,
+        };
+        self.screen.set_reported_driver_side(driver_side);
+        self.screen
+            .set_reported_vehicle_shows_clock(description.receiver_status.shows_clock);
     }
 
     pub(crate) fn set_now_playing(&self, now_playing: Option<ShownTrack>) {

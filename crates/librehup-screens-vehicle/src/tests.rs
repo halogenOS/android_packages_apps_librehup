@@ -59,6 +59,7 @@ mod navigation;
 mod projected_launch;
 mod session_lock;
 mod settings_tabs;
+mod taskbar_clock;
 mod taskbar_dock;
 mod taskbar_home_slots;
 mod templated_apps;

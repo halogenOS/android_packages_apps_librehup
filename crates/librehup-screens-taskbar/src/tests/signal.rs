@@ -6,7 +6,7 @@ use librehup_settings_core::{
     BatteryPower, DeviceStatus, MobileNetwork, Side, SignalBars, TaskbarEdge,
 };
 
-use super::{PLACEMENTS, Shown, TestError, TestResult, battery_at, taskbar};
+use super::{PLACEMENTS, Shown, TestError, TestResult, battery_at, drawn_texts, taskbar};
 use crate::metrics::{SIGNAL, SIGNAL_NOTCH_RIGHT, SIGNAL_NOTCH_RIGHT_RAIL, SIGNAL_RAIL};
 use crate::part::Part;
 use crate::{BackButton, TaskbarState};
@@ -23,18 +23,6 @@ fn with_signal(
         battery: battery_at(80, BatteryPower::OnBattery),
     };
     Shown::new(placement, TaskbarState { device, ..state })
-}
-
-fn drawn_texts(shown: &Shown) -> Vec<String> {
-    shown
-        .screen
-        .commands()
-        .into_iter()
-        .filter_map(|command| match command {
-            DrawCommand::Text { text, .. } => Some(text),
-            _ => None,
-        })
-        .collect()
 }
 
 fn signal_icons() -> Result<[(SignalBars, &'static Icon); 5], TestError> {

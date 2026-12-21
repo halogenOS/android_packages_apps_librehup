@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 use lavashell_aosp::HostLink;
 use lavashell_core::prelude::{NumberError, Size, StreamImage, Ui, View};
 use lavashell_runtime::{App, view_messages};
+use librehup_aap_control::VehicleDescription;
 use librehup_aosp_host::{LOG_TAG, Priority, log_warning, write_log};
 use librehup_aosp_screen::{
     ClockReading, ContextFacts, MessagesHandoff, ScreenName, local_clock, run_in_window,
@@ -53,6 +54,7 @@ pub(crate) enum VehicleChange {
     Integrations(IntegrationsStatus),
     AppAccess(AppAccessPolicy),
     SessionLocked(bool),
+    VehicleDescription(VehicleDescription),
     OpenProjectedApp(ProviderId),
     UnlockKey(UnlockKey),
     Offered(ListedWindows),
@@ -92,6 +94,7 @@ impl VehicleChange {
             Self::Integrations(_) => "the change of the integrations",
             Self::AppAccess(_) => "the change of the app access",
             Self::SessionLocked(_) => "the change of the session lock",
+            Self::VehicleDescription(_) => "the vehicle description",
             Self::OpenProjectedApp(_) => "opening a projected app",
             Self::UnlockKey(_) => "an unlock key",
             Self::Offered(_) => "the offered windows",
@@ -146,6 +149,7 @@ pub(crate) struct VehicleScreenStart {
     pub(crate) files: KeptFiles,
     pub(crate) app_access: AppAccessPolicy,
     pub(crate) session_locked: bool,
+    pub(crate) vehicle_description: Option<VehicleDescription>,
     pub(crate) themed_icons: ThemedIconsReport,
     pub(crate) integrations: IntegrationsStatus,
     pub(crate) vehicle_data: VehicleDataSubscriber,
@@ -245,6 +249,7 @@ fn show(
         files,
         app_access,
         session_locked,
+        vehicle_description,
         themed_icons,
         integrations,
         vehicle_data,
@@ -304,6 +309,7 @@ fn show(
         now_playing,
         app_access,
         session_locked,
+        vehicle_description,
     );
     first.sync_timer_deadline(true);
     let shown = Rc::new(RefCell::new(first));
@@ -422,12 +428,16 @@ impl ShownVehicle {
         now_playing: Option<ShownTrack>,
         app_access: AppAccessPolicy,
         session_locked: bool,
+        vehicle_description: Option<VehicleDescription>,
     ) {
         if let Some(offered) = offered {
             self.apply(VehicleChange::Offered(offered));
         }
         if let Some(templated_apps) = templated_apps {
             self.apply(VehicleChange::TemplatedApps(Box::new(templated_apps)));
+        }
+        if let Some(description) = vehicle_description {
+            self.apply(VehicleChange::VehicleDescription(description));
         }
         self.apply(VehicleChange::NowPlaying(now_playing));
         self.apply(VehicleChange::AppAccess(app_access));
@@ -446,6 +456,9 @@ impl ShownVehicle {
             VehicleChange::Integrations(status) => self.vehicle.set_integrations(status),
             VehicleChange::AppAccess(policy) => self.vehicle.set_app_access(policy),
             VehicleChange::SessionLocked(locked) => self.vehicle.set_session_locked(locked),
+            VehicleChange::VehicleDescription(description) => {
+                self.vehicle.set_vehicle_description(&description);
+            }
             VehicleChange::OpenProjectedApp(provider) => {
                 self.vehicle.open_projected_app(provider);
             }

@@ -301,10 +301,10 @@ impl<A: Clone + Eq + Hash + 'static> Island<'_, A> {
                 self.compose_media_well(ui, axis, playing, fit);
             }
             (Piece::Status, _) => {
-                let clock = Clock {
+                let clock = settings.show_clock.then_some(Clock {
                     time: state.time,
                     hour_cycle: settings.hour_cycle,
-                };
+                });
                 self.compose_status(ui, axis, clock, state.device);
             }
             (Piece::Discs | Piece::LockIndicator | Piece::HomeSlots | Piece::Media, _) => {}

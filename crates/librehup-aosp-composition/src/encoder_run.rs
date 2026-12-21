@@ -7,6 +7,7 @@ use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
 use lavashell_core::frame::FrameDemand;
+use librehup_aap_control::VehicleDescription;
 use librehup_aosp_host::{LOG_TAG, Priority, WorkerStopped, log_warning, worker_result, write_log};
 use librehup_aosp_hosted_apps::PlatformWindows;
 use librehup_aosp_screen::{BoundedThread, JoinOutcome, SystemLookChange, spawn_bounded};
@@ -69,6 +70,7 @@ pub(crate) enum RunMessage {
     Integrations(IntegrationsStatus),
     AppAccess(AppAccessPolicy),
     SessionLocked(bool),
+    VehicleDescription(VehicleDescription),
     OpenProjectedApp(ProviderId),
     UnlockKey(UnlockKey),
     UnlockPrompt(UnlockPromptState),
@@ -113,6 +115,7 @@ pub(crate) struct NormalRunContext {
     pub(crate) files: KeptFiles,
     pub(crate) app_access: AppAccessPolicy,
     pub(crate) session_locked: bool,
+    pub(crate) vehicle_description: Option<VehicleDescription>,
     pub(crate) integrations: IntegrationsStatus,
     pub(crate) now_playing: Option<ShownTrack>,
     pub(crate) windows: Option<PlatformWindows>,
@@ -206,6 +209,11 @@ impl EncoderRun {
 
     pub(crate) fn follow_session_locked(&self, locked: bool) {
         self.messages.post(RunMessage::SessionLocked(locked));
+    }
+
+    pub(crate) fn follow_vehicle_description(&self, description: VehicleDescription) {
+        self.messages
+            .post(RunMessage::VehicleDescription(description));
     }
 
     pub(crate) fn request_open_projected_app(&self, app: ProviderId) {

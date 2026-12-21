@@ -9,7 +9,8 @@ use std::num::NonZeroU32;
 
 use lavashell_components::UiExt;
 use lavashell_core::prelude::{
-    ColorScheme, Density, Dp, Image, InputEvent, Key, NodeRef, Point, Rect, Size, View, Viewport,
+    ColorScheme, Density, Dp, DrawCommand, Image, InputEvent, Key, NodeRef, Point, Rect, Size,
+    View, Viewport,
 };
 use lavashell_test_fixtures::LONG_PRESS;
 use librehup_media_core::{Media, MediaAction, NowPlaying, PackageName, PlaybackState, SourceApp};
@@ -17,8 +18,8 @@ use librehup_screens_controls::{Taps, whole};
 use librehup_screens_test_support::{Screen, SupportError, Wallpaper};
 use librehup_screens_theme::VehicleTheme;
 use librehup_settings_core::{
-    BatteryLevel, BatteryPower, BatteryReading, DeviceStatus, HourCycle, Side, TaskbarEdge,
-    TimeOfDay, TimeOfDayError,
+    BatteryLevel, BatteryPower, BatteryReading, DeviceStatus, HourCycle, Side, SignalBars,
+    TaskbarEdge, TimeOfDay, TimeOfDayError,
 };
 
 use crate::part::Part;
@@ -209,6 +210,7 @@ const fn settings((edge, driver_side): (TaskbarEdge, Side)) -> TaskbarSettings {
         edge,
         driver_side,
         hour_cycle: HourCycle::TwentyFourHour,
+        show_clock: true,
     }
 }
 
@@ -241,7 +243,15 @@ impl Shown {
         color_scheme: ColorScheme,
         viewport: Size,
     ) -> Result<Self, TestError> {
-        let settings = settings(placement);
+        Self::with_settings(settings(placement), state, color_scheme, viewport)
+    }
+
+    fn with_settings(
+        settings: TaskbarSettings,
+        state: TaskbarState<TestApp>,
+        color_scheme: ColorScheme,
+        viewport: Size,
+    ) -> Result<Self, TestError> {
         let sent = Rc::new(RefCell::new(Vec::new()));
         let record = Rc::clone(&sent);
         let taps = Taps::new(move |action| record.borrow_mut().push(action));
@@ -316,4 +326,77 @@ impl Shown {
     fn composes(&self, part: Part) -> bool {
         self.screen.view().bounds_of(&part.tag()).is_some()
     }
+}
+
+fn drawn_texts(shown: &Shown) -> Vec<String> {
+    shown
+        .screen
+        .commands()
+        .into_iter()
+        .filter_map(|command| match command {
+            DrawCommand::Text { text, .. } => Some(text),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn hiding_the_clock_omits_the_time_while_keeping_signal_and_battery() -> TestResult {
+    for placement in PLACEMENTS {
+        let state = TaskbarState {
+            device: DeviceStatus {
+                signal: Some(SignalBars::Good),
+                mobile_network: None,
+                battery: battery_at(50, BatteryPower::OnBattery),
+            },
+            ..taskbar(None, BackButton::Hidden)?
+        };
+        let with_clock = Shown::with_settings(
+            settings(placement),
+            state.clone(),
+            ColorScheme::Light,
+            VEHICLE,
+        )?;
+        assert!(
+            drawn_texts(&with_clock).iter().any(|text| text == "10:54"),
+            "{placement:?}"
+        );
+
+        let hidden = TaskbarSettings {
+            show_clock: false,
+            ..settings(placement)
+        };
+        let without_clock = Shown::with_settings(hidden, state, ColorScheme::Light, VEHICLE)?;
+        assert!(
+            !drawn_texts(&without_clock)
+                .iter()
+                .any(|text| text == "10:54"),
+            "{placement:?}"
+        );
+        assert!(without_clock.composes(Part::Status), "{placement:?}");
+        assert!(without_clock.composes(Part::Signal), "{placement:?}");
+        assert!(without_clock.composes(Part::Battery), "{placement:?}");
+    }
+    Ok(())
+}
+
+#[test]
+fn hiding_the_clock_without_signal_or_battery_omits_the_status_part() -> TestResult {
+    for placement in PLACEMENTS {
+        let state = TaskbarState {
+            device: DeviceStatus::default(),
+            ..taskbar(None, BackButton::Hidden)?
+        };
+        let hidden = TaskbarSettings {
+            show_clock: false,
+            ..settings(placement)
+        };
+        let shown = Shown::with_settings(hidden, state, ColorScheme::Light, VEHICLE)?;
+        assert!(!shown.composes(Part::Status), "{placement:?}");
+        assert!(
+            !drawn_texts(&shown).iter().any(|text| text == "10:54"),
+            "{placement:?}"
+        );
+    }
+    Ok(())
 }

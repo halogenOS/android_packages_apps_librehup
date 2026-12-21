@@ -141,6 +141,7 @@ pub struct TaskbarSettings {
     pub edge: TaskbarEdge,
     pub driver_side: Side,
     pub hour_cycle: HourCycle,
+    pub show_clock: bool,
 }
 
 impl TaskbarSettings {

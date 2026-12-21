@@ -291,6 +291,7 @@ impl VehicleScreen {
             windows: State::new(WindowState::new()),
             display: State::new(chosen.display().clone()),
             reported_driver_side: State::new(None),
+            reported_vehicle_shows_clock: State::new(false),
             device_hour_cycle: State::new(device.hour_cycle),
             time: State::new(time),
             device: State::new(DeviceStatus::default()),
@@ -769,6 +770,12 @@ impl VehicleScreen {
 
     pub fn set_reported_driver_side(&self, side: Option<Side>) {
         self.inputs.reported_driver_side.set_if_changed(side);
+    }
+
+    pub fn set_reported_vehicle_shows_clock(&self, shows_clock: bool) {
+        self.inputs
+            .reported_vehicle_shows_clock
+            .set_if_changed(shows_clock);
     }
 
     pub fn set_device_hour_cycle(&self, hour_cycle: HourCycle) {

@@ -22,22 +22,27 @@ impl<A> Island<'_, A> {
         &self,
         ui: &mut Ui,
         axis: Axis,
-        clock: Clock,
+        clock: Option<Clock>,
         device: DeviceStatus,
     ) {
+        if clock.is_none() && device.signal.is_none() && device.battery.is_none() {
+            return;
+        }
         let colors = self.theme.colors;
         let status = padding_along(axis, MARGIN)
             .tag(Part::Status.tag())
             .gap(STATUS_GAP)
             .align_items(Align::Center);
         ui.layout(axis, status, |ui| {
-            let face = Modifier::new().min_size(CLOCK, Dp::ZERO);
-            let style = self.theme.typography.clock;
-            let time = clock.to_string();
-            let changing = Modifier::new().transition(crossfading());
-            ui.key(&time, changing, |ui| {
-                compose_line(ui, time.clone(), style, colors.on_surface, face);
-            });
+            if let Some(clock) = clock {
+                let face = Modifier::new().min_size(CLOCK, Dp::ZERO);
+                let style = self.theme.typography.clock;
+                let time = clock.to_string();
+                let changing = Modifier::new().transition(crossfading());
+                ui.key(&time, changing, |ui| {
+                    compose_line(ui, time.clone(), style, colors.on_surface, face);
+                });
+            }
             if let Some(signal) = device.signal {
                 self.compose_signal(ui, axis, signal, device.mobile_network);
             }
