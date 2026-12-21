@@ -110,11 +110,6 @@ impl TemplatedApp {
     }
 
     #[must_use]
-    pub fn can_be_home(&self) -> bool {
-        self.is_launcher_visible() && self.is(TemplatedAppKind::Navigation)
-    }
-
-    #[must_use]
     pub const fn is_navigating(&self) -> bool {
         self.trip.is_some()
     }

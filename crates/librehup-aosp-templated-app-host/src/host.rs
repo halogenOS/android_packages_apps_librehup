@@ -10,7 +10,7 @@ use std::mem;
 use librehup_media_core::Picture;
 use librehup_templated_apps::{
     CatalogError, ImageKey, MapViewport, SessionState, TemplatedApp, TemplatedAppCatalog,
-    TemplatedAppId, TemplatedAppInteraction, VehicleDisplay, VehicleHardwareData,
+    TemplatedAppId, TemplatedAppInteraction, TemplatedAppKind, VehicleDisplay, VehicleHardwareData,
 };
 
 pub use error::{PlatformCall, TemplatedAppHostError};
@@ -392,7 +392,11 @@ impl<P: TemplatedAppPlatform> TemplatedAppHost<P> {
         };
         let target = match kind {
             StartKind::Navigate => (self.catalog.navigating())
-                .or_else(|| self.catalog.home_apps().next())
+                .or_else(|| {
+                    self.catalog
+                        .launcher_apps()
+                        .find(|app| app.is(TemplatedAppKind::Navigation))
+                })
                 .map(|app| app.id.clone()),
             StartKind::OpenSelf => Some(asking),
             StartKind::Call => None,

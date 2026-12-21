@@ -7,7 +7,8 @@ use icu_locale_core::locale;
 use lavashell_core::prelude::{Dp, State};
 use librehup_language::Language;
 use librehup_projection_api::ShellKey;
-use librehup_screens_launcher::{LaunchableActivity, Part as LauncherPart};
+use librehup_screens_launcher::{LaunchableActivity, MenuEntry, Part as LauncherPart};
+use librehup_screens_settings::{Part as SettingsPart, SettingsTab};
 use librehup_screens_taskbar::Part as TaskbarPart;
 use librehup_screens_templated_apps::Part as TemplatedAppPart;
 use librehup_screens_test_support::{encloses, icon_outlines};
@@ -16,8 +17,8 @@ use librehup_settings_core::{
     CardsOnHome, DisplayChoice, DisplaySettings, DriverSide, TaskbarEdge,
 };
 use librehup_shell_model::{
-    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, RememberedHomeApps, Shell,
-    ShellWindow,
+    ActivityName, HomeApp, HomeApps, HomeAppsChange, HostedApp, IncludedAppKey, RememberedHomeApps,
+    Shell, ShellWindow,
 };
 use librehup_templated_apps::{
     Action, ActionId, ActionStrip, Header, ItemList, ListContent, ListTemplate, Loadable,
@@ -32,7 +33,9 @@ use num_traits::ToPrimitive;
 
 use super::hosted_windows::frame_of;
 use super::keyboard::{bottom_bar, side_bar};
-use super::{Listed, TestError, TestResult, Vehicle, WIDE, hosted_change, nothing_on_home};
+use super::{
+    Listed, TestError, TestResult, Vehicle, WIDE, hosted_change, menu_entry, nothing_on_home,
+};
 use crate::VehiclePart;
 
 const PAGE_MARGIN: Dp = Dp::new(12.0);
@@ -494,7 +497,10 @@ fn a_navigation_app_that_is_not_chosen_as_home_stays_off_home() -> TestResult {
         .with(|apps| apps.iter().map(|entry| entry.app.clone()).collect());
     assert_eq!(
         available,
-        [HomeApp::Hosted(HostedApp::TemplatedApp(nav_app()))]
+        [
+            HomeApp::Hosted(HostedApp::TemplatedApp(nav_app())),
+            HomeApp::Included(IncludedAppKey::new("settings")),
+        ]
     );
 
     vehicle
@@ -1009,5 +1015,92 @@ fn a_templated_app_on_home_shows_only_its_own_suggestions() -> TestResult {
     ]));
     vehicle.settle()?;
     assert!(!vehicle.composes(&TemplatedAppPart::SuggestionsCard.tag()));
+    Ok(())
+}
+
+#[test]
+fn a_non_navigation_templated_app_joins_home_from_launcher_and_settings_and_renders_its_screen()
+-> TestResult {
+    let mut vehicle = vehicle_with(vec![hosted(
+        parking(),
+        "Parking",
+        TemplatedAppKind::Parking,
+        parking_list(2),
+    )])?;
+    let parking_home = HomeApp::Hosted(HostedApp::TemplatedApp(parking()));
+
+    vehicle.open_settings()?;
+    vehicle.tap(&SettingsPart::Tab(SettingsTab::Home).tag())?;
+    assert!(vehicle.composes(&SettingsPart::AddHomeApp(parking_home.clone()).tag()));
+    vehicle.tap(&SettingsPart::AddHomeApp(parking_home.clone()).tag())?;
+    vehicle.tap(&TaskbarPart::Launcher.tag())?;
+    vehicle.settle()?;
+
+    assert!(vehicle.shows_templated_app(TemplateKind::List));
+    assert!(!vehicle.shows_map_on_home());
+    assert!(vehicle.composes(&VehiclePart::Cards.tag()));
+    assert!(vehicle.composes(&TaskbarPart::Back.tag()));
+
+    let header = vehicle.bounds(&TemplatedAppPart::Header.tag())?;
+    let cards = vehicle.bounds(&VehiclePart::Cards.tag())?;
+    let taskbar = vehicle.bounds(&VehiclePart::Taskbar.tag())?;
+    assert_eq!(header.intersection(cards), None);
+    assert_eq!(header.intersection(taskbar), None);
+
+    vehicle.tap(&TaskbarPart::Back.tag())?;
+    assert_eq!(
+        vehicle.sent_to_templated_apps(),
+        [(parking(), TemplatedAppInteraction::Back)]
+    );
+
+    vehicle.screen.set_templated_apps(catalog_of(vec![hosted(
+        parking(),
+        "Parking",
+        TemplatedAppKind::Parking,
+        parking_list(1),
+    )]));
+    vehicle.settle()?;
+    assert!(!vehicle.composes(&TaskbarPart::Back.tag()));
+    vehicle.screen.press_key(ShellKey::Back);
+    vehicle.settle()?;
+    assert_eq!(vehicle.sent_to_templated_apps(), []);
+    assert!(vehicle.shows_templated_app(TemplateKind::List));
+
+    vehicle
+        .home_apps
+        .change(HomeAppsChange::Remove(parking_home.clone()));
+    vehicle.settle()?;
+    assert!(!vehicle.shows_templated_app(TemplateKind::List));
+
+    vehicle.open_launcher()?;
+    let entry = vehicle.templated_app_entry(&parking())?;
+    vehicle.long_press(&entry)?;
+    assert!(vehicle.composes(&menu_entry(MenuEntry::AddToHome)));
+    vehicle.tap(&menu_entry(MenuEntry::AddToHome))?;
+    vehicle.settle()?;
+    vehicle.screen.press_key(ShellKey::Back);
+    vehicle.settle()?;
+
+    assert_eq!(
+        vehicle.home_apps.with(|apps| apps.listed().to_vec()),
+        [parking_home]
+    );
+    assert!(vehicle.shows_templated_app(TemplateKind::List));
+    assert!(!vehicle.shows_map_on_home());
+    Ok(())
+}
+
+#[test]
+fn a_navigation_app_on_home_keeps_back_hidden_and_ignores_back_even_when_stacked() -> TestResult {
+    let mut vehicle = nav_home_vehicle(bottom_bar(), nav_showing(parking_list(2)))?;
+    assert!(vehicle.shows_map_on_home());
+    assert!(!vehicle.shows_templated_app(TemplateKind::List));
+    assert!(!vehicle.composes(&TaskbarPart::Back.tag()));
+    assert!(last_visible_area(vehicle.sent_to_templated_apps(), &nav_app()).is_some());
+
+    vehicle.screen.press_key(ShellKey::Back);
+    vehicle.settle()?;
+    assert_eq!(vehicle.sent_to_templated_apps(), []);
+    assert!(vehicle.shows_map_on_home());
     Ok(())
 }

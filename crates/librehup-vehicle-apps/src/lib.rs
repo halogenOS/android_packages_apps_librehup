@@ -40,6 +40,10 @@ pub trait AppPage {
 
     fn follow_sources(&self) {}
 
+    fn can_go_back(&self) -> bool {
+        false
+    }
+
     fn go_back(&self) -> bool {
         false
     }

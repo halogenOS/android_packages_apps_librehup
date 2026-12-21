@@ -69,7 +69,7 @@ fn can_be_home(
         HostedApp::Projected(provider) => projected_apps
             .of(provider)
             .is_some_and(|app| app.offers_home),
-        HostedApp::TemplatedApp(id) => templated_apps.of(id).is_some_and(|app| app.can_be_home),
+        HostedApp::TemplatedApp(id) => templated_apps.of(id).is_some(),
     }
 }
 

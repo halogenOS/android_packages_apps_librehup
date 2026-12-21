@@ -8,7 +8,6 @@ pub struct LaunchableTemplatedApp {
     pub id: TemplatedAppId,
     pub label: String,
     pub icon: Option<Image>,
-    pub can_be_home: bool,
 }
 
 impl PartialEq for LaunchableTemplatedApp {
@@ -16,7 +15,6 @@ impl PartialEq for LaunchableTemplatedApp {
         self.id == other.id
             && self.label == other.label
             && self.icon.as_ref().map(Image::id) == other.icon.as_ref().map(Image::id)
-            && self.can_be_home == other.can_be_home
     }
 }
 

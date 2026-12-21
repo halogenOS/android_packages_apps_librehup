@@ -9,6 +9,7 @@ use librehup_settings_core::{
     IntegrationsAction, IntegrationsStatus, KeyboardChange, LayoutError, Settings, SettingsChange,
     SettingsSource, SettingsWatch, ThemedIconsReport,
 };
+use librehup_shell_model::IncludedAppKey;
 use librehup_vehicle_apps::{
     AppBuildError, AppPage, CardSwitch, HomeChoices, PageArea, VehicleApp,
 };
@@ -17,6 +18,8 @@ use crate::action::SettingsAction;
 use crate::tab::{SettingsTab, ShownPage};
 use crate::words::Words;
 use crate::{HomeState, SettingsScreen, SettingsScreenError, SettingsState, ShownCard};
+
+const HOME_KEY: &str = "settings";
 
 pub struct SettingsSources {
     pub settings: SettingsSource,
@@ -66,6 +69,10 @@ impl AppPage for SettingsPage {
             kept_free: area.covered,
         };
         self.screen.compose(ui, theme, &state, &self.taps);
+    }
+
+    fn can_go_back(&self) -> bool {
+        self.shown.get().behind().is_some()
     }
 
     fn go_back(&self) -> bool {
@@ -118,7 +125,7 @@ pub fn settings_app(sources: SettingsSources) -> Result<VehicleApp, AppBuildErro
         icon: (lavashell_lucide::SETTINGS.icon()).map_err(AppBuildError::DecodeIcon)?,
         page: Box::new(page),
         card: None,
-        home: None,
+        home: Some(IncludedAppKey::new(HOME_KEY)),
     })
 }
 

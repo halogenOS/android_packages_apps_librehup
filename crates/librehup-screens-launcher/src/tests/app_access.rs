@@ -55,13 +55,11 @@ fn hidden_apps_of_every_hosted_kind_are_omitted_from_the_launcher_while_built_in
             id: hidden_templated,
             label: "Hidden Auto".to_owned(),
             icon: None,
-            can_be_home: false,
         },
         LaunchableTemplatedApp {
             id: shown_templated,
             label: "Shown Auto".to_owned(),
             icon: None,
-            can_be_home: false,
         },
     ]);
     let app_access = AppAccessPolicy::from_rules([
@@ -177,7 +175,6 @@ fn locked_apps_stay_listed_with_a_lock_indicator_and_still_emit_launch_on_tap() 
         id: locked_templated,
         label: "Chat Auto".to_owned(),
         icon: None,
-        can_be_home: false,
     }]);
     let app_access = AppAccessPolicy::from_rules([
         (AppAccessKey::package("org.example.chat"), AppAccess::Locked),

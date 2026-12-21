@@ -347,7 +347,7 @@ impl BackRouting {
 
 impl BackRouting {
     fn included_page_went_back(&self) -> bool {
-        match self.windows.peek_with(WindowState::back_action) {
+        let app = match self.windows.peek_with(WindowState::back_action) {
             Some(
                 BackAction::ClosePage(ShellWindow::Page {
                     app: ShellApp::Included(app),
@@ -357,21 +357,25 @@ impl BackRouting {
                     app: ShellApp::Included(app),
                     ..
                 }),
-            ) => (self.screens.apps.get(app)).is_some_and(|app| app.page.go_back()),
+            ) => app,
+            None => match self.windows.peek_with(home::focused_home_app) {
+                Some(ShellApp::Included(app)) => app,
+                Some(_) | None => return false,
+            },
             Some(
                 BackAction::HideLauncher
                 | BackAction::ToApp(_)
                 | BackAction::ClosePage(_)
                 | BackAction::CloseApp(_),
-            )
-            | None => false,
-        }
+            ) => return false,
+        };
+        (self.screens.apps.get(app)).is_some_and(|app| app.page.go_back())
     }
 }
 
 impl BackRouting {
     fn templated_app_went_back(&self) -> bool {
-        let app = match self.windows.peek_with(WindowState::back_action) {
+        let (app, within) = match self.windows.peek_with(WindowState::back_action) {
             Some(
                 BackAction::ClosePage(ShellWindow::Page {
                     app: ShellApp::Hosted(HostedApp::TemplatedApp(app)),
@@ -381,16 +385,24 @@ impl BackRouting {
                     app: ShellApp::Hosted(HostedApp::TemplatedApp(app)),
                     ..
                 }),
-            ) => app,
+            ) => {
+                let within = self.templated_apps.goes_back_within(&app);
+                (app, within)
+            }
+            None => match self.windows.peek_with(home::focused_home_app) {
+                Some(ShellApp::Hosted(HostedApp::TemplatedApp(app))) => {
+                    let within = self.templated_apps.goes_back_on_home(&app);
+                    (app, within)
+                }
+                Some(_) | None => return false,
+            },
             Some(
                 BackAction::HideLauncher
                 | BackAction::ToApp(_)
                 | BackAction::ClosePage(_)
                 | BackAction::CloseApp(_),
-            )
-            | None => return false,
+            ) => return false,
         };
-        let within = self.templated_apps.goes_back_within(&app);
         if within {
             (self.on_templated_app)(app, TemplatedAppInteraction::Back);
         }

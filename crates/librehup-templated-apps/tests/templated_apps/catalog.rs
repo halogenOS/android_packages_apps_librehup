@@ -35,6 +35,7 @@ fn only_apps_that_accepted_the_host_show_on_the_launcher() -> Result<(), Catalog
             "Navigator",
             vec![TemplatedAppKind::Navigation],
         ),
+        hosted("org.example.media", "Media", vec![TemplatedAppKind::Media]),
         hosted(
             "org.parkfinder",
             "ParkFinder",
@@ -52,9 +53,7 @@ fn only_apps_that_accepted_the_host_show_on_the_launcher() -> Result<(), Catalog
         .launcher_apps()
         .map(|app| app.label.as_str())
         .collect();
-    assert_eq!(listed, ["Navigator"]);
-    let homes: Vec<&str> = catalog.home_apps().map(|app| app.label.as_str()).collect();
-    assert_eq!(homes, ["Navigator"]);
+    assert_eq!(listed, ["Navigator", "Media"]);
     assert_eq!(
         catalog.show(&id("org.parkfinder"), update("a", list("Parking", &[]))),
         Err(CatalogError::NotHosted(id("org.parkfinder")))

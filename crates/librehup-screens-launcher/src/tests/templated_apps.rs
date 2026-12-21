@@ -29,13 +29,11 @@ fn two_templated_apps() -> LaunchableTemplatedApps {
             id: nav_app(),
             label: "Cc Navigator".to_owned(),
             icon: None,
-            can_be_home: true,
         },
         LaunchableTemplatedApp {
             id: park_finder(),
             label: "Zz ParkFinder".to_owned(),
             icon: None,
-            can_be_home: false,
         },
     ])
 }
@@ -77,22 +75,20 @@ fn templated_apps_are_listed_by_name_among_the_apps_and_a_tap_launches_one() -> 
 }
 
 #[test]
-fn only_a_templated_app_that_can_be_home_offers_to_join_home() -> TestResult {
+fn any_hosted_templated_app_offers_to_join_home() -> TestResult {
     let apps = two_templated_apps();
-    let mut shown = Shown::showing(listing(apps.clone()))?;
-    shown.long_press(Part::TemplatedApp(place_of(&apps, &nav_app())?))?;
-    assert!(shown.composes(Part::MenuEntry(MenuEntry::AddToHome)));
-    shown.tap(Part::MenuEntry(MenuEntry::AddToHome))?;
-    assert_eq!(
-        shown.taken_actions(),
-        [LauncherAction::ChangeHome(HomeAppsChange::Add(
-            HomeApp::Hosted(HostedApp::TemplatedApp(nav_app()))
-        ))]
-    );
-
-    let mut parking = Shown::showing(listing(apps.clone()))?;
-    parking.long_press(Part::TemplatedApp(place_of(&apps, &park_finder())?))?;
-    assert!(!parking.composes(Part::MenuEntry(MenuEntry::AddToHome)));
+    for id in [nav_app(), park_finder()] {
+        let mut shown = Shown::showing(listing(apps.clone()))?;
+        shown.long_press(Part::TemplatedApp(place_of(&apps, &id)?))?;
+        assert!(shown.composes(Part::MenuEntry(MenuEntry::AddToHome)));
+        shown.tap(Part::MenuEntry(MenuEntry::AddToHome))?;
+        assert_eq!(
+            shown.taken_actions(),
+            [LauncherAction::ChangeHome(HomeAppsChange::Add(
+                HomeApp::Hosted(HostedApp::TemplatedApp(id))
+            ))]
+        );
+    }
     Ok(())
 }
 
@@ -149,7 +145,6 @@ fn templated_apps_show_a_top_right_car_badge_while_regular_and_projected_apps_sh
         id: nav_app(),
         label: "Navigator".to_owned(),
         icon: None,
-        can_be_home: true,
     }]);
     let activities = LaunchableActivities::new(vec![LaunchableActivity {
         name: ActivityName::new("org.example.nav", "org.example.nav.MapActivity"),
@@ -204,7 +199,6 @@ fn open_apps_and_long_press_menus_show_the_car_badge_only_for_templated_apps() -
         id: nav_app(),
         label: "Navigator".to_owned(),
         icon: None,
-        can_be_home: true,
     }]);
     let activities = LaunchableActivities::new(vec![LaunchableActivity {
         name: regular_nav.clone(),

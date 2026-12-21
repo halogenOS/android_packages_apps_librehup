@@ -56,10 +56,6 @@ impl TemplatedAppCatalog {
         self.apps.iter().filter(|app| app.is_launcher_visible())
     }
 
-    pub fn home_apps(&self) -> impl Iterator<Item = &TemplatedApp> {
-        self.apps.iter().filter(|app| app.can_be_home())
-    }
-
     #[must_use]
     pub fn navigating(&self) -> Option<&TemplatedApp> {
         self.apps.iter().find(|app| app.is_navigating())

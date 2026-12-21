@@ -526,8 +526,16 @@ impl Composition {
             (Some(home), _) => self.compose_hosted(ui, projection, home),
             (None, Some(ShellApp::Hosted(HostedApp::TemplatedApp(app)))) => {
                 let beside = self.beside_cards(projection, area);
+                let shown = if self.inputs.templated_apps.shows_map_on_home(app) {
+                    TemplatedAppShown::Map(beside.covered)
+                } else {
+                    TemplatedAppShown::Screen(ShellCover {
+                        edges: beside.covered,
+                        keyboard_height: self.keyboard_node.height(),
+                    })
+                };
                 ui.stack(whole().insets(projection.content_margins()), |ui| {
-                    self.compose_templated_app(ui, app, TemplatedAppShown::Map(beside.covered));
+                    self.compose_templated_app(ui, app, shown);
                 });
             }
             (None, Some(ShellApp::Included(app))) => {
@@ -652,7 +660,7 @@ impl Composition {
         let keyboard = Rc::clone(&self.keyboard);
         let tagged = Modifier::new().tag(VehiclePart::Taskbar.tag());
         ui.scoped(VehiclePart::Taskbar, tagged, move |ui| {
-            let state = inputs.taskbar_state(&screens.activities);
+            let state = inputs.taskbar_state(&screens.activities, &screens.apps);
             let settings = inputs.taskbar_settings();
             let edge = inputs.screen_edge();
             let glass =

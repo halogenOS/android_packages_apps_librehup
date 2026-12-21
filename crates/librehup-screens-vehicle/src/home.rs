@@ -10,7 +10,8 @@ use librehup_screens_launcher::{
 };
 use librehup_settings_core::{AppAccess, AppAccessPolicy};
 use librehup_shell_model::{
-    ActivityName, HomeApp, HomeWindow, HostedApp, IncludedAppKey, ProviderId, WindowState,
+    ActivityName, HomeApp, HomeWindow, HostedApp, IncludedAppKey, ProviderId, ShellWindow,
+    WindowState,
 };
 use librehup_templated_apps::TemplatedAppId;
 use librehup_vehicle_apps::{AvailableHomeApp, HomeAppsChoice};
@@ -165,7 +166,10 @@ impl HomeHolding {
                     .chain(
                         (offering.included.iter())
                             .map(|included| HomeApp::Included(included.key.clone())),
-                    );
+                    )
+                    .chain((device.activities.iter()).map(|(_, listed)| {
+                        HomeApp::Hosted(HostedApp::Activity(listed.name.clone()))
+                    }));
                 apps.listed()
                     .iter()
                     .chain(apps.removed())
@@ -210,6 +214,16 @@ impl Offering<'_> {
                     }
             }
         }
+    }
+}
+
+pub(crate) fn focused_home_app(windows: &WindowState<ShellApp>) -> Option<ShellApp> {
+    if windows.back_action().is_some() {
+        return None;
+    }
+    match windows.focus() {
+        Some(ShellWindow::Home(app)) => Some(app),
+        Some(ShellWindow::Card(_) | ShellWindow::Page { .. }) | None => None,
     }
 }
 

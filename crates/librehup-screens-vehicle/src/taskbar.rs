@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: GPL-3.0-only
 use librehup_screens_controls::AppBadge;
-use librehup_screens_launcher::LaunchableActivities;
+use librehup_screens_launcher::{Apps, LaunchableActivities};
 use librehup_screens_taskbar::{
     BackButton, HomeSlot, LauncherButton, SlotPresence, TaskbarDock, TaskbarMode, TaskbarState,
 };
@@ -10,11 +10,15 @@ use librehup_shell_model::{BackAction, HomeApp, HostedApp, WindowState};
 
 use crate::ShellApp;
 use crate::compose::Inputs;
-use crate::home::DeviceApps;
+use crate::home::{self, DeviceApps};
 use crate::words::Words;
 
 impl Inputs {
-    pub(crate) fn taskbar_state(&self, activities: &LaunchableActivities) -> TaskbarState<HomeApp> {
+    pub(crate) fn taskbar_state(
+        &self,
+        activities: &LaunchableActivities,
+        apps: &Apps,
+    ) -> TaskbarState<HomeApp> {
         let mode = if self.session_locked.get() {
             let words = Words::of(self.language);
             TaskbarMode::Locked {
@@ -25,7 +29,7 @@ impl Inputs {
                 let launcher = launcher_button(windows);
                 (
                     launcher,
-                    back_button(windows, launcher),
+                    self.back_button(windows, launcher, apps),
                     home_in_front(windows),
                     taskbar_dock(windows),
                 )
@@ -83,6 +87,34 @@ impl Inputs {
                 .collect()
         })
     }
+
+    fn back_button(
+        &self,
+        windows: &WindowState<ShellApp>,
+        launcher: LauncherButton,
+        apps: &Apps,
+    ) -> BackButton {
+        if launcher == LauncherButton::HideLauncher {
+            return BackButton::Hidden;
+        }
+        match windows.back_action() {
+            Some(BackAction::HideLauncher) => BackButton::Hidden,
+            Some(_) => BackButton::Shown,
+            None => match home::focused_home_app(windows) {
+                Some(ShellApp::Hosted(HostedApp::TemplatedApp(app)))
+                    if self.templated_apps.goes_back_on_home(&app) =>
+                {
+                    BackButton::Shown
+                }
+                Some(ShellApp::Included(app))
+                    if apps.get(app).is_some_and(|app| app.page.can_go_back()) =>
+                {
+                    BackButton::Shown
+                }
+                Some(_) | None => BackButton::Hidden,
+            },
+        }
+    }
 }
 
 fn launcher_button(windows: &WindowState<ShellApp>) -> LauncherButton {
@@ -92,15 +124,6 @@ fn launcher_button(windows: &WindowState<ShellApp>) -> LauncherButton {
         LauncherButton::ShowHome
     } else {
         LauncherButton::ShowLauncher
-    }
-}
-
-fn back_button(windows: &WindowState<ShellApp>, launcher: LauncherButton) -> BackButton {
-    match (windows.back_action(), launcher) {
-        (None | Some(BackAction::HideLauncher), _) | (_, LauncherButton::HideLauncher) => {
-            BackButton::Hidden
-        }
-        (Some(_), _) => BackButton::Shown,
     }
 }
 

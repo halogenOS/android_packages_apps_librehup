@@ -15,7 +15,7 @@ use librehup_screens_vehicle_home::{CardContent, CardContents, ShownContent};
 use librehup_settings_core::HourCycle;
 use librehup_shell_model::{CardError, CardId, CardName, CardNames, HostedApp, ProviderId, Shell};
 use librehup_templated_apps::{
-    Screen, TemplatedAppCatalog, TemplatedAppId, TemplatedAppInteraction,
+    Screen, TemplatedAppCatalog, TemplatedAppId, TemplatedAppInteraction, TemplatedAppKind,
 };
 
 use crate::ShellApp;
@@ -37,7 +37,7 @@ impl TemplatedAppInputs {
         let homes = {
             let catalog = catalog.clone();
             Derived::new(move || {
-                catalog.with(|catalog| catalog.home_apps().map(|app| app.id.clone()).collect())
+                catalog.with(|catalog| catalog.launcher_apps().map(|app| app.id.clone()).collect())
             })
         };
         Self {
@@ -59,12 +59,19 @@ impl TemplatedAppInputs {
                                 id: app.id.clone(),
                                 label: app.label.clone(),
                                 icon: app.icon.and_then(|icon| images.get(icon)).cloned(),
-                                can_be_home: app.can_be_home(),
                             })
                             .collect(),
                     )
                 })
             })
+        })
+    }
+
+    pub(crate) fn shows_map_on_home(&self, app: &TemplatedAppId) -> bool {
+        self.catalog.with(|catalog| {
+            catalog
+                .app(app)
+                .is_some_and(|app| app.is(TemplatedAppKind::Navigation))
         })
     }
 
@@ -74,6 +81,10 @@ impl TemplatedAppInputs {
                 .and_then(|app| app.screen.as_ref())
                 .is_some_and(Screen::goes_back_within_app)
         })
+    }
+
+    pub(crate) fn goes_back_on_home(&self, app: &TemplatedAppId) -> bool {
+        !self.shows_map_on_home(app) && self.goes_back_within(app)
     }
 
     pub(crate) fn compose(
